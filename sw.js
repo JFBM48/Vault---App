@@ -1,5 +1,5 @@
-const C = 'vault-v3';
-const mf = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const C = 'vault-v6';
+const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'])));
@@ -15,8 +15,7 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || /google|gstatic/.test(u.host)) return;
+  if (e.request.method !== 'GET') return;
   e.respondWith(
     fetch(e.request).then(r => {
       if (r.ok || r.type === 'opaque') {
@@ -31,11 +30,21 @@ self.addEventListener('fetch', e => {
 async function summary() {
   const c = await caches.open('vault-data'), r = await c.match('d');
   if (!r) return '';
-  const rows = await r.json(), n = new Date(), p = x => String(x).padStart(2, '0');
+  const payload = await r.json();
+  const rows = Array.isArray(payload) ? payload : (payload.rows || []);
+  const cur = Array.isArray(payload) ? 'NIO' : (payload.cur || 'NIO');
+  const rate = Number(payload.rate || 36.68);
+  const conv = x => {
+    const amt = Number(x[1] || 0);
+    const rc = x[2] || 'NIO';
+    if (rc === cur) return amt;
+    return rc === 'USD' ? amt * rate : amt / rate;
+  };
+  const n = new Date(), p = x => String(x).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   const ws = new Date(n);
   ws.setDate(n.getDate() - ((n.getDay() + 6) % 7));
-  const t = iso(n), w = iso(ws), S = f => mf(rows.filter(f).reduce((s, x) => s + x[1], 0));
+  const t = iso(n), w = iso(ws), S = f => mf(rows.filter(f).reduce((s, x) => s + conv(x), 0), cur);
   return `This week: ${S(x => x[0] >= w && x[0] <= t)}\nThis month: ${S(x => x[0].slice(0, 7) == t.slice(0, 7))}\nThis year: ${S(x => x[0].slice(0, 4) == t.slice(0, 4))}`;
 }
 
@@ -49,4 +58,4 @@ self.addEventListener('periodicsync', e => { if (e.tag === 'vault-summary') e.wa
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : clients.openWindow('./')));
-});
+}); 
