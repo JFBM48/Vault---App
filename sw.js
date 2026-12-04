@@ -1,8 +1,8 @@
-const C = 'vault-v2';
+const C = 'vault-v3';
 const mf = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.json', './icon.svg'])));
+  e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'])));
   self.skipWaiting();
 });
 
@@ -41,7 +41,7 @@ async function summary() {
 
 async function show() {
   const b = await summary();
-  if (b) await self.registration.showNotification('Your spending so far', { body: b, icon: 'icon.svg', tag: 'vault-summary' });
+  if (b) await self.registration.showNotification('Your spending so far', { body: b, icon: 'icon-192.png', tag: 'vault-summary' });
 }
 
 self.addEventListener('message', e => { if (e.data === 'summary') e.waitUntil(show()); });
