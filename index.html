@@ -69,7 +69,7 @@ button:active{transform:scale(.96)}
 .inst-go{background:var(--deep);color:#f4f1e8;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .inst-x{color:var(--mu);font-size:18px;padding:2px 6px;line-height:1}
 
-/* Mode bar (only inside Settings / Reports) */
+/* Mode bar */
 .mbar{display:grid;grid-template-columns:repeat(3,1fr);background:#e4eae7;border-radius:12px;padding:3px;margin-bottom:12px}
 .mbar button{padding:7px 4px;border-radius:9px;font-size:12px;font-weight:650;color:var(--mu);white-space:nowrap}
 .mbar button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px #0001}
@@ -211,11 +211,11 @@ button:active{transform:scale(.96)}
     <div class="onb-hero">
       <div class="onb-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h1>Vault</h1>
-      <p>Escanea recibos al instante y controla tus gastos en Córdobas, Dólares o ambos combinados.</p>
+      <p>Escanea recibos al instante: las fotos se guardan de forma permanente en tu Google Drive y no ocupan espacio en tu celular.</p>
     </div>
 
     <div class="onb-card">
-      <h2>1. Cuenta de Google</h2>
+      <h2>1. Cuenta de Google (Carpeta Vault en Drive)</h2>
       <div id="onbAuthSlot"></div>
     </div>
 
@@ -252,7 +252,7 @@ button:active{transform:scale(.96)}
     <div class="top">
       <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Vault</div>
       <div class="top-r">
-        <button class="usr-pill" id="usrBtn" onclick="accountSheet()" title="Cuenta y moneda">
+        <button class="usr-pill" id="usrBtn" onclick="accountSheet()" title="Cuenta y Drive">
           <div class="usr-av" id="usrAv">V</div>
           <span id="usrName">Cuenta</span>
         </button>
@@ -277,7 +277,7 @@ button:active{transform:scale(.96)}
 <script>
 const $=s=>document.querySelector(s);
 const CID='94273080092-ujhraklc12csj0nak9qm8jn5tc1lhhik.apps.googleusercontent.com';
-const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.appdata';
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
 const CATS={Groceries:['🛒','#3f8f6b','Groceries'],Dining:['🍽️','#d17a3a','Dining'],Gas:['⛽','#b8932f','Fuel'],Utilities:['🏠','#3b7ea1','Home'],Shopping:['🛍️','#b5588a','Shopping'],Health:['💊','#c4584f','Health'],Travel:['✈️','#6d63b0','Travel'],Other:['📌','#7b8a85','Other']};
 
 let R=[];try{R=JSON.parse(localStorage.getItem('vault_receipts')||'[]')}catch(e){}
@@ -287,9 +287,9 @@ let mode=localStorage.getItem('vault_mode')||'NIO';
 let baseCur=localStorage.getItem('vault_cur')||'NIO';
 let rate=parseFloat(localStorage.getItem('vault_rate')||'36.68')||36.68;
 let view='home',mo=new Date(),q='',flt='All',img='',cat='Groceries',recCur=baseCur,scope='month',camStream=null;mo.setDate(1);
-let driveToken='',tokenClient=null,syncStatus='';
+let driveToken='',tokenClient=null,syncStatus='',vaultFolderId=localStorage.getItem('vault_drive_folder')||'';
 
-const store=()=>{try{localStorage.setItem('vault_receipts',JSON.stringify(R));return true}catch(e){alert('Phone storage is full. Export your receipts from Reports and delete old ones.');return false}};
+const store=()=>{try{localStorage.setItem('vault_receipts',JSON.stringify(R));return true}catch(e){alert('Almacenamiento lleno. Exporta tus recibos desde Reports.');return false}};
 const rCur=r=>(r.currency==='USD'||r.currency==='NIO')?r.currency:'NIO';
 const visibleR=()=>mode==='COMBO'?R:R.filter(r=>rCur(r)===mode);
 const fmtCur=(n,c)=>(c==='USD'?'$':'C$')+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -309,7 +309,32 @@ const sumRaw=(a,c)=>a.filter(r=>rCur(r)===c).reduce((t,r)=>t+r.amount,0);
 const fd=(s,o)=>new Date(s+'T00:00').toLocaleDateString('en-US',o);
 const shift=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
 
-/* ---- Official Google Identity Services + Automatic Google Drive AppData Sync ---- */
+/* ---- Caché temporal local (IndexedDB) + Respaldo permanente en Google Drive (Carpeta visible "Vault") ---- */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('vault',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const ip=async(k,v)=>{const d=await idb;return new Promise(ok=>{const t=d.transaction('img','readwrite'),s=t.objectStore('img');v===undefined?s.delete(k):s.put(v,k);t.oncomplete=ok;t.onerror=ok})};
+const ig=async k=>{const d=await idb;return new Promise(ok=>{const g=d.transaction('img').objectStore('img').get(k);g.onsuccess=()=>ok(g.result);g.onerror=()=>ok()})};
+
+const dataUrlToBlob=dataUrl=>{
+  const [hdr,b64]=dataUrl.split(',');
+  const mime=(hdr.match(/:(.*?);/)||[])[1]||'image/jpeg';
+  const bin=atob(b64),arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+};
+const blobToDataUrl=blob=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(blob)});
+
+/* Mantener solo los últimos 8 recibos en caché local temporal si ya están subidos en Drive */
+async function trimLocalCache(){
+  const uploadedWithLocal=R.filter(r=>r.driveFileId&&r.hasImg);
+  if(uploadedWithLocal.length<=8)return;
+  for(const old of uploadedWithLocal.slice(8)){
+    await ip(old.id,undefined);
+    old.hasImg=false;
+  }
+  store();
+}
+
+/* ---- Google Identity Services & Google Drive (drive.file) ---- */
 function handleGoogleCredential(resp){
   try{
     const base64=resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
@@ -318,7 +343,7 @@ function handleGoogleCredential(resp){
     saveUser({name:payload.name||payload.given_name||'Usuario',email:payload.email,pic:payload.picture||'',sub:payload.sub||'',provider:'google'});
     close_();
     toast('Cuenta vinculada: '+(payload.given_name||payload.name));
-    requestDriveSync(true);
+    requestDriveToken(false);
   }catch(e){
     alert('No se pudo leer la credencial de Google. Inténtalo de nuevo.');
   }
@@ -368,7 +393,7 @@ function initOfficialGoogle(btnTargetId,autoPrompt){
   tryMount();
 }
 
-function requestDriveSync(silent){
+function requestDriveToken(silent){
   if(!user||!user.email)return;
   if(driveToken){syncWithDrive();return;}
   if(tokenClient){
@@ -376,9 +401,49 @@ function requestDriveSync(silent){
   }
 }
 
-async function findDriveFile(){
-  const q=encodeURIComponent("name='vault-backup.json' and 'appDataFolder' in parents and trashed=false");
-  const res=await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`,{
+async function ensureVaultFolder(){
+  if(!driveToken)return null;
+  if(vaultFolderId){
+    const chk=await fetch(`https://www.googleapis.com/drive/v3/files/${vaultFolderId}?fields=id,trashed`,{
+      headers:{Authorization:'Bearer '+driveToken}
+    });
+    if(chk.ok){
+      const d=await chk.json();
+      if(d&&d.id&&!d.trashed)return vaultFolderId;
+    }
+    vaultFolderId='';
+    localStorage.removeItem('vault_drive_folder');
+  }
+  const q=encodeURIComponent("name='Vault' and mimeType='application/vnd.google-apps.folder' and 'root' in parents and trashed=false");
+  const res=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`,{
+    headers:{Authorization:'Bearer '+driveToken}
+  });
+  if(res.ok){
+    const data=await res.json();
+    if(data.files&&data.files[0]){
+      vaultFolderId=data.files[0].id;
+      localStorage.setItem('vault_drive_folder',vaultFolderId);
+      return vaultFolderId;
+    }
+  }
+  const mk=await fetch('https://www.googleapis.com/drive/v3/files',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+driveToken,'Content-Type':'application/json'},
+    body:JSON.stringify({name:'Vault',mimeType:'application/vnd.google-apps.folder'})
+  });
+  if(mk.ok){
+    const created=await mk.json();
+    vaultFolderId=created.id;
+    localStorage.setItem('vault_drive_folder',vaultFolderId);
+    return vaultFolderId;
+  }
+  return null;
+}
+
+async function findBackupJson(folderId){
+  const parentFilter=folderId?` and '${folderId}' in parents`:'';
+  const q=encodeURIComponent(`name='vault-backup.json'${parentFilter} and trashed=false`);
+  const res=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`,{
     headers:{Authorization:'Bearer '+driveToken}
   });
   if(!res.ok)return null;
@@ -386,11 +451,54 @@ async function findDriveFile(){
   return (data.files&&data.files[0])||null;
 }
 
+async function uploadReceiptPhotoToDrive(rec,dataUrl,folderId){
+  if(!driveToken||!dataUrl||!folderId)return null;
+  const blob=dataUrlToBlob(dataUrl);
+  const safeStore=(rec.merchant||'Recibo').replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ _-]/g,'').trim().slice(0,28)||'Recibo';
+  const fileName=`${rec.date}_${safeStore}_${rCur(rec)}${Number(rec.amount).toFixed(2)}_${rec.id}.jpg`;
+  const boundary='vault_photo_boundary_'+rec.id;
+  const meta=JSON.stringify({name:fileName,parents:[folderId],mimeType:'image/jpeg'});
+  const header=`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: image/jpeg\r\n\r\n`;
+  const footer=`\r\n--${boundary}--`;
+  const multipartBody=new Blob([header,blob,footer],{type:'multipart/related; boundary='+boundary});
+  const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink',{
+    method:'POST',
+    headers:{Authorization:'Bearer '+driveToken},
+    body:multipartBody
+  });
+  if(!res.ok)return null;
+  return await res.json();
+}
+
 async function syncWithDrive(){
   if(!driveToken)return;
   try{
-    syncStatus='Sincronizando…';
-    const existing=await findDriveFile();
+    syncStatus='Sincronizando con Drive…';
+    const folderId=await ensureVaultFolder();
+    if(!folderId)return;
+
+    /* 1. Subir cualquier foto pendiente que aún no esté permanente en Drive y liberar caché local */
+    let uploadedCount=0;
+    for(const rec of R){
+      if(!rec.driveFileId){
+        const localImg=await ig(rec.id);
+        if(localImg){
+          const up=await uploadReceiptPhotoToDrive(rec,localImg,folderId);
+          if(up&&up.id){
+            rec.driveFileId=up.id;
+            rec.driveLink=up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`;
+            uploadedCount++;
+          }
+        }
+      }
+    }
+    if(uploadedCount>0){
+      store();
+      await trimLocalCache();
+    }
+
+    /* 2. Combinar historial JSON desde la carpeta Vault de Drive */
+    const existing=await findBackupJson(folderId);
     if(existing){
       const dl=await fetch(`https://www.googleapis.com/drive/v3/files/${existing.id}?alt=media`,{
         headers:{Authorization:'Bearer '+driveToken}
@@ -399,28 +507,43 @@ async function syncWithDrive(){
         const remote=await dl.json();
         if(remote&&Array.isArray(remote.receipts)){
           const map=new Map(R.map(x=>[x.id,x]));
-          let added=0;
-          remote.receipts.forEach(x=>{if(!map.has(x.id)){map.set(x.id,x);added++;}});
-          if(added>0){
+          let changed=false;
+          remote.receipts.forEach(x=>{
+            if(!map.has(x.id)){
+              map.set(x.id,{...x,hasImg:false});
+              changed=true;
+            }else{
+              const cur=map.get(x.id);
+              if(!cur.driveFileId&&x.driveFileId){
+                cur.driveFileId=x.driveFileId;
+                cur.driveLink=x.driveLink||'';
+                changed=true;
+              }
+            }
+          });
+          if(changed){
             R=[...map.values()].sort((a,b)=>b.id-a.id);
             store();
-            if(onboarded)render();
           }
         }
       }
     }
-    await pushToDrive(existing?existing.id:null);
-    syncStatus='Sincronizado con Google Drive';
+
+    /* 3. Actualizar vault-backup.json dentro de la carpeta Vault */
+    await pushJsonToDrive(existing?existing.id:null,folderId);
+    syncStatus='Fotos guardadas en Drive (Carpeta Vault)';
+    if(onboarded)render();
   }catch(_){
-    syncStatus='Guardado localmente';
+    syncStatus='Pendiente de sincronizar';
   }
 }
 
-async function pushToDrive(fileId){
+async function pushJsonToDrive(fileId,folderId){
   if(!driveToken)return;
-  const payload=JSON.stringify({mode,baseCur,rate,receipts:R,updatedAt:new Date().toISOString()});
-  const boundary='vault_sync_boundary';
-  const meta=JSON.stringify(fileId?{name:'vault-backup.json'}:{name:'vault-backup.json',parents:['appDataFolder']});
+  const cleanReceipts=R.map(({hasImg,...rest})=>rest);
+  const payload=JSON.stringify({mode,baseCur,rate,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
+  const boundary='vault_json_boundary';
+  const meta=JSON.stringify(fileId?{name:'vault-backup.json'}:{name:'vault-backup.json',parents:[folderId]});
   const body=`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
   const url=fileId
     ?`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=multipart`
@@ -430,6 +553,44 @@ async function pushToDrive(fileId){
     headers:{Authorization:'Bearer '+driveToken,'Content-Type':'multipart/related; boundary='+boundary},
     body
   });
+}
+
+async function fetchPhotoFromDrive(driveFileId){
+  if(!driveFileId)return '';
+  if(!driveToken&&user&&user.email&&tokenClient){
+    await new Promise(resolve=>{
+      const prevCb=tokenClient.callback;
+      tokenClient.callback=async r=>{
+        tokenClient.callback=prevCb;
+        if(r&&r.access_token)driveToken=r.access_token;
+        resolve();
+      };
+      try{tokenClient.requestAccessToken({prompt:'',login_hint:user.email});}catch(_){resolve();}
+    });
+  }
+  if(!driveToken)return '';
+  try{
+    const res=await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`,{
+      headers:{Authorization:'Bearer '+driveToken}
+    });
+    if(!res.ok)return '';
+    const blob=await res.blob();
+    return await blobToDataUrl(blob);
+  }catch(_){
+    return '';
+  }
+}
+
+async function clearTempCache(){
+  const uploaded=R.filter(r=>r.driveFileId&&r.hasImg);
+  if(!uploaded.length)return alert('No hay fotos temporales pendientes: ya se limpió la caché local del celular.');
+  for(const rec of uploaded){
+    await ip(rec.id,undefined);
+    rec.hasImg=false;
+  }
+  store();
+  toast(`Caché liberada (${uploaded.length} foto${uploaded.length>1?'s':''} en Drive)`);
+  if(onboarded)render();
 }
 
 function renderOnbAuth(){
@@ -447,7 +608,7 @@ function renderOnbAuth(){
     return;
   }
   slot.innerHTML=`<div class="g-official-wrap"><div id="gOfficialBtn"></div></div>
-  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">Inicia sesión automáticamente con tu cuenta de Google o continúa abajo</p>`;
+  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">Conecta tu Google para guardar todas las fotos en tu carpeta <b>Vault</b> de Drive</p>`;
   initOfficialGoogle('gOfficialBtn',true);
 }
 
@@ -462,7 +623,9 @@ function logoutUser(){
   user=null;
   driveToken='';
   syncStatus='';
+  vaultFolderId='';
   localStorage.removeItem('vault_user');
+  localStorage.removeItem('vault_drive_folder');
   if(window.google&&google.accounts&&google.accounts.id){
     try{google.accounts.id.disableAutoSelect();}catch(_){}
   }
@@ -521,17 +684,22 @@ function finishOnboarding(){
   updateUserPill();
   renderInst();
   render();
-  if(user&&user.email)requestDriveSync(true);
+  if(user&&user.email)requestDriveToken(false);
 }
 
 function accountSheet(){
+  const pendingCount=R.filter(r=>!r.driveFileId&&r.hasImg).length;
+  const cachedCount=R.filter(r=>r.driveFileId&&r.hasImg).length;
+  const folderUrl=vaultFolderId?`https://drive.google.com/drive/folders/${vaultFolderId}`:'https://drive.google.com/drive/my-drive';
   const status=user&&user.email
-    ?`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}`
-    :'<b>Sin cuenta de Google vinculada</b><br><span style="color:var(--mu);font-size:13px">Inicia sesión con Google para respaldar tus recibos automáticamente</span>';
-  open_(`<h3>Cuenta y moneda</h3>
+    ?`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} foto(s) pendiente(s) de subir a Drive</span>`:''}`
+    :'<b>Sin cuenta de Google vinculada</b><br><span style="color:var(--mu);font-size:13px">Vincula tu Google para guardar las fotos permanentemente en tu Drive y liberar espacio en el celular</span>';
+  open_(`<h3>Cuenta y respaldo en Drive</h3>
   <div style="background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:12px;font-size:14px;line-height:1.45">${status}</div>
   ${!user?`<div class="g-official-wrap" style="margin-bottom:8px"><div id="gModalBtn"></div></div>`:''}
-  ${user?`<button type="button" class="btn" style="margin-top:0" onclick="requestDriveSync(false);close_();toast('Sincronizando con Google Drive…')">☁️ Sincronizar con Google Drive</button>`:''}
+  ${user?`<button type="button" class="btn" style="margin-top:0" onclick="requestDriveToken(false);close_();toast('Subiendo fotos y datos a Drive…')">☁️ Sincronizar fotos con Drive ahora</button>`:''}
+  ${user?`<a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 Abrir carpeta Vault en Google Drive</a>`:''}
+  ${cachedCount?`<button type="button" class="btn ghost" onclick="clearTempCache();close_()">🧹 Limpiar caché temporal (${cachedCount} fotos ya en Drive)</button>`:''}
   <button type="button" class="btn ghost" onclick="close_();showOnboarding()">Cambiar moneda o cuenta inicial</button>
   ${user?`<button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión de Google</button>`:''}`);
   if(!user)initOfficialGoogle('gModalBtn',false);
@@ -623,19 +791,15 @@ function installGuideSheet(){
   <button class="btn" onclick="close_()">Got it</button>`);
 }
 
-/* ---- photos live in IndexedDB ---- */
-const idb=new Promise((ok,no)=>{const r=indexedDB.open('vault',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=no});
-const ip=async(k,v)=>{const d=await idb;return new Promise(ok=>{const t=d.transaction('img','readwrite'),s=t.objectStore('img');v===undefined?s.delete(k):s.put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const ig=async k=>{const d=await idb;return new Promise(ok=>{const g=d.transaction('img').objectStore('img').get(k);g.onsuccess=()=>ok(g.result);g.onerror=()=>ok()})};
-
 /* ---- views ---- */
 function item(r){
   const [e,c,l]=CATS[r.category]||CATS.Other;
   const rc=rCur(r),tc=targetCur();
   const conv=(mode==='COMBO'&&rc!==tc)?`<span class="amt-sub">≈ ${fmtCur(toTarget(r.amount,rc),tc)}</span>`:'';
+  const photoBadge=r.driveFileId?' • ☁️ Drive':r.hasImg?' • 📱 temporal':'';
   return `<button class="item" onclick="detail(${r.id})">
     <div class="chip" style="background:${c}1f">${e}</div>
-    <div class="grow"><b>${esc(r.merchant)}</b><small>${l} · ${rc}${r.hasImg?' • photo':''}</small></div>
+    <div class="grow"><b>${esc(r.merchant)}</b><small>${l} · ${rc}${photoBadge}</small></div>
     <div class="amt-col"><span class="amt">${fmtCur(r.amount,rc)}</span>${conv}</div>
   </button>`;
 }
@@ -866,26 +1030,81 @@ async function saveR(){
   if(!amount||amount<=0)return alert('Enter the amount on the receipt.');
   if(!merchant)return alert('Enter the store name.');
   const saveCurrency=mode==='USD'?'USD':mode==='NIO'?'NIO':recCur;
-  const btn=$('#saveBtn');btn.disabled=true;btn.textContent='Saving…';
-  const rec={id:Date.now(),amount,currency:saveCurrency,date,merchant,category:cat,notes,hasImg:!!img};
-  if(img)await ip(rec.id,img);
+  const btn=$('#saveBtn');btn.disabled=true;btn.textContent='Guardando…';
+  const capturedImg=img;
+  const rec={id:Date.now(),amount,currency:saveCurrency,date,merchant,category:cat,notes,hasImg:!!capturedImg,driveFileId:'',driveLink:''};
+
+  /* Guardar temporalmente en caché local por si no hay red en este instante */
+  if(capturedImg)await ip(rec.id,capturedImg);
   R.unshift(rec);
   if(!store()){R.shift();ip(rec.id);btn.disabled=false;btn.textContent='Save receipt';return}
-  if(driveToken)syncWithDrive();
-  mo=new Date(date+'T00:00');mo.setDate(1);close_();go('home')}
+
+  /* Si hay cuenta Google vinculada, subir permanentemente a carpeta Vault en Drive y borrar copia temporal local */
+  if(user&&user.email){
+    if(!driveToken&&tokenClient){
+      btn.textContent='Subiendo foto a Drive…';
+      await new Promise(resolve=>{
+        const prevCb=tokenClient.callback;
+        tokenClient.callback=async r=>{
+          tokenClient.callback=prevCb;
+          if(r&&r.access_token)driveToken=r.access_token;
+          resolve();
+        };
+        try{tokenClient.requestAccessToken({prompt:'',login_hint:user.email});}catch(_){resolve();}
+      });
+    }
+    if(driveToken){
+      btn.textContent='Guardando en Drive…';
+      const folderId=await ensureVaultFolder();
+      if(folderId&&capturedImg){
+        const up=await uploadReceiptPhotoToDrive(rec,capturedImg,folderId);
+        if(up&&up.id){
+          rec.driveFileId=up.id;
+          rec.driveLink=up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`;
+          /* Eliminar imagen temporal del teléfono inmediatamente tras confirmar subida a Drive */
+          await ip(rec.id,undefined);
+          rec.hasImg=false;
+          store();
+        }
+      }
+      await syncWithDrive();
+    }
+  }
+
+  mo=new Date(date+'T00:00');mo.setDate(1);close_();go('home');
+}
 
 async function detail(id){
   const r=R.find(x=>x.id==id);if(!r)return;
-  const [e,c,l]=CATS[r.category]||CATS.Other,im=r.hasImg?await ig(r.id):'';
+  const [e,c,l]=CATS[r.category]||CATS.Other;
   const rc=rCur(r),alt=rc==='USD'?'NIO':'USD';
   const eqVal=rc==='USD'?r.amount*rate:r.amount/rate;
-  open_(`<div class="det"><h3>${esc(r.merchant)}</h3>${im?`<img src="${im}" alt="Receipt photo">`:''}
+  let im=r.hasImg?await ig(r.id):'';
+  const needsCloudFetch=!im&&r.driveFileId;
+
+  open_(`<div class="det"><h3>${esc(r.merchant)}</h3>
+  <div id="detImgBox">${im?`<img src="${im}" alt="Receipt photo">`:needsCloudFetch?`<div style="background:#e8efec;border-radius:14px;padding:24px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">☁️ Cargando foto desde Google Drive…</div>`:''}</div>
   <div class="kv"><span>Amount (${rc})</span><b>${fmtCur(r.amount,rc)}</b></div>
   ${mode==='COMBO'?`<div class="kv"><span>Equivalent (${alt})</span><b>≈ ${fmtCur(eqVal,alt)}</b></div>`:''}
   <div class="kv"><span>Date</span><b>${fd(r.date,{weekday:'short',month:'long',day:'numeric',year:'numeric'})}</b></div>
-  <div class="kv"><span>Category</span><b>${e} ${l}</b></div>${r.notes?`<div class="kv"><span>Note</span><b>${esc(r.notes)}</b></div>`:''}
+  <div class="kv"><span>Category</span><b>${e} ${l}</b></div>
+  ${r.driveFileId?`<div class="kv"><span>Respaldo</span><b style="color:var(--good)">☁️ Permanente en Drive</b></div>`:''}
+  ${r.notes?`<div class="kv"><span>Note</span><b>${esc(r.notes)}</b></div>`:''}
+  ${r.driveLink?`<a class="btn ghost" href="${esc(r.driveLink)}" target="_blank" rel="noopener">📂 Ver imagen original en Drive</a>`:''}
   <button class="btn" onclick="shareR(${r.id})">📤 Share</button>
   <button class="btn danger" onclick="del(${r.id})">🗑️ Delete</button></div>`);
+
+  if(needsCloudFetch){
+    const cloudIm=await fetchPhotoFromDrive(r.driveFileId);
+    const box=$('#detImgBox');
+    if(box){
+      if(cloudIm){
+        box.innerHTML=`<img src="${cloudIm}" alt="Receipt photo">`;
+      }else{
+        box.innerHTML=`<div style="background:#e8efec;border-radius:14px;padding:16px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">Foto almacenada en tu Google Drive (Carpeta Vault).</div>`;
+      }
+    }
+  }
 }
 
 async function shareR(id){
@@ -893,7 +1112,8 @@ async function shareR(id){
   const rc=rCur(r);
   const t=`Receipt: ${r.merchant}\nDate: ${r.date}\nCategory: ${r.category}\nTotal: ${fmtCur(r.amount,rc)} (${rc})${r.notes?'\nNote: '+r.notes:''}`,n=`${r.date} - ${r.merchant} - ${fmtCur(r.amount,rc)}.jpg`;
   try{
-    const im=r.hasImg&&await ig(r.id);
+    let im=r.hasImg?await ig(r.id):'';
+    if(!im&&r.driveFileId)im=await fetchPhotoFromDrive(r.driveFileId);
     if(im&&navigator.canShare){const file=new File([await (await fetch(im)).blob()],n,{type:'image/jpeg'});
       if(navigator.canShare({files:[file]})){await navigator.share({title:r.merchant,text:t,files:[file]});return}}
     if(navigator.share){await navigator.share({title:r.merchant,text:t});return}
@@ -901,16 +1121,23 @@ async function shareR(id){
   alert(t);
 }
 
-function del(id){
+async function del(id){
   if(!confirm('Delete this receipt? This can’t be undone.'))return;
+  const target=R.find(r=>r.id==id);
+  if(target&&target.driveFileId&&driveToken){
+    fetch(`https://www.googleapis.com/drive/v3/files/${target.driveFileId}`,{
+      method:'DELETE',
+      headers:{Authorization:'Bearer '+driveToken}
+    }).catch(()=>{});
+  }
   R=R.filter(r=>r.id!=id);ip(id);store();if(driveToken)syncWithDrive();close_();render();
 }
 
 function csv(){
   const tc=targetCur(),listRows=visibleR().slice().sort((a,b)=>a.date.localeCompare(b.date));
   const rows=mode==='COMBO'
-    ?[['Date','Store','Category','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,r.merchant,r.category,rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.notes||'']})]
-    :[['Date','Store','Category','Currency','Amount','Note'],...listRows.map(r=>[r.date,r.merchant,r.category,rCur(r),r.amount.toFixed(2),r.notes||''])];
+    ?[['Date','Store','Category','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Drive Link','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,r.merchant,r.category,rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.driveLink||'',r.notes||'']})]
+    :[['Date','Store','Category','Currency','Amount','Drive Link','Note'],...listRows.map(r=>[r.date,r.merchant,r.category,rCur(r),r.amount.toFixed(2),r.driveLink||'',r.notes||''])];
   const t=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='vault-receipts.csv';a.click();
 }
@@ -920,7 +1147,7 @@ let lastBig=0;
 function countUp(el,from,to){if(from==to){el.textContent=money(to);return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
 document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast"></div>');
 function toast(msg){const t=$('#toast');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#c8a14a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+esc(msg);t.classList.remove('show');void t.offsetWidth;t.classList.add('show');if(navigator.vibrate)navigator.vibrate(12)}
-const _sv=saveR;saveR=async function(){const n=R.length;await _sv();if(R.length>n){toast('Receipt saved');notify()}};
+const _sv=saveR;saveR=async function(){const n=R.length;await _sv();if(R.length>n){const latest=R[0];toast(latest&&latest.driveFileId?'Guardado en Drive (caché limpia)':'Receipt saved');notify()}};
 
 /* ---- spending alerts ---- */
 let pd;
@@ -979,10 +1206,14 @@ async function pdf(){
     doc.autoTable({startY:108,head:[['Date','Store','Category','Note','Amount']],body,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{0:{cellWidth:62},2:{cellWidth:70},4:{halign:'right',cellWidth:86}}});
     const cs=Object.entries(CATS).map(([k,v])=>[v[2],rows.filter(r=>r.category==k).length,sumConv(rows.filter(r=>r.category==k))]).filter(x=>x[1]).map(x=>[x[0],String(x[1]),money(x[2])]);
     doc.autoTable({startY:doc.lastAutoTable.finalY+26,head:[['Category','Receipts','Total ('+tc+')']],body:cs,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{1:{halign:'right'},2:{halign:'right'}}});
-    if(ph)for(const r of rows){if(!r.hasImg)continue;const im=await ig(r.id);if(!im)continue;
+    if(ph)for(const r of rows){
+      let im=r.hasImg?await ig(r.id):'';
+      if(!im&&r.driveFileId)im=await fetchPhotoFromDrive(r.driveFileId);
+      if(!im)continue;
       doc.addPage();doc.setTextColor(20,33,28);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(`${r.merchant}   ${fmtCur(r.amount,rCur(r))}`,40,50);
       doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(107,122,116);doc.text(fd(r.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),40,65);
-      const p=doc.getImageProperties(im),s=Math.min((W-80)/p.width,(Hh-130)/p.height);doc.addImage(im,'JPEG',40,80,p.width*s,p.height*s)}
+      const p=doc.getImageProperties(im),s=Math.min((W-80)/p.width,(Hh-130)/p.height);doc.addImage(im,'JPEG',40,80,p.width*s,p.height*s)
+    }
     const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(120,130,125);doc.text(`Page ${i} of ${n}`,W/2,Hh-20,{align:'center'})}
     doc.save('vault-'+label.toLowerCase().replace(/\s+/g,'-')+'.pdf');
     close_();toast('PDF ready');
