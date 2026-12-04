@@ -144,7 +144,7 @@ button:active{transform:scale(.96)}
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 
 <script>
-const CID='';/* paste your Google Client ID between the quotes */
+const CID='94273080092-ujhraklc12csj0nak9qm8jn5tc1lhhik.apps.googleusercontent.com';
 const $=s=>document.querySelector(s);
 const CATS={Groceries:['🛒','#3f8f6b','Groceries'],Dining:['🍽️','#d17a3a','Dining'],Gas:['⛽','#b8932f','Fuel'],Utilities:['🏠','#3b7ea1','Home'],Shopping:['🛍️','#b5588a','Shopping'],Health:['💊','#c4584f','Health'],Travel:['✈️','#6d63b0','Travel'],Other:['📌','#7b8a85','Other']};
 let R=[];try{R=JSON.parse(localStorage.getItem('vault_receipts')||'[]')}catch(e){}
@@ -378,7 +378,7 @@ async function alerts(){
 
 /* ---- PDF report ---- */
 function pdfSheet(){
-  open_(`<h3>PDF report</h3><div class="f"><label>Period</label><div class="seg" id="per" style="grid-template-columns:repeat(3,1fr)"><button class="on" data-p="month">This month</button><button data-p="year">This year</button><button data-p="all">All time</button></div></div>
+  open_(`<h3>PDF report</h3><div class="f"><label>Period</label><div class="seg" id="per" style="grid-template-columns:repeat(3,1fr)"><button class="on" data-p="month">This month</button><button class="on" data-p="year">This year</button><button class="on" data-p="all">All time</button></div></div>
   <label style="display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px"><input type="checkbox" id="pp">Include receipt photos</label>
   <button class="btn" id="pgo" onclick="pdf()">Download PDF</button>`);
   $('#per').onclick=e=>{const b=e.target.closest('button');if(b)document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x==b))}}
