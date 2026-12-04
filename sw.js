@@ -1,8 +1,19 @@
-const C = 'vault-v10';
+const C = 'vault-v11';
 const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'])));
+  e.waitUntil(
+    caches.open(C).then(async c => {
+      const core = ['./', './index.html', './manifest.json'];
+      await c.addAll(core);
+      for (const icon of ['./icon-192.png', './icon-512.png']) {
+        try {
+          const res = await fetch(icon);
+          if (res.ok) await c.put(icon, res);
+        } catch (_) {}
+      }
+    })
+  );
   self.skipWaiting();
 });
 
@@ -16,11 +27,14 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+
   e.respondWith(
     fetch(e.request).then(r => {
-      if (r.ok || r.type === 'opaque') {
-        const c = r.clone();
-        caches.open(C).then(x => x.put(e.request, c));
+      if (r.ok) {
+        const clone = r.clone();
+        caches.open(C).then(x => x.put(e.request, clone));
       }
       return r;
     }).catch(() => caches.match(e.request))
@@ -59,3 +73,4 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : clients.openWindow('./')));
 });
+
