@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy Policy — Vault</title>
+<meta name="theme-color" content="#0f2a24">
+<style>
+:root{--bg:#f3f5f4;--sf:#fff;--ink:#14211c;--mu:#4e5d57;--ln:#e3e9e6;--deep:#0f2a24;--brass:#c8a14a}
+*{box-sizing:border-box;margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.6;padding:20px 16px 48px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:720px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--deep)}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--deep);display:grid;place-items:center;flex:none}
+.logo svg{width:21px;height:21px}
+.lang-sw{display:inline-flex;background:#e4eae7;border:1px solid var(--ln);border-radius:999px;padding:3px}
+.lang-sw button{border:0;background:none;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mu);cursor:pointer}
+.lang-sw button.on{background:var(--deep);color:#f4f1e8}
+.hero{background:var(--deep);color:#f4f1e8;border-radius:22px;padding:24px 22px;border-bottom:3px solid var(--brass);margin-bottom:16px}
+.hero h1{font-family:Georgia,serif;font-size:26px;letter-spacing:-.4px;margin-bottom:6px}
+.hero p{font-size:13.5px;color:#b8c7c0}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{font-size:16px;color:var(--deep);margin-bottom:10px}
+.card p,.card li{font-size:14px;color:var(--mu);margin-bottom:8px}
+.card p:last-child,.card li:last-child{margin-bottom:0}
+.card ul{padding-left:20px}
+.card code{background:#eef3f1;color:var(--deep);padding:2px 6px;border-radius:6px;font-size:12.5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;text-decoration:none;background:var(--deep);color:#f4f1e8;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:650;border-bottom:3px solid var(--brass)}
+.btn.sec{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span>Vault</span>
+    </div>
+    <div class="lang-sw" role="group" aria-label="Language selector">
+      <button type="button" id="btnEs" onclick="setLang('es',true)">Español</button>
+      <button type="button" id="btnEn" onclick="setLang('en',true)">English</button>
+    </div>
+  </div>
+
+  <!-- ESPAÑOL -->
+  <div id="contentEs">
+    <header class="hero">
+      <h1>Política de Privacidad — Vault</h1>
+      <p>Última actualización: Diciembre de 2026 · Idioma detectado automáticamente (puedes cambiarlo arriba)</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Sin servidores propios ni retención de datos por el desarrollador</h2>
+      <p><strong>Vault</strong> es una aplicación web (PWA) para registrar y consultar recibos y gastos personales. El creador y operador de Vault <strong>no opera servidores externos propios para almacenar, recolectar, vender ni inspeccionar</strong> tus recibos, fotografías, montos, notas ni historial financiero.</p>
+      <p>La información que registras vive exclusivamente en dos lugares bajo tu control:</p>
+      <ul>
+        <li><strong>Tu propio Google Drive:</strong> Una carpeta llamada <code>Vault</code> creada dentro de tu cuenta personal de Google Drive, donde se guardan tus recibos en <code>vault-backup.json</code> y las imágenes de tus recibos.</li>
+        <li><strong>El almacenamiento local de tu navegador:</strong> Datos de sesión, preferencias de moneda (<code>NIO</code>, <code>USD</code> o <code>COMBO</code>), tasa de cambio y caché temporal en <code>localStorage</code> e <code>IndexedDB</code>, aislados por correo de Google.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Cuenta de Google obligatoria y alcance de Google Drive</h2>
+      <p>Vault requiere iniciar sesión con una cuenta de Google para funcionar y separar los registros de cada usuario:</p>
+      <ul>
+        <li><strong>Datos de perfil de Google:</strong> Al iniciar sesión con Google Identity Services, la aplicación lee tu identidad básica (correo electrónico, nombre y foto de perfil) únicamente en tu navegador para identificar tu cuenta activa y mantener separados los datos entre distintas cuentas.</li>
+        <li><strong>Permiso limitado <code>https://www.googleapis.com/auth/drive.file</code>:</strong> Este permiso se solicita para crear y administrar únicamente los archivos y carpetas creados por Vault en tu Google Drive (como la carpeta <code>Vault</code>, el respaldo <code>vault-backup.json</code> y las fotos de recibos subidas desde la app). Vault <strong>no accede, lee, modifica ni elimina</strong> otros archivos o carpetas personales de tu Google Drive.</li>
+        <li><strong>Cumplimiento con API Services de Google:</strong> El uso y la transferencia de información obtenida desde las API de Google por parte de Vault se ajustan a la <em>Política de Datos de Usuario de los Servicios API de Google</em>, incluidos los requisitos de <em>Uso Limitado</em>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Escaneo de recibos (OCR) y caché temporal</h2>
+      <ul>
+        <li><strong>Lectura óptica en el dispositivo (OCR):</strong> Cuando tomas o eliges una foto de un recibo, el reconocimiento de texto se ejecuta localmente en tu navegador mediante <code>Tesseract.js</code>. Las imágenes no se envían a servidores de terceros para su lectura OCR.</li>
+        <li><strong>Caché local y limpieza:</strong> Las fotos capturadas pueden guardarse temporalmente en <code>IndexedDB</code> mientras se suben a tu carpeta <code>Vault</code> en Google Drive o para acelerar su visualización; al subirse a Drive o al limpiar la caché temporal desde la app, pueden retirarse del almacenamiento local del dispositivo.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Exportación, eliminación y revocación</h2>
+      <p>Tú conservas el control total sobre tus registros:</p>
+      <ul>
+        <li>Puedes exportar tus datos en CSV o PDF desde la sección <em>Reports</em>.</li>
+        <li>Puedes eliminar recibos desde la app (lo cual también solicita eliminar el archivo vinculado en tu carpeta de Drive si tienes sesión activa de Drive), borrar la carpeta <code>Vault</code> en Google Drive o limpiar los datos del sitio en tu navegador.</li>
+        <li>Puedes revocar el acceso de Vault a tu cuenta de Google en cualquier momento desde <strong>myaccount.google.com/permissions</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Contacto</h2>
+      <p>Si tienes preguntas sobre esta Política de Privacidad o sobre el funcionamiento de Vault, contáctanos en: <strong>TU_CORREO_DE_CONTACTO@gmail.com</strong></p>
+    </section>
+
+    <div class="actions">
+      <a class="btn" href="./index.html">← Volver a Vault</a>
+      <a class="btn sec" href="#top" onclick="setLang('en',true);return false;">Read in English</a>
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="contentEn" style="display:none">
+    <header class="hero">
+      <h1>Privacy Policy — Vault</h1>
+      <p>Last updated: December 2026 · Auto-detected from browser language (switchable above)</p>
+    </header>
+
+    <section class="card">
+      <h2>1. No Developer Servers or Data Retention</h2>
+      <p><strong>Vault</strong> is a web application (PWA) for tracking personal receipts and expenses. The developer and operator of Vault <strong>does not operate external backend servers to collect, store, sell, or access</strong> your receipts, photos, amounts, notes, or financial records.</p>
+      <p>All data you enter stays strictly under your control in two places:</p>
+      <ul>
+        <li><strong>Your own Google Drive:</strong> A folder named <code>Vault</code> created inside your personal Google Drive account, storing your receipt records in <code>vault-backup.json</code> and uploaded receipt images.</li>
+        <li><strong>Your browser's local storage:</strong> Session info, currency settings (<code>NIO</code>, <code>USD</code>, or <code>COMBO</code>), exchange rate, and temporary cache in <code>localStorage</code> and <code>IndexedDB</code>, partitioned by Google account email.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Required Google Sign-In and Google Drive Scope</h2>
+      <p>Vault requires signing in with a Google account to operate and keep each account's records separate:</p>
+      <ul>
+        <li><strong>Google profile information:</strong> When signing in via Google Identity Services, Vault reads basic profile details (email address, name, and profile picture) solely in your browser to identify the signed-in account and isolate data across accounts.</li>
+        <li><strong>Restricted/file-scoped access via <code>https://www.googleapis.com/auth/drive.file</code>:</strong> This scope is used solely to create and manage files and folders created by Vault in your Google Drive (such as the <code>Vault</code> folder, <code>vault-backup.json</code>, and receipt photos uploaded from the app). Vault <strong>does not access, read, modify, or delete</strong> other files or folders in your Google Drive.</li>
+        <li><strong>Google API Services User Data Policy:</strong> Vault's use and transfer to any other app of information received from Google APIs adheres to the <em>Google API Services User Data Policy</em>, including the <em>Limited Use</em> requirements.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. On-Device Receipt OCR and Temporary Cache</h2>
+      <ul>
+        <li><strong>Local OCR processing:</strong> When you capture or select a receipt image, text recognition runs locally inside your browser using <code>Tesseract.js</code>. Receipt images are not sent to external third-party servers for OCR processing.</li>
+        <li><strong>Local cache &amp; cleanup:</strong> Captured images may be temporarily stored in <code>IndexedDB</code> while uploading to your <code>Vault</code> folder in Google Drive or for quick viewing; once uploaded to Drive or when you clear temporary cache in the app, local device cache can be freed.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Export, Deletion, and Revoking Access</h2>
+      <p>You keep full control over your records:</p>
+      <ul>
+        <li>You can export your data as CSV or PDF from the <em>Reports</em> tab.</li>
+        <li>You can delete receipts in the app (which also requests deletion of the linked file in your Drive folder when an active Drive token is available), remove the <code>Vault</code> folder in Google Drive, or clear site storage in your browser.</li>
+        <li>You can revoke Vault's access to your Google account at any time at <strong>myaccount.google.com/permissions</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Contact</h2>
+      <p>If you have questions about this Privacy Policy or Vault, contact: <strong>TU_CORREO_DE_CONTACTO@gmail.com</strong></p>
+    </section>
+
+    <div class="actions">
+      <a class="btn" href="./index.html">← Back to Vault</a>
+      <a class="btn sec" href="#top" onclick="setLang('es',true);return false;">Leer en Español</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function setLang(lang, manual){
+  const isEn = lang === 'en';
+  document.documentElement.lang = isEn ? 'en' : 'es';
+  document.title = isEn ? 'Privacy Policy — Vault' : 'Política de Privacidad — Vault';
+  document.getElementById('contentEs').style.display = isEn ? 'none' : 'block';
+  document.getElementById('contentEn').style.display = isEn ? 'block' : 'none';
+  document.getElementById('btnEs').classList.toggle('on', !isEn);
+  document.getElementById('btnEn').classList.toggle('on', isEn);
+  if(manual){
+    try{ localStorage.setItem('vault_privacy_lang', isEn ? 'en' : 'es'); }catch(_){}
+  }
+}
+
+(function initLang(){
+  let saved = '';
+  try{ saved = localStorage.getItem('vault_privacy_lang') || ''; }catch(_){}
+  if(saved === 'en' || saved === 'es'){
+    setLang(saved, false);
+    return;
+  }
+  const prefs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || 'es'];
+  const wantsEn = prefs.some(l => String(l).toLowerCase().startsWith('en'));
+  setLang(wantsEn ? 'en' : 'es', false);
+})();
+</script>
+</body>
+</html>
