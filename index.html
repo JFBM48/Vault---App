@@ -36,7 +36,7 @@ button:active{transform:scale(.96)}
 .mo button:disabled{opacity:.3}
 .mo span{font-size:12.5px;font-weight:600;min-width:86px;text-align:center}
 
-/* Onboarding / Welcome screen */
+/* Onboarding / Required Google Sign-In */
 .onb{min-height:calc(100dvh - 32px);display:flex;flex-direction:column;justify-content:center;padding:12px 0 24px}
 .onb-hero{background:var(--deep);color:#f4f1e8;border-radius:24px;padding:24px 20px;border-bottom:3px solid var(--brass);text-align:center;margin-bottom:16px}
 .onb-logo{width:54px;height:54px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff22;display:grid;place-items:center;margin:0 auto 12px}
@@ -128,7 +128,7 @@ button:active{transform:scale(.96)}
 .track i{display:block;height:100%;border-radius:5px;animation:wid .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*80ms)}
 @keyframes wid{from{width:0}}
 .btn{width:100%;padding:15px;border-radius:14px;background:var(--deep);color:#f4f1e8;font-weight:650;font-size:15px;border-bottom:3px solid var(--brass);display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;margin-top:10px}
-.btn:disabled{opacity:.6}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
 .btn.danger{background:var(--sf);color:var(--bad);border:1px solid var(--ln)}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#ffffffee;backdrop-filter:blur(14px);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
@@ -205,16 +205,16 @@ button:active{transform:scale(.96)}
 </head>
 <body>
 <div class="app">
-  <!-- First-run Onboarding / Official Google Sign-In & Currency Selection -->
+  <!-- Required Google Sign-In & Setup Screen -->
   <section class="onb hide" id="onbView">
     <div class="onb-hero">
       <div class="onb-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h1>Vault</h1>
-      <p>Escanea recibos al instante: las fotos se guardan de forma permanente en tu Google Drive y no ocupan espacio en tu celular.</p>
+      <p>Inicia sesión con tu cuenta de Google para usar Vault y respaldar tus recibos en tu carpeta de Google Drive.</p>
     </div>
 
     <div class="onb-card">
-      <h2>1. Cuenta de Google (Carpeta Vault en Drive)</h2>
+      <h2>1. Cuenta de Google obligatoria</h2>
       <div id="onbAuthSlot"></div>
     </div>
 
@@ -243,17 +243,17 @@ button:active{transform:scale(.96)}
       </div>
     </div>
 
-    <button type="button" class="btn" style="margin-top:2px" onclick="finishOnboarding()">Continuar a Vault →</button>
+    <button type="button" class="btn" id="onbEnterBtn" style="margin-top:2px" onclick="finishOnboarding()">Continuar a Vault →</button>
   </section>
 
   <!-- Main App Shell -->
-  <div id="appShell">
+  <div id="appShell" class="hide">
     <div class="top">
       <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Vault</div>
       <div class="top-r">
         <button class="usr-pill" id="usrBtn" onclick="accountSheet()" title="Cuenta y Drive">
-          <div class="usr-av" id="usrAv">V</div>
-          <span id="usrName">Cuenta</span>
+          <div class="usr-av" id="usrAv">G</div>
+          <span id="usrName">Google</span>
         </button>
         <div class="mo"><button id="prev" aria-label="Previous month">‹</button><span id="ml"></span><button id="next" aria-label="Next month">›</button></div>
       </div>
@@ -263,9 +263,9 @@ button:active{transform:scale(.96)}
   </div>
 </div>
 
-<button class="fab" id="add" aria-label="Add receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="fab hide" id="add" aria-label="Add receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
-<nav class="nav" id="bottomNav"><div id="nav">
+<nav class="nav hide" id="bottomNav"><div id="nav">
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H15v-7H9v7H3z"/></svg>Home</button>
   <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipts</button>
   <button data-v="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Reports</button>
@@ -279,29 +279,86 @@ const CID='94273080092-ujhraklc12csj0nak9qm8jn5tc1lhhik.apps.googleusercontent.c
 const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
 const CATS={Groceries:['🛒','#3f8f6b','Groceries'],Dining:['🍽️','#d17a3a','Dining'],Gas:['⛽','#b8932f','Fuel'],Utilities:['🏠','#3b7ea1','Home'],Shopping:['🛍️','#b5588a','Shopping'],Health:['💊','#c4584f','Health'],Travel:['✈️','#6d63b0','Travel'],Other:['📌','#7b8a85','Other']};
 
-let R=[];try{R=JSON.parse(localStorage.getItem('vault_receipts')||'[]')}catch(e){}
 let user=null;try{user=JSON.parse(localStorage.getItem('vault_user')||'null')}catch(e){}
-let onboarded=localStorage.getItem('vault_onboarded')==='1';
-let mode=localStorage.getItem('vault_mode')||'NIO';
-let baseCur=localStorage.getItem('vault_cur')||'NIO';
-let rate=parseFloat(localStorage.getItem('vault_rate')||'36.68')||36.68;
-let view='home',mo=new Date(),q='',flt='All',img='',cat='Groceries',recCur=baseCur,scope='month',camStream=null;mo.setDate(1);
-let driveToken=sessionStorage.getItem('vault_dt')||'',
-    driveExp=Number(sessionStorage.getItem('vault_dt_exp')||0),
-    tokenClient=null,
-    syncStatus='',
-    vaultFolderId=localStorage.getItem('vault_drive_folder')||'';
+const hasGoogleAccount=()=>Boolean(user&&user.email&&user.email.trim());
+const acctKey=()=>hasGoogleAccount()?user.email.toLowerCase().trim():'';
+const kRec=()=>'vault_receipts_'+acctKey();
+const kMode=()=>'vault_mode_'+acctKey();
+const kCur=()=>'vault_cur_'+acctKey();
+const kRate=()=>'vault_rate_'+acctKey();
+const kOnb=()=>'vault_onboarded_'+acctKey();
+const kFolder=()=>'vault_drive_folder_'+acctKey();
 
-const hasValidToken=()=>Boolean(driveToken&&Date.now()<driveExp);
+let R=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,vaultFolderId='';
+let driveToken='',driveExp=0,tokenClient=null,syncStatus='';
+let view='home',mo=new Date(),q='',flt='All',img='',cat='Groceries',recCur='NIO',scope='month',camStream=null,lastBig=0;
+mo.setDate(1);
+
+function loadAccountState(){
+  if(!hasGoogleAccount()){
+    R=[];
+    onboarded=false;
+    mode='NIO';
+    baseCur='NIO';
+    rate=36.68;
+    vaultFolderId='';
+    recCur='NIO';
+    driveToken='';
+    driveExp=0;
+    syncStatus='';
+    lastBig=0;
+    return;
+  }
+
+  const ak=acctKey();
+  const legacyRec=localStorage.getItem('vault_receipts');
+  if(legacyRec!==null&&localStorage.getItem(kRec())===null){
+    localStorage.setItem(kRec(),legacyRec);
+    if(localStorage.getItem('vault_mode'))localStorage.setItem(kMode(),localStorage.getItem('vault_mode'));
+    if(localStorage.getItem('vault_cur'))localStorage.setItem(kCur(),localStorage.getItem('vault_cur'));
+    if(localStorage.getItem('vault_rate'))localStorage.setItem(kRate(),localStorage.getItem('vault_rate'));
+    if(localStorage.getItem('vault_onboarded'))localStorage.setItem(kOnb(),localStorage.getItem('vault_onboarded'));
+    if(localStorage.getItem('vault_drive_folder'))localStorage.setItem(kFolder(),localStorage.getItem('vault_drive_folder'));
+    ['vault_receipts','vault_mode','vault_cur','vault_rate','vault_onboarded','vault_drive_folder'].forEach(k=>localStorage.removeItem(k));
+  }
+
+  R=[];
+  try{R=JSON.parse(localStorage.getItem(kRec())||'[]')}catch(e){R=[]}
+  if(!Array.isArray(R))R=[];
+
+  onboarded=localStorage.getItem(kOnb())==='1';
+  mode=localStorage.getItem(kMode())||'NIO';
+  baseCur=localStorage.getItem(kCur())||'NIO';
+  rate=parseFloat(localStorage.getItem(kRate())||'36.68')||36.68;
+  vaultFolderId=localStorage.getItem(kFolder())||'';
+  recCur=mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
+
+  const savedTokEmail=sessionStorage.getItem('vault_dt_user')||'';
+  if(savedTokEmail===ak){
+    driveToken=sessionStorage.getItem('vault_dt')||'';
+    driveExp=Number(sessionStorage.getItem('vault_dt_exp')||0);
+  }else{
+    driveToken='';
+    driveExp=0;
+    sessionStorage.removeItem('vault_dt');
+    sessionStorage.removeItem('vault_dt_exp');
+    sessionStorage.removeItem('vault_dt_user');
+  }
+  syncStatus='';
+  lastBig=0;
+}
+
+const hasValidToken=()=>Boolean(hasGoogleAccount()&&driveToken&&Date.now()<driveExp&&(sessionStorage.getItem('vault_dt_user')||'')===acctKey());
 const saveDriveToken=res=>{
-  if(!res||!res.access_token)return;
+  if(!hasGoogleAccount()||!res||!res.access_token)return;
   driveToken=res.access_token;
   driveExp=Date.now()+((Number(res.expires_in)||3500)-120)*1000;
   sessionStorage.setItem('vault_dt',driveToken);
   sessionStorage.setItem('vault_dt_exp',String(driveExp));
+  sessionStorage.setItem('vault_dt_user',acctKey());
 };
 
-const store=()=>{try{localStorage.setItem('vault_receipts',JSON.stringify(R));return true}catch(e){alert('Almacenamiento lleno. Exporta tus recibos desde Reports.');return false}};
+const store=()=>{if(!hasGoogleAccount())return false;try{localStorage.setItem(kRec(),JSON.stringify(R));return true}catch(e){alert('Almacenamiento lleno. Exporta tus recibos desde Reports.');return false}};
 const rCur=r=>(r.currency==='USD'||r.currency==='NIO')?r.currency:'NIO';
 const visibleR=()=>mode==='COMBO'?R:R.filter(r=>rCur(r)===mode);
 const fmtCur=(n,c)=>(c==='USD'?'$':'C$')+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -321,10 +378,11 @@ const sumRaw=(a,c)=>a.filter(r=>rCur(r)===c).reduce((t,r)=>t+r.amount,0);
 const fd=(s,o)=>new Date(s+'T00:00').toLocaleDateString('en-US',o);
 const shift=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
 
-/* ---- Caché temporal local (IndexedDB) + Respaldo permanente en Google Drive (Carpeta visible "Vault") ---- */
+/* ---- Caché temporal local (IndexedDB por cuenta) + Respaldo permanente en Google Drive ---- */
+const idbKey=id=>acctKey()+':'+id;
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('vault',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=no});
-const ip=async(k,v)=>{const d=await idb;return new Promise(ok=>{const t=d.transaction('img','readwrite'),s=t.objectStore('img');v===undefined?s.delete(k):s.put(v,k);t.oncomplete=ok;t.onerror=ok})};
-const ig=async k=>{const d=await idb;return new Promise(ok=>{const g=d.transaction('img').objectStore('img').get(k);g.onsuccess=()=>ok(g.result);g.onerror=()=>ok()})};
+const ip=async(k,v)=>{if(!hasGoogleAccount())return;const d=await idb;return new Promise(ok=>{const t=d.transaction('img','readwrite'),s=t.objectStore('img');v===undefined?s.delete(idbKey(k)):s.put(v,idbKey(k));t.oncomplete=ok;t.onerror=ok})};
+const ig=async k=>{if(!hasGoogleAccount())return;const d=await idb;return new Promise(ok=>{const g=d.transaction('img').objectStore('img').get(idbKey(k));g.onsuccess=()=>ok(g.result);g.onerror=()=>ok()})};
 
 const dataUrlToBlob=dataUrl=>{
   const [hdr,b64]=dataUrl.split(',');
@@ -350,6 +408,7 @@ function handleGoogleCredential(resp){
     const base64=resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
     const json=decodeURIComponent(atob(base64).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));
     const payload=JSON.parse(json);
+    if(!payload||!payload.email)return alert('La cuenta de Google no devolvió un correo válido.');
     saveUser({name:payload.name||payload.given_name||'Usuario',email:payload.email,pic:payload.picture||'',sub:payload.sub||'',provider:'google'});
     close_();
     toast('Cuenta vinculada: '+(payload.given_name||payload.name));
@@ -365,7 +424,7 @@ function initOfficialGoogle(btnTargetId,autoPrompt){
       google.accounts.id.initialize({
         client_id:CID,
         callback:handleGoogleCredential,
-        auto_select:true,
+        auto_select:false,
         context:'signin'
       });
       const el=document.getElementById(btnTargetId);
@@ -381,7 +440,7 @@ function initOfficialGoogle(btnTargetId,autoPrompt){
           width:Math.min(340,el.parentElement?el.parentElement.clientWidth-8:320)
         });
       }
-      if(autoPrompt&&!user){
+      if(autoPrompt&&!hasGoogleAccount()){
         try{google.accounts.id.prompt();}catch(_){}
       }
       if(!tokenClient&&google.accounts.oauth2){
@@ -404,7 +463,7 @@ function initOfficialGoogle(btnTargetId,autoPrompt){
 }
 
 function requestDriveToken(silent){
-  if(!user||!user.email)return;
+  if(!hasGoogleAccount())return;
   if(hasValidToken()){syncWithDrive();return;}
   if(tokenClient){
     try{tokenClient.requestAccessToken({prompt:silent?'none':'consent',login_hint:user.email});}catch(_){}
@@ -422,7 +481,7 @@ async function ensureVaultFolder(){
       if(d&&d.id&&!d.trashed)return vaultFolderId;
     }
     vaultFolderId='';
-    localStorage.removeItem('vault_drive_folder');
+    localStorage.removeItem(kFolder());
   }
   const q=encodeURIComponent("name='Vault' and mimeType='application/vnd.google-apps.folder' and 'root' in parents and trashed=false");
   const res=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`,{
@@ -432,7 +491,7 @@ async function ensureVaultFolder(){
     const data=await res.json();
     if(data.files&&data.files[0]){
       vaultFolderId=data.files[0].id;
-      localStorage.setItem('vault_drive_folder',vaultFolderId);
+      localStorage.setItem(kFolder(),vaultFolderId);
       return vaultFolderId;
     }
   }
@@ -444,7 +503,7 @@ async function ensureVaultFolder(){
   if(mk.ok){
     const created=await mk.json();
     vaultFolderId=created.id;
-    localStorage.setItem('vault_drive_folder',vaultFolderId);
+    localStorage.setItem(kFolder(),vaultFolderId);
     return vaultFolderId;
   }
   return null;
@@ -484,11 +543,12 @@ async function uploadReceiptPhotoToDrive(rec,dataUrl,folderId){
 }
 
 async function syncWithDrive(){
-  if(!hasValidToken())return;
+  if(!hasValidToken()||!hasGoogleAccount())return;
+  const syncUserEmail=acctKey();
   try{
     syncStatus='Sincronizando con Drive…';
     const folderId=await ensureVaultFolder();
-    if(!folderId)return;
+    if(!folderId||acctKey()!==syncUserEmail)return;
 
     let uploadedCount=0;
     for(const rec of R){
@@ -510,13 +570,13 @@ async function syncWithDrive(){
     }
 
     const existing=await findBackupJson(folderId);
-    if(existing){
+    if(existing&&acctKey()===syncUserEmail){
       const dl=await fetch(`https://www.googleapis.com/drive/v3/files/${existing.id}?alt=media`,{
         headers:{Authorization:'Bearer '+driveToken}
       });
       if(dl.ok){
         const remote=await dl.json();
-        if(remote&&Array.isArray(remote.receipts)){
+        if(remote&&Array.isArray(remote.receipts)&&acctKey()===syncUserEmail){
           const map=new Map(R.map(x=>[x.id,x]));
           let changed=false;
           remote.receipts.forEach(x=>{
@@ -540,9 +600,11 @@ async function syncWithDrive(){
       }
     }
 
-    await pushJsonToDrive(existing?existing.id:null,folderId);
-    syncStatus='Fotos guardadas en Drive (Carpeta Vault)';
-    if(onboarded)render();
+    if(acctKey()===syncUserEmail){
+      await pushJsonToDrive(existing?existing.id:null,folderId);
+      syncStatus='Fotos guardadas en Drive (Carpeta Vault)';
+      if(onboarded&&hasGoogleAccount())render();
+    }
   }catch(_){
     syncStatus='Pendiente de sincronizar';
   }
@@ -551,7 +613,7 @@ async function syncWithDrive(){
 async function pushJsonToDrive(fileId,folderId){
   if(!hasValidToken())return;
   const cleanReceipts=R.map(({hasImg,...rest})=>rest);
-  const payload=JSON.stringify({mode,baseCur,rate,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
+  const payload=JSON.stringify({owner:acctKey(),mode,baseCur,rate,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
   const boundary='vault_json_boundary';
   const meta=JSON.stringify(fileId?{name:'vault-backup.json'}:{name:'vault-backup.json',parents:[folderId]});
   const body=new Blob([
@@ -570,8 +632,8 @@ async function pushJsonToDrive(fileId,folderId){
 }
 
 async function fetchPhotoFromDrive(driveFileId){
-  if(!driveFileId)return '';
-  if(!hasValidToken()&&user&&user.email&&tokenClient){
+  if(!driveFileId||!hasGoogleAccount())return '';
+  if(!hasValidToken()&&tokenClient){
     await new Promise(resolve=>{
       const timer=setTimeout(resolve,3500);
       const prevCb=tokenClient.callback;
@@ -598,6 +660,7 @@ async function fetchPhotoFromDrive(driveFileId){
 }
 
 async function clearTempCache(){
+  if(!hasGoogleAccount())return;
   const uploaded=R.filter(r=>r.driveFileId&&r.hasImg);
   if(!uploaded.length)return alert('No hay fotos temporales pendientes: ya se limpió la caché local del celular.');
   for(const rec of uploaded){
@@ -609,48 +672,63 @@ async function clearTempCache(){
   if(onboarded)render();
 }
 
+function syncContinueButton(){
+  const btn=$('#onbEnterBtn');
+  if(!btn)return;
+  const signed=hasGoogleAccount();
+  btn.disabled=!signed;
+  btn.textContent=signed?'Continuar a Vault →':'Inicia sesión con Google para continuar';
+}
+
 function renderOnbAuth(){
   const slot=$('#onbAuthSlot');
   if(!slot)return;
-  if(user&&user.email){
+  if(hasGoogleAccount()){
     const ini=(user.name||user.email||'G')[0].toUpperCase();
     slot.innerHTML=`<div class="g-signed">
       <div class="g-signed-info">
         <div class="usr-av">${user.pic?`<img src="${esc(user.pic)}" alt="">`:esc(ini)}</div>
         <div style="min-width:0"><b>${esc(user.name||'Usuario Google')}</b><small>${esc(user.email)}</small></div>
       </div>
-      <button type="button" class="g-change" onclick="logoutUser()">Cerrar</button>
+      <button type="button" class="g-change" onclick="logoutUser()">Cambiar</button>
     </div>`;
+    syncContinueButton();
     return;
   }
   slot.innerHTML=`<div class="g-official-wrap"><div id="gOfficialBtn"></div></div>
-  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">Conecta tu Google para guardar todas las fotos en tu carpeta <b>Vault</b> de Drive</p>`;
+  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">Es obligatorio iniciar sesión con Google para acceder a Vault y a tu carpeta <b>Vault</b> en Drive.</p>`;
+  syncContinueButton();
   initOfficialGoogle('gOfficialBtn',true);
 }
 
 function saveUser(u){
   user=u;
   localStorage.setItem('vault_user',JSON.stringify(user));
+  loadAccountState();
   renderOnbAuth();
   updateUserPill();
+  if(!onboarded){
+    showOnboarding();
+  }else{
+    $('#onbView').classList.add('hide');
+    $('#appShell').classList.remove('hide');
+    $('#add').classList.remove('hide');
+    $('#bottomNav').classList.remove('hide');
+    renderInst();
+    render();
+  }
 }
 
 function logoutUser(){
   user=null;
-  driveToken='';
-  driveExp=0;
-  syncStatus='';
-  vaultFolderId='';
-  sessionStorage.removeItem('vault_dt');
-  sessionStorage.removeItem('vault_dt_exp');
   localStorage.removeItem('vault_user');
-  localStorage.removeItem('vault_drive_folder');
+  loadAccountState();
   if(window.google&&google.accounts&&google.accounts.id){
     try{google.accounts.id.disableAutoSelect();}catch(_){}
   }
   close_();
-  renderOnbAuth();
   updateUserPill();
+  showOnboarding();
   toast('Sesión cerrada');
 }
 
@@ -665,13 +743,13 @@ function selectOnbMode(m){
 function updateUserPill(){
   const av=$('#usrAv'),nm=$('#usrName');
   if(!av||!nm)return;
-  if(user&&user.email){
+  if(hasGoogleAccount()){
     const ini=(user.name||user.email||'G')[0].toUpperCase();
     av.innerHTML=user.pic?`<img src="${esc(user.pic)}" alt="">`:esc(ini);
     nm.textContent=user.name||user.email.split('@')[0];
   }else{
-    av.textContent=mode==='USD'?'$':mode==='NIO'?'C$':'⇄';
-    nm.textContent=mode==='USD'?'USD':mode==='NIO'?'Córdobas':'Combinado';
+    av.textContent='G';
+    nm.textContent='Sin sesión';
   }
 }
 
@@ -687,14 +765,19 @@ function showOnboarding(){
 }
 
 function finishOnboarding(){
+  if(!hasGoogleAccount()){
+    alert('Debes iniciar sesión con tu cuenta de Google para continuar.');
+    renderOnbAuth();
+    return;
+  }
   const ri=$('#onbRate');
   if(ri){
     const v=parseFloat(ri.value);
-    if(v&&v>0){rate=v;localStorage.setItem('vault_rate',String(rate));}
+    if(v&&v>0){rate=v;localStorage.setItem(kRate(),String(rate));}
   }
-  localStorage.setItem('vault_mode',mode);
-  localStorage.setItem('vault_cur',baseCur);
-  localStorage.setItem('vault_onboarded','1');
+  localStorage.setItem(kMode(),mode);
+  localStorage.setItem(kCur(),baseCur);
+  localStorage.setItem(kOnb(),'1');
   onboarded=true;
   $('#onbView').classList.add('hide');
   $('#appShell').classList.remove('hide');
@@ -703,31 +786,29 @@ function finishOnboarding(){
   updateUserPill();
   renderInst();
   render();
-  if(user&&user.email)requestDriveToken(false);
+  requestDriveToken(false);
 }
 
 function accountSheet(){
+  if(!hasGoogleAccount())return showOnboarding();
   const pendingCount=R.filter(r=>!r.driveFileId&&r.hasImg).length;
   const cachedCount=R.filter(r=>r.driveFileId&&r.hasImg).length;
   const folderUrl=vaultFolderId?`https://drive.google.com/drive/folders/${vaultFolderId}`:'https://drive.google.com/drive/my-drive';
-  const status=user&&user.email
-    ?`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} foto(s) pendiente(s) de subir a Drive</span>`:''}`
-    :'<b>Sin cuenta de Google vinculada</b><br><span style="color:var(--mu);font-size:13px">Vincula tu Google para guardar las fotos permanentemente en tu Drive y liberar espacio en el celular</span>';
+  const status=`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span><br><span style="color:var(--mu);font-size:12px">Recibos en esta cuenta: <b>${R.length}</b></span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} foto(s) pendiente(s) de subir a Drive</span>`:''}`;
   open_(`<h3>Cuenta y respaldo en Drive</h3>
   <div style="background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:12px;font-size:14px;line-height:1.45">${status}</div>
-  ${!user?`<div class="g-official-wrap" style="margin-bottom:8px"><div id="gModalBtn"></div></div>`:''}
-  ${user?`<button type="button" class="btn" style="margin-top:0" onclick="requestDriveToken(false);close_();toast('Sincronizando con Drive…')">☁️ Sincronizar fotos con Drive ahora</button>`:''}
-  ${user?`<a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 Abrir carpeta Vault en Google Drive</a>`:''}
+  <button type="button" class="btn" style="margin-top:0" onclick="requestDriveToken(false);close_();toast('Sincronizando con Drive…')">☁️ Sincronizar fotos con Drive ahora</button>
+  <a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 Abrir carpeta Vault en Google Drive</a>
   ${cachedCount?`<button type="button" class="btn ghost" onclick="clearTempCache();close_()">🧹 Limpiar caché temporal (${cachedCount} fotos ya en Drive)</button>`:''}
-  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">Cambiar moneda o cuenta inicial</button>
-  ${user?`<button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión de Google</button>`:''}`);
-  if(!user)initOfficialGoogle('gModalBtn',false);
+  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">Cambiar moneda o preferencias</button>
+  <button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión de Google</button>`);
 }
 
 function setMode(m){
+  if(!hasGoogleAccount())return showOnboarding();
   mode=['COMBO','NIO','USD'].includes(m)?m:'NIO';
-  if(mode==='NIO'||mode==='USD'){baseCur=mode;localStorage.setItem('vault_cur',baseCur);}
-  localStorage.setItem('vault_mode',mode);
+  if(mode==='NIO'||mode==='USD'){baseCur=mode;localStorage.setItem(kCur(),baseCur);}
+  localStorage.setItem(kMode(),mode);
   lastBig=0;
   updateUserPill();
   render();
@@ -735,23 +816,26 @@ function setMode(m){
 }
 
 function setBaseCur(c){
+  if(!hasGoogleAccount())return showOnboarding();
   baseCur=c==='USD'?'USD':'NIO';
-  localStorage.setItem('vault_cur',baseCur);
+  localStorage.setItem(kCur(),baseCur);
   lastBig=0;
   render();
 }
 
 function saveRate(val){
+  if(!hasGoogleAccount())return showOnboarding();
   const v=parseFloat(val);
   if(!v||v<=0)return alert('Ingresa una tasa de cambio válida (ej. 36.68).');
   rate=v;
-  localStorage.setItem('vault_rate',String(rate));
+  localStorage.setItem(kRate(),String(rate));
   lastBig=0;
   toast('Tasa actualizada: 1 USD = C$'+rate.toFixed(2));
   render();
 }
 
 function editRateSheet(){
+  if(!hasGoogleAccount())return showOnboarding();
   open_(`<h3>Exchange rate</h3>
   <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">Define cuántos Córdobas equivalen a 1 Dólar para combinar los montos.</p>
   <div class="f"><label>1 USD equivale a (C$)</label>
@@ -778,7 +862,7 @@ window.addEventListener('appinstalled',()=>{
 function renderInst(){
   const slot=$('#instSlot');
   if(!slot)return;
-  if(isStandalone()){slot.innerHTML='';return;}
+  if(isStandalone()||!hasGoogleAccount()){slot.innerHTML='';return;}
   slot.innerHTML=`<div class="inst">
     <div class="inst-txt"><b>Instalar Vault en tu teléfono</b><small>Acceso directo y uso sin conexión</small></div>
     <button class="inst-go" onclick="triggerInstall()">📲 Instalar</button>
@@ -884,6 +968,7 @@ function rep(){
 }
 
 function render(){
+  if(!hasGoogleAccount())return showOnboarding();
   $('#ml').textContent=mo.toLocaleDateString('en-US',{month:'long',year:'numeric'});
   $('#next').disabled=key(mo)>=key(new Date());
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
@@ -893,7 +978,7 @@ function render(){
   if(view=='list')draw();
   if(alertsOn())pushData();
 }
-const go=v=>{view=v;render();scrollTo(0,0)};
+const go=v=>{if(!hasGoogleAccount())return showOnboarding();view=v;render();scrollTo(0,0)};
 
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#prev').onclick=()=>{mo=shift(mo,-1);render()};
@@ -914,7 +999,9 @@ function setRecCur(c){
   if(inp)inp.placeholder=(recCur==='USD'?'$':'C$')+'0.00';
 }
 
-$('#add').onclick=()=>{img='';cat='Groceries';recCur=mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
+$('#add').onclick=()=>{
+  if(!hasGoogleAccount())return showOnboarding();
+  img='';cat='Groceries';recCur=mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
   const curControl=mode==='COMBO'
     ?`<div class="cur-sw" id="rcSw">
         <button type="button" data-c="NIO" class="${recCur==='NIO'?'on':''}" onclick="setRecCur('NIO')">C$</button>
@@ -951,7 +1038,8 @@ $('#add').onclick=()=>{img='';cat='Groceries';recCur=mode==='USD'?'USD':mode==='
   <div class="f"><label>Category</label><div class="cats" id="cs">${Object.entries(CATS).map(([k,v])=>`<button type="button" data-k="${k}" class="${k==cat?'on':''}"><span>${v[0]}</span>${v[2]}</button>`).join('')}</div></div>
   <div class="f"><label>Note (optional)</label><input id="n" placeholder="What was it for?"></div>
   <button class="btn" id="saveBtn" onclick="saveR()">Save receipt</button>`);
-  $('#cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;document.querySelectorAll('#cs button').forEach(x=>x.classList.toggle('on',x==b))}};
+  $('#cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;document.querySelectorAll('#cs button').forEach(x=>x.classList.toggle('on',x==b))}
+};
 
 async function openCam(){
   stopCam();
@@ -1040,6 +1128,7 @@ function pick(e){
 }
 
 async function saveR(){
+  if(!hasGoogleAccount())return showOnboarding();
   const amount=parseFloat($('#a').value),merchant=$('#m').value.trim(),date=$('#d').value,notes=$('#n').value.trim();
   if(!amount||amount<=0)return alert('Enter the amount on the receipt.');
   if(!merchant)return alert('Enter the store name.');
@@ -1052,42 +1141,41 @@ async function saveR(){
   R.unshift(rec);
   if(!store()){R.shift();ip(rec.id);btn.disabled=false;btn.textContent='Save receipt';return}
 
-  if(user&&user.email){
-    if(!hasValidToken()&&tokenClient){
-      btn.textContent='Conectando con Drive…';
-      await new Promise(resolve=>{
-        const timer=setTimeout(resolve,4000);
-        const prevCb=tokenClient.callback;
-        tokenClient.callback=async r=>{
-          clearTimeout(timer);
-          tokenClient.callback=prevCb;
-          if(r&&r.access_token)saveDriveToken(r);
-          resolve();
-        };
-        try{tokenClient.requestAccessToken({prompt:'',login_hint:user.email});}catch(_){clearTimeout(timer);resolve();}
-      });
-    }
-    if(hasValidToken()){
-      btn.textContent='Guardando en Drive…';
-      const folderId=await ensureVaultFolder();
-      if(folderId&&capturedImg){
-        const up=await uploadReceiptPhotoToDrive(rec,capturedImg,folderId);
-        if(up&&up.id){
-          rec.driveFileId=up.id;
-          rec.driveLink=up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`;
-          await ip(rec.id,undefined);
-          rec.hasImg=false;
-          store();
-        }
+  if(!hasValidToken()&&tokenClient){
+    btn.textContent='Conectando con Drive…';
+    await new Promise(resolve=>{
+      const timer=setTimeout(resolve,4000);
+      const prevCb=tokenClient.callback;
+      tokenClient.callback=async r=>{
+        clearTimeout(timer);
+        tokenClient.callback=prevCb;
+        if(r&&r.access_token)saveDriveToken(r);
+        resolve();
+      };
+      try{tokenClient.requestAccessToken({prompt:'',login_hint:user.email});}catch(_){clearTimeout(timer);resolve();}
+    });
+  }
+  if(hasValidToken()){
+    btn.textContent='Guardando en Drive…';
+    const folderId=await ensureVaultFolder();
+    if(folderId&&capturedImg){
+      const up=await uploadReceiptPhotoToDrive(rec,capturedImg,folderId);
+      if(up&&up.id){
+        rec.driveFileId=up.id;
+        rec.driveLink=up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`;
+        await ip(rec.id,undefined);
+        rec.hasImg=false;
+        store();
       }
-      await syncWithDrive();
     }
+    await syncWithDrive();
   }
 
   mo=new Date(date+'T00:00');mo.setDate(1);close_();go('home');
 }
 
 async function detail(id){
+  if(!hasGoogleAccount())return showOnboarding();
   const r=R.find(x=>x.id==id);if(!r)return;
   const [e,c,l]=CATS[r.category]||CATS.Other;
   const rc=rCur(r),alt=rc==='USD'?'NIO':'USD';
@@ -1121,6 +1209,7 @@ async function detail(id){
 }
 
 async function shareR(id){
+  if(!hasGoogleAccount())return showOnboarding();
   const r=R.find(x=>x.id==id);if(!r)return;
   const rc=rCur(r);
   const t=`Receipt: ${r.merchant}\nDate: ${r.date}\nCategory: ${r.category}\nTotal: ${fmtCur(r.amount,rc)} (${rc})${r.notes?'\nNote: '+r.notes:''}`,n=`${r.date} - ${r.merchant} - ${fmtCur(r.amount,rc)}.jpg`;
@@ -1135,6 +1224,7 @@ async function shareR(id){
 }
 
 async function del(id){
+  if(!hasGoogleAccount())return showOnboarding();
   if(!confirm('Delete this receipt? This can’t be undone.'))return;
   const target=R.find(r=>r.id==id);
   if(target&&target.driveFileId&&hasValidToken()){
@@ -1147,6 +1237,7 @@ async function del(id){
 }
 
 function csv(){
+  if(!hasGoogleAccount())return showOnboarding();
   const tc=targetCur(),listRows=visibleR().slice().sort((a,b)=>a.date.localeCompare(b.date));
   const rows=mode==='COMBO'
     ?[['Date','Store','Category','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Drive Link','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,r.merchant,r.category,rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.driveLink||'',r.notes||'']})]
@@ -1156,7 +1247,6 @@ function csv(){
 }
 
 /* ---- animations ---- */
-let lastBig=0;
 function countUp(el,from,to){if(from==to){el.textContent=money(to);return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
 document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast"></div>');
 function toast(msg){const t=$('#toast');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#c8a14a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+esc(msg);t.classList.remove('show');void t.offsetWidth;t.classList.add('show');if(navigator.vibrate)navigator.vibrate(12)}
@@ -1164,12 +1254,13 @@ const _sv=saveR;saveR=async function(){const n=R.length;await _sv();if(R.length>
 
 /* ---- spending alerts ---- */
 let pd;
-const alertsOn=()=>localStorage.getItem('vault_n')=='1'&&'Notification' in window&&Notification.permission=='granted';
-function pushData(){if(window.caches)pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:visibleR().map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
+const alertsOn=()=>hasGoogleAccount()&&localStorage.getItem('vault_n')=='1'&&'Notification' in window&&Notification.permission=='granted';
+function pushData(){if(window.caches&&hasGoogleAccount())pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:visibleR().map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
 async function notify(){
   if(!alertsOn()||!navigator.serviceWorker)return;
   try{pushData();await pd;const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.active)reg.active.postMessage('summary')}catch(e){}}
 async function alerts(){
+  if(!hasGoogleAccount())return showOnboarding();
   if(!('Notification' in window))return alert('This browser does not support notifications.');
   const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
   if(!reg)return alert('Open the app over https first. Alerts need the service worker.');
@@ -1182,6 +1273,7 @@ async function alerts(){
 
 /* ---- PDF report ---- */
 function pdfSheet(){
+  if(!hasGoogleAccount())return showOnboarding();
   open_(`<h3>PDF report</h3><div class="f"><label>Period</label><div class="seg" id="per" style="grid-template-columns:repeat(3,1fr)"><button class="on" data-p="month">This month</button><button class="on" data-p="year">This year</button><button class="on" data-p="all">All time</button></div></div>
   <label style="display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px"><input type="checkbox" id="pp">Include receipt photos</label>
   <button class="btn" id="pgo" onclick="pdf()">Download PDF</button>`);
@@ -1189,6 +1281,7 @@ function pdfSheet(){
   $('#per').onclick=e=>{const b=e.target.closest('button');if(b)document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x==b))};
 }
 async function pdf(){
+  if(!hasGoogleAccount())return showOnboarding();
   if(!window.jspdf||!window.jspdf.jsPDF)return alert('The PDF tool is still loading. Check your connection and try again.');
   const per=document.querySelector('#per .on').dataset.p,ph=$('#pp').checked,btn=$('#pgo');
   const rows=visibleR().filter(r=>per=='all'||(per=='year'?r.date.slice(0,4)==mo.getFullYear():r.date.slice(0,7)===key(mo))).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
@@ -1235,7 +1328,7 @@ async function pdf(){
 
 /* ---- Sincronización automática ---- */
 async function autoSync(allowPrompt=false){
-  if(!user||!user.email)return;
+  if(!hasGoogleAccount())return;
   if(hasValidToken()){
     await syncWithDrive();
     return;
@@ -1246,26 +1339,32 @@ async function autoSync(allowPrompt=false){
   }catch(_){}
 }
 
-setTimeout(()=>{if(onboarded&&user&&user.email)autoSync(false);},1200);
+setTimeout(()=>{if(hasGoogleAccount()&&onboarded)autoSync(false);},1200);
 document.addEventListener('pointerdown',()=>{
-  if(user&&user.email&&!hasValidToken())autoSync(true);
+  if(hasGoogleAccount()&&!hasValidToken())autoSync(true);
 },{once:true});
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'&&hasValidToken())syncWithDrive();
+  if(hasGoogleAccount()&&document.visibilityState==='visible'&&hasValidToken())syncWithDrive();
 });
 window.addEventListener('online',()=>autoSync(false));
 
-initOfficialGoogle('gOfficialBtn',!user);
-if(!onboarded){
+loadAccountState();
+updateUserPill();
+initOfficialGoogle('gOfficialBtn',!hasGoogleAccount());
+if(!hasGoogleAccount()||!onboarded){
   showOnboarding();
 }else{
-  updateUserPill();
+  $('#onbView').classList.add('hide');
+  $('#appShell').classList.remove('hide');
+  $('#add').classList.remove('hide');
+  $('#bottomNav').classList.remove('hide');
   renderInst();
   render();
 }
 /* move photos saved by the old version out of localStorage */
-(async()=>{let n=0;for(const r of R)if(r.img){await ip(r.id,r.img);r.hasImg=true;delete r.img;n++}if(n){store();if(onboarded)render()}})();
+(async()=>{if(!hasGoogleAccount())return;let n=0;for(const r of R)if(r.img){await ip(r.id,r.img);r.hasImg=true;delete r.img;n++}if(n){store();if(onboarded)render()}})();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
+
