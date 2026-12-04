@@ -1,4 +1,4 @@
-const C = 'vault-v7';
+const C = 'vault-v9';
 const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 self.addEventListener('install', e => {
@@ -59,4 +59,3 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : clients.openWindow('./')));
 });
-

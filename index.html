@@ -27,7 +27,7 @@ button:active{transform:scale(.96)}
 .logo{width:32px;height:32px;border-radius:9px;background:var(--deep);display:grid;place-items:center;flex:none}
 .logo svg{width:22px;height:22px}
 .top-r{display:flex;align-items:center;gap:6px}
-.usr-pill{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:4px 9px 4px 5px;font-size:12px;font-weight:600;max-width:125px}
+.usr-pill{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:4px 9px 4px 5px;font-size:12px;font-weight:600;max-width:128px}
 .usr-av{width:24px;height:24px;border-radius:50%;background:var(--deep);color:var(--brass);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;overflow:hidden}
 .usr-av img{width:100%;height:100%;object-fit:cover}
 .usr-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -45,9 +45,8 @@ button:active{transform:scale(.96)}
 .onb-hero p{font-size:13.5px;color:#b8c7c0;line-height:1.45}
 .onb-card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:16px;margin-bottom:14px}
 .onb-card h2{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--ink)}
-.g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 14px;border-radius:13px;border:1.5px solid var(--ln);background:#fff;color:#1f2924;font-size:14.5px;font-weight:650;box-shadow:0 1px 2px #0000000a}
-.g-btn svg{width:20px;height:20px;flex:none}
-.g-signed{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:13px;background:#eef4f1;border:1px solid #cfe0d8}
+.g-official-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px}
+.g-signed{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:13px;background:#eef4f1;border:1px solid #cfe0d8;width:100%}
 .g-signed-info{display:flex;align-items:center;gap:10px;min-width:0}
 .g-signed-info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g-signed-info small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -70,8 +69,8 @@ button:active{transform:scale(.96)}
 .inst-go{background:var(--deep);color:#f4f1e8;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .inst-x{color:var(--mu);font-size:18px;padding:2px 6px;line-height:1}
 
-/* Mode bar */
-.mbar{display:grid;grid-template-columns:repeat(3,1fr);background:#e4eae7;border-radius:12px;padding:3px;margin-bottom:14px}
+/* Mode bar (only inside Settings / Reports) */
+.mbar{display:grid;grid-template-columns:repeat(3,1fr);background:#e4eae7;border-radius:12px;padding:3px;margin-bottom:12px}
 .mbar button{padding:7px 4px;border-radius:9px;font-size:12px;font-weight:650;color:var(--mu);white-space:nowrap}
 .mbar button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px #0001}
 
@@ -164,6 +163,7 @@ button:active{transform:scale(.96)}
 .cur-sw{display:flex;background:#e4eae7;border-radius:12px;padding:3px;flex:none}
 .cur-sw button{padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mu)}
 .cur-sw button.on{background:var(--deep);color:#f4f1e8}
+.cur-locked{padding:8px 13px;border-radius:11px;background:#e4eae7;color:var(--deep);font-size:13px;font-weight:750;flex:none}
 .f{margin-bottom:12px}
 .f label{display:block;font-size:12px;color:var(--mu);font-weight:600;margin-bottom:5px}
 .f input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);font-size:15px;color:var(--ink)}
@@ -206,7 +206,7 @@ button:active{transform:scale(.96)}
 </head>
 <body>
 <div class="app">
-  <!-- First-run Onboarding / Google Sign-In & Currency Selection -->
+  <!-- First-run Onboarding / Official Google Sign-In & Currency Selection -->
   <section class="onb hide" id="onbView">
     <div class="onb-hero">
       <div class="onb-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -215,26 +215,26 @@ button:active{transform:scale(.96)}
     </div>
 
     <div class="onb-card">
-      <h2>1. Inicia sesión</h2>
+      <h2>1. Cuenta de Google</h2>
       <div id="onbAuthSlot"></div>
     </div>
 
     <div class="onb-card">
-      <h2>2. Elige tu modo de moneda</h2>
+      <h2>2. Elige qué monedas ver y guardar</h2>
       <div class="cur-opts" id="onbModes">
-        <button type="button" class="cur-opt" data-m="COMBO" onclick="selectOnbMode('COMBO')">
-          <div class="cur-ico">🔀</div>
-          <div><b>Combinado (C$ + $)</b><small>Suma Córdobas y Dólares con tasa de cambio</small></div>
-          <div class="cur-chk">✓</div>
-        </button>
         <button type="button" class="cur-opt" data-m="NIO" onclick="selectOnbMode('NIO')">
           <div class="cur-ico">C$</div>
-          <div><b>Córdobas (NIO)</b><small>Todos los totales en Córdobas nicaragüenses</small></div>
+          <div><b>Solo Córdobas (C$)</b><small>Guarda y muestra recibos únicamente en C$</small></div>
           <div class="cur-chk">✓</div>
         </button>
         <button type="button" class="cur-opt" data-m="USD" onclick="selectOnbMode('USD')">
           <div class="cur-ico">$</div>
-          <div><b>Dólares (USD)</b><small>Todos los totales en Dólares estadounidenses</small></div>
+          <div><b>Solo Dólares ($)</b><small>Guarda y muestra recibos únicamente en USD</small></div>
+          <div class="cur-chk">✓</div>
+        </button>
+        <button type="button" class="cur-opt" data-m="COMBO" onclick="selectOnbMode('COMBO')">
+          <div class="cur-ico">🔀</div>
+          <div><b>Combinado (C$ + $)</b><small>Permite guardar y sumar recibos en ambas monedas</small></div>
           <div class="cur-chk">✓</div>
         </button>
       </div>
@@ -252,7 +252,7 @@ button:active{transform:scale(.96)}
     <div class="top">
       <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Vault</div>
       <div class="top-r">
-        <button class="usr-pill" id="usrBtn" onclick="accountSheet()" title="Cuenta y configuración">
+        <button class="usr-pill" id="usrBtn" onclick="accountSheet()" title="Cuenta y moneda">
           <div class="usr-av" id="usrAv">V</div>
           <span id="usrName">Cuenta</span>
         </button>
@@ -276,20 +276,22 @@ button:active{transform:scale(.96)}
 
 <script>
 const $=s=>document.querySelector(s);
-const GOOGLE_CLIENT_ID=''; // Opcional: pega aquí tu Google OAuth Client ID si deseas OAuth en vivo
-const CURS={NIO:{code:'NIO',sym:'C$',name:'Córdobas (C$)'},USD:{code:'USD',sym:'$',name:'US Dollars ($)'}};
+const CID='94273080092-ujhraklc12csj0nak9qm8jn5tc1lhhik.apps.googleusercontent.com';
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.appdata';
 const CATS={Groceries:['🛒','#3f8f6b','Groceries'],Dining:['🍽️','#d17a3a','Dining'],Gas:['⛽','#b8932f','Fuel'],Utilities:['🏠','#3b7ea1','Home'],Shopping:['🛍️','#b5588a','Shopping'],Health:['💊','#c4584f','Health'],Travel:['✈️','#6d63b0','Travel'],Other:['📌','#7b8a85','Other']};
 
 let R=[];try{R=JSON.parse(localStorage.getItem('vault_receipts')||'[]')}catch(e){}
 let user=null;try{user=JSON.parse(localStorage.getItem('vault_user')||'null')}catch(e){}
 let onboarded=localStorage.getItem('vault_onboarded')==='1';
-let mode=localStorage.getItem('vault_mode')||'COMBO';
+let mode=localStorage.getItem('vault_mode')||'NIO';
 let baseCur=localStorage.getItem('vault_cur')||'NIO';
 let rate=parseFloat(localStorage.getItem('vault_rate')||'36.68')||36.68;
 let view='home',mo=new Date(),q='',flt='All',img='',cat='Groceries',recCur=baseCur,scope='month',camStream=null;mo.setDate(1);
+let driveToken='',tokenClient=null,syncStatus='';
 
 const store=()=>{try{localStorage.setItem('vault_receipts',JSON.stringify(R));return true}catch(e){alert('Phone storage is full. Export your receipts from Reports and delete old ones.');return false}};
 const rCur=r=>(r.currency==='USD'||r.currency==='NIO')?r.currency:'NIO';
+const visibleR=()=>mode==='COMBO'?R:R.filter(r=>rCur(r)===mode);
 const fmtCur=(n,c)=>(c==='USD'?'$':'C$')+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const targetCur=()=>mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
 const toTarget=(amt,from)=>{
@@ -301,14 +303,134 @@ const money=n=>fmtCur(n,targetCur());
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const today=()=>{const d=new Date();return key(d)+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inM=d=>R.filter(r=>r.date.slice(0,7)===key(d));
+const inM=d=>visibleR().filter(r=>r.date.slice(0,7)===key(d));
 const sumConv=a=>a.reduce((t,r)=>t+toTarget(r.amount,rCur(r)),0);
 const sumRaw=(a,c)=>a.filter(r=>rCur(r)===c).reduce((t,r)=>t+r.amount,0);
 const fd=(s,o)=>new Date(s+'T00:00').toLocaleDateString('en-US',o);
 const shift=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
 
-/* ---- Onboarding & Google Sign-In ---- */
-const G_ICON=`<svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>`;
+/* ---- Official Google Identity Services + Automatic Google Drive AppData Sync ---- */
+function handleGoogleCredential(resp){
+  try{
+    const base64=resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    const json=decodeURIComponent(atob(base64).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    const payload=JSON.parse(json);
+    saveUser({name:payload.name||payload.given_name||'Usuario',email:payload.email,pic:payload.picture||'',sub:payload.sub||'',provider:'google'});
+    close_();
+    toast('Cuenta vinculada: '+(payload.given_name||payload.name));
+    requestDriveSync(true);
+  }catch(e){
+    alert('No se pudo leer la credencial de Google. Inténtalo de nuevo.');
+  }
+}
+
+function initOfficialGoogle(btnTargetId,autoPrompt){
+  const tryMount=(tries=0)=>{
+    if(window.google&&google.accounts&&google.accounts.id){
+      google.accounts.id.initialize({
+        client_id:CID,
+        callback:handleGoogleCredential,
+        auto_select:true,
+        context:'signin'
+      });
+      const el=document.getElementById(btnTargetId);
+      if(el){
+        el.innerHTML='';
+        google.accounts.id.renderButton(el,{
+          theme:'outline',
+          size:'large',
+          type:'standard',
+          shape:'rectangular',
+          text:'continue_with',
+          logo_alignment:'left',
+          width:Math.min(340,el.parentElement?el.parentElement.clientWidth-8:320)
+        });
+      }
+      if(autoPrompt&&!user){
+        try{google.accounts.id.prompt();}catch(_){}
+      }
+      if(!tokenClient&&google.accounts.oauth2){
+        tokenClient=google.accounts.oauth2.initTokenClient({
+          client_id:CID,
+          scope:DRIVE_SCOPE,
+          callback:async r=>{
+            if(r&&r.access_token){
+              driveToken=r.access_token;
+              await syncWithDrive();
+            }
+          }
+        });
+      }
+    }else if(tries<30){
+      setTimeout(()=>tryMount(tries+1),200);
+    }
+  };
+  tryMount();
+}
+
+function requestDriveSync(silent){
+  if(!user||!user.email)return;
+  if(driveToken){syncWithDrive();return;}
+  if(tokenClient){
+    try{tokenClient.requestAccessToken({prompt:silent?'':'consent',login_hint:user.email});}catch(_){}
+  }
+}
+
+async function findDriveFile(){
+  const q=encodeURIComponent("name='vault-backup.json' and 'appDataFolder' in parents and trashed=false");
+  const res=await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`,{
+    headers:{Authorization:'Bearer '+driveToken}
+  });
+  if(!res.ok)return null;
+  const data=await res.json();
+  return (data.files&&data.files[0])||null;
+}
+
+async function syncWithDrive(){
+  if(!driveToken)return;
+  try{
+    syncStatus='Sincronizando…';
+    const existing=await findDriveFile();
+    if(existing){
+      const dl=await fetch(`https://www.googleapis.com/drive/v3/files/${existing.id}?alt=media`,{
+        headers:{Authorization:'Bearer '+driveToken}
+      });
+      if(dl.ok){
+        const remote=await dl.json();
+        if(remote&&Array.isArray(remote.receipts)){
+          const map=new Map(R.map(x=>[x.id,x]));
+          let added=0;
+          remote.receipts.forEach(x=>{if(!map.has(x.id)){map.set(x.id,x);added++;}});
+          if(added>0){
+            R=[...map.values()].sort((a,b)=>b.id-a.id);
+            store();
+            if(onboarded)render();
+          }
+        }
+      }
+    }
+    await pushToDrive(existing?existing.id:null);
+    syncStatus='Sincronizado con Google Drive';
+  }catch(_){
+    syncStatus='Guardado localmente';
+  }
+}
+
+async function pushToDrive(fileId){
+  if(!driveToken)return;
+  const payload=JSON.stringify({mode,baseCur,rate,receipts:R,updatedAt:new Date().toISOString()});
+  const boundary='vault_sync_boundary';
+  const meta=JSON.stringify(fileId?{name:'vault-backup.json'}:{name:'vault-backup.json',parents:['appDataFolder']});
+  const body=`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
+  const url=fileId
+    ?`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=multipart`
+    :'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+  await fetch(url,{
+    method:fileId?'PATCH':'POST',
+    headers:{Authorization:'Bearer '+driveToken,'Content-Type':'multipart/related; boundary='+boundary},
+    body
+  });
+}
 
 function renderOnbAuth(){
   const slot=$('#onbAuthSlot');
@@ -320,51 +442,13 @@ function renderOnbAuth(){
         <div class="usr-av">${user.pic?`<img src="${esc(user.pic)}" alt="">`:esc(ini)}</div>
         <div style="min-width:0"><b>${esc(user.name||'Usuario Google')}</b><small>${esc(user.email)}</small></div>
       </div>
-      <button type="button" class="g-change" onclick="startGoogleLogin()">Cambiar</button>
+      <button type="button" class="g-change" onclick="logoutUser()">Cerrar</button>
     </div>`;
-  }else{
-    slot.innerHTML=`<button type="button" class="g-btn" onclick="startGoogleLogin()">${G_ICON} Continuar con Google</button>
-    <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">O continúa directamente sin vincular correo</p>`;
-  }
-}
-
-function selectOnbMode(m){
-  mode=['COMBO','NIO','USD'].includes(m)?m:'COMBO';
-  if(mode==='NIO'||mode==='USD')baseCur=mode;
-  document.querySelectorAll('#onbModes .cur-opt').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  const rb=$('#onbRateBox');
-  if(rb)rb.style.display=mode==='COMBO'?'block':'none';
-}
-
-function startGoogleLogin(){
-  if(GOOGLE_CLIENT_ID&&window.google&&google.accounts&&google.accounts.id){
-    google.accounts.id.initialize({
-      client_id:GOOGLE_CLIENT_ID,
-      callback:resp=>{
-        try{
-          const payload=JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-          saveUser({name:payload.name,email:payload.email,pic:payload.picture||'',provider:'google'});
-        }catch(e){}
-      }
-    });
-    google.accounts.id.prompt();
     return;
   }
-  open_(`<h3>Iniciar sesión con Google</h3>
-  <p style="font-size:13.5px;color:var(--mu);line-height:1.45;margin-bottom:14px">Vincula tu cuenta de Google para identificar tus reportes y respaldos en este dispositivo.</p>
-  <div class="f"><label>Correo de Google</label><input id="gMail" type="email" placeholder="tucorreo@gmail.com" value="${esc(user&&user.email||'')}"></div>
-  <div class="f"><label>Nombre para mostrar</label><input id="gName" placeholder="Tu nombre" value="${esc(user&&user.name||'')}"></div>
-  <button type="button" class="btn" onclick="submitGoogleModal()">${G_ICON} Guardar sesión de Google</button>
-  ${user?`<button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión</button>`:''}`);
-}
-
-function submitGoogleModal(){
-  const email=($('#gMail').value||'').trim();
-  const name=($('#gName').value||'').trim()||email.split('@')[0]||'Usuario';
-  if(!email||!email.includes('@'))return alert('Ingresa un correo de Google válido (ejemplo@gmail.com).');
-  saveUser({name,email,pic:'',provider:'google'});
-  close_();
-  toast('Sesión iniciada: '+name);
+  slot.innerHTML=`<div class="g-official-wrap"><div id="gOfficialBtn"></div></div>
+  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">Inicia sesión automáticamente con tu cuenta de Google o continúa abajo</p>`;
+  initOfficialGoogle('gOfficialBtn',true);
 }
 
 function saveUser(u){
@@ -376,11 +460,24 @@ function saveUser(u){
 
 function logoutUser(){
   user=null;
+  driveToken='';
+  syncStatus='';
   localStorage.removeItem('vault_user');
+  if(window.google&&google.accounts&&google.accounts.id){
+    try{google.accounts.id.disableAutoSelect();}catch(_){}
+  }
   close_();
   renderOnbAuth();
   updateUserPill();
   toast('Sesión cerrada');
+}
+
+function selectOnbMode(m){
+  mode=['COMBO','NIO','USD'].includes(m)?m:'NIO';
+  if(mode==='NIO'||mode==='USD')baseCur=mode;
+  document.querySelectorAll('#onbModes .cur-opt').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  const rb=$('#onbRateBox');
+  if(rb)rb.style.display=mode==='COMBO'?'block':'none';
 }
 
 function updateUserPill(){
@@ -391,8 +488,8 @@ function updateUserPill(){
     av.innerHTML=user.pic?`<img src="${esc(user.pic)}" alt="">`:esc(ini);
     nm.textContent=user.name||user.email.split('@')[0];
   }else{
-    av.textContent='V';
-    nm.textContent='Invitado';
+    av.textContent=mode==='USD'?'$':mode==='NIO'?'C$':'⇄';
+    nm.textContent=mode==='USD'?'USD':mode==='NIO'?'Córdobas':'Combinado';
   }
 }
 
@@ -424,23 +521,30 @@ function finishOnboarding(){
   updateUserPill();
   renderInst();
   render();
+  if(user&&user.email)requestDriveSync(true);
 }
 
 function accountSheet(){
-  const status=user&&user.email?`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span>`:'<b>Modo invitado (local)</b><br><span style="color:var(--mu);font-size:13px">Sin cuenta de Google vinculada</span>';
-  open_(`<h3>Cuenta y preferencias</h3>
+  const status=user&&user.email
+    ?`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}`
+    :'<b>Sin cuenta de Google vinculada</b><br><span style="color:var(--mu);font-size:13px">Inicia sesión con Google para respaldar tus recibos automáticamente</span>';
+  open_(`<h3>Cuenta y moneda</h3>
   <div style="background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:12px;font-size:14px;line-height:1.45">${status}</div>
-  <button type="button" class="btn" style="margin-top:0" onclick="startGoogleLogin()">${user?'Cambiar cuenta de Google':'Iniciar sesión con Google'}</button>
-  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">Volver a pantalla de bienvenida y moneda</button>
-  ${user?`<button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión</button>`:''}`);
+  ${!user?`<div class="g-official-wrap" style="margin-bottom:8px"><div id="gModalBtn"></div></div>`:''}
+  ${user?`<button type="button" class="btn" style="margin-top:0" onclick="requestDriveSync(false);close_();toast('Sincronizando con Google Drive…')">☁️ Sincronizar con Google Drive</button>`:''}
+  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">Cambiar moneda o cuenta inicial</button>
+  ${user?`<button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión de Google</button>`:''}`);
+  if(!user)initOfficialGoogle('gModalBtn',false);
 }
 
 function setMode(m){
-  mode=['COMBO','NIO','USD'].includes(m)?m:'COMBO';
+  mode=['COMBO','NIO','USD'].includes(m)?m:'NIO';
   if(mode==='NIO'||mode==='USD'){baseCur=mode;localStorage.setItem('vault_cur',baseCur);}
   localStorage.setItem('vault_mode',mode);
   lastBig=0;
+  updateUserPill();
   render();
+  if(driveToken)syncWithDrive();
 }
 
 function setBaseCur(c){
@@ -452,19 +556,19 @@ function setBaseCur(c){
 
 function saveRate(val){
   const v=parseFloat(val);
-  if(!v||v<=0)return alert('Enter a valid exchange rate (e.g. 36.68).');
+  if(!v||v<=0)return alert('Ingresa una tasa de cambio válida (ej. 36.68).');
   rate=v;
   localStorage.setItem('vault_rate',String(rate));
   lastBig=0;
-  toast('Rate updated: 1 USD = C$'+rate.toFixed(2));
+  toast('Tasa actualizada: 1 USD = C$'+rate.toFixed(2));
   render();
 }
 
 function editRateSheet(){
   open_(`<h3>Exchange rate</h3>
-  <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">Set how many Córdobas equal 1 US Dollar to combine C$ and $ spending accurately.</p>
-  <div class="f"><label>1 USD equals (C$)</label>
-    <div class="rate-row"><input id="rtIn" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#rtIn').value);close_()">Save</button></div>
+  <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">Define cuántos Córdobas equivalen a 1 Dólar para combinar los montos.</p>
+  <div class="f"><label>1 USD equivale a (C$)</label>
+    <div class="rate-row"><input id="rtIn" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#rtIn').value);close_()">Guardar</button></div>
   </div>`);
 }
 
@@ -525,18 +629,10 @@ const ip=async(k,v)=>{const d=await idb;return new Promise(ok=>{const t=d.transa
 const ig=async k=>{const d=await idb;return new Promise(ok=>{const g=d.transaction('img').objectStore('img').get(k);g.onsuccess=()=>ok(g.result);g.onerror=()=>ok()})};
 
 /* ---- views ---- */
-function modeBar(){
-  return `<div class="mbar">
-    <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO')">Combinado (C$+$)</button>
-    <button class="${mode==='NIO'?'on':''}" onclick="setMode('NIO')">Córdobas (C$)</button>
-    <button class="${mode==='USD'?'on':''}" onclick="setMode('USD')">Dólares ($)</button>
-  </div>`;
-}
-
 function item(r){
   const [e,c,l]=CATS[r.category]||CATS.Other;
   const rc=rCur(r),tc=targetCur();
-  const conv=rc!==tc?`<span class="amt-sub">≈ ${fmtCur(toTarget(r.amount,rc),tc)}</span>`:'';
+  const conv=(mode==='COMBO'&&rc!==tc)?`<span class="amt-sub">≈ ${fmtCur(toTarget(r.amount,rc),tc)}</span>`:'';
   return `<button class="item" onclick="detail(${r.id})">
     <div class="chip" style="background:${c}1f">${e}</div>
     <div class="grow"><b>${esc(r.merchant)}</b><small>${l} · ${rc}${r.hasImg?' • photo':''}</small></div>
@@ -546,45 +642,43 @@ function item(r){
 
 function home(){
   const curM=inM(mo),t=sumConv(curM),p=sumConv(inM(shift(mo,-1))),d=p?Math.round((t-p)/p*100):null;
-  const ytd=sumConv(R.filter(r=>r.date.slice(0,4)==mo.getFullYear()));
+  const ytd=sumConv(visibleR().filter(r=>r.date.slice(0,4)==mo.getFullYear()));
   const nioM=sumRaw(curM,'NIO'),usdM=sumRaw(curM,'USD');
   const by=Object.entries(CATS).map(([k,v])=>[k,v,sumConv(curM.filter(r=>r.category==k))]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
   let a=0;const g=by.map(x=>{const s=a/t*360;a+=x[2];return `${x[1][1]} ${s}deg ${a/t*360}deg`}).join(',');
   const recent=curM.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,4);
   const titleLabel=mode==='COMBO'?`Combined (${targetCur()})`:targetCur();
-  const showDual=mode==='COMBO'||(nioM>0&&usdM>0);
+  const emptyCurHint=mode==='COMBO'?'in C$ or $':mode==='USD'?'in USD ($)':'in Córdobas (C$)';
 
-  return `${modeBar()}
-  <div class="hero">
+  return `<div class="hero">
     <div class="hero-top">
       <small>Spent in ${mo.toLocaleDateString('en-US',{month:'long'})} · ${titleLabel}</small>
-      <button class="rate-pill" onclick="editRateSheet()">$1 = C$${rate.toFixed(2)} ✎</button>
+      ${mode==='COMBO'?`<button class="rate-pill" onclick="editRateSheet()">$1 = C$${rate.toFixed(2)} ✎</button>`:''}
     </div>
     <div class="big" data-val="${t}">${money(t)}</div>
-    ${showDual?`<div class="dual-box"><span><b>${fmtCur(nioM,'NIO')}</b> en Córdobas</span><span class="dual-sep">+</span><span><b>${fmtCur(usdM,'USD')}</b> en USD</span></div>`:''}
+    ${mode==='COMBO'?`<div class="dual-box"><span><b>${fmtCur(nioM,'NIO')}</b> en Córdobas</span><span class="dual-sep">+</span><span><b>${fmtCur(usdM,'USD')}</b> en USD</span></div>`:''}
     <div class="row"><span>${money(ytd)} so far in ${mo.getFullYear()}</span>${d===null?'':`<span class="delta ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}% vs last month</span>`}</div>
   </div>
   <div class="sec"><h2>Where it went</h2>${by.length?`<div class="donut"><div class="ring" style="background:conic-gradient(${g})"><div><span><b>${curM.length}</b>receipt${curM.length>1?'s':''}</span></div></div>
-    <div class="leg">${by.slice(0,5).map(x=>`<div><i style="background:${x[1][1]}"></i>${x[1][2]}<em>${money(x[2])}</em></div>`).join('')}</div></div>`:`<div class="empty"><b>No spending yet</b>Tap + to add your first receipt in C$ or $.</div>`}</div>
+    <div class="leg">${by.slice(0,5).map(x=>`<div><i style="background:${x[1][1]}"></i>${x[1][2]}<em>${money(x[2])}</em></div>`).join('')}</div></div>`:`<div class="empty"><b>No spending yet</b>Tap + to add your first receipt ${emptyCurHint}.</div>`}</div>
   <div class="sec"><h2>Recent<button onclick="go('list')">See all</button></h2>${recent.length?recent.map(item).join(''):'<div class="empty">Nothing here yet.</div>'}</div>`;
 }
 
 function list(){
-  return `${modeBar()}
-  <div class="seg"><button class="${scope=='month'?'on':''}" onclick="scope='month';render()">This month</button><button class="${scope=='all'?'on':''}" onclick="scope='all';render()">All time</button></div>
+  return `<div class="seg"><button class="${scope=='month'?'on':''}" onclick="scope='month';render()">This month</button><button class="${scope=='all'?'on':''}" onclick="scope='all';render()">All time</button></div>
   <input class="search" id="q" placeholder="Search store or note" value="${esc(q)}" oninput="q=this.value;draw()">
   <div class="chips">${['All',...Object.keys(CATS)].map(k=>`<button class="${flt==k?'on':''}" onclick="flt='${k}';render()">${k=='All'?'All':CATS[k][2]}</button>`).join('')}</div><div id="lst"></div>`;
 }
 
 function draw(){
   const s=q.toLowerCase(),all=scope=='all'||s;
-  const rows=R.filter(r=>(all||r.date.slice(0,7)===key(mo))&&(flt=='All'||r.category==flt)&&(!s||(r.merchant+' '+(r.notes||'')).toLowerCase().includes(s)))
+  const rows=visibleR().filter(r=>(all||r.date.slice(0,7)===key(mo))&&(flt=='All'||r.category==flt)&&(!s||(r.merchant+' '+(r.notes||'')).toLowerCase().includes(s)))
     .sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
   if(!rows.length){$('#lst').innerHTML=`<div class="empty"><b>${s?'No matches':all?'No receipts yet':'No receipts this month'}</b>${s?'Try another store name or clear the search.':'Receipts you add will show up here.'}</div>`;return}
   const days={};rows.forEach(r=>(days[r.date]=days[r.date]||[]).push(r));
   const fmt=all?{month:'short',day:'numeric',year:'numeric'}:{weekday:'long',month:'short',day:'numeric'};
   const nioAll=sumRaw(rows,'NIO'),usdAll=sumRaw(rows,'USD');
-  const subBreakdown=(nioAll>0&&usdAll>0)?` (${fmtCur(nioAll,'NIO')} + ${fmtCur(usdAll,'USD')})`:'';
+  const subBreakdown=(mode==='COMBO'&&nioAll>0&&usdAll>0)?` (${fmtCur(nioAll,'NIO')} + ${fmtCur(usdAll,'USD')})`:'';
   $('#lst').innerHTML=(all?`<div class="day" style="margin-top:6px"><span>${rows.length} receipt${rows.length>1?'s':''} found</span><span>${money(sumConv(rows))}${subBreakdown}</span></div>`:'')
     +Object.entries(days).map(([d,a])=>`<div class="day"><span>${fd(d,fmt)}</span><span>${money(sumConv(a))}</span></div><div class="sec" style="padding:4px 16px;margin-bottom:0">${a.map(item).join('')}</div>`).join('');
 }
@@ -596,14 +690,18 @@ function rep(){
   const by=Object.entries(CATS).map(([k,v])=>[v,sumConv(curM.filter(r=>r.category==k))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   return `<div class="sec"><h2>Last 6 months (${targetCur()})</h2><div class="bars">${ms.map((m,i)=>`<div class="${i==5?'cur':''}"><i style="height:${tot[i]/mx*100}%;--i:${i}"></i>${m.toLocaleDateString('en-US',{month:'short'})}</div>`).join('')}</div></div>
   <div class="sec"><h2>By category</h2>${by.length?by.map(([v,n],i)=>`<div class="cat"><div><span>${v[0]} ${v[2]}</span><b>${money(n)}</b></div><div class="track"><i style="width:${n/t*100}%;background:${v[1]};--i:${i}"></i></div></div>`).join(''):'<div class="empty">No data for this month.</div>'}</div>
-  <div class="sec"><h2>Combined currencies & exchange rate</h2>
-    <p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">This month: <b>${fmtCur(nioM,'NIO')}</b> + <b>${fmtCur(usdM,'USD')}</b> = <b>${money(t)}</b></p>
-    ${modeBar()}
-    ${mode==='COMBO'?`<div class="f" style="margin-top:10px"><label>Show combined total in</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO')">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD')">US Dollars ($)</button></div></div>`:''}
-    <div class="f" style="margin-top:10px;margin-bottom:0"><label>Exchange rate (1 USD = C$)</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value)">Update</button></div></div>
+  <div class="sec"><h2>Configuración de moneda</h2>
+    ${mode==='COMBO'?`<p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">Este mes: <b>${fmtCur(nioM,'NIO')}</b> + <b>${fmtCur(usdM,'USD')}</b> = <b>${money(t)}</b></p>`:''}
+    <div class="mbar">
+      <button class="${mode==='NIO'?'on':''}" onclick="setMode('NIO')">Córdobas (C$)</button>
+      <button class="${mode==='USD'?'on':''}" onclick="setMode('USD')">Dólares ($)</button>
+      <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO')">Combinado</button>
+    </div>
+    ${mode==='COMBO'?`<div class="f" style="margin-top:10px"><label>Mostrar total combinado en</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO')">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD')">Dólares ($)</button></div></div>
+    <div class="f" style="margin-top:10px;margin-bottom:0"><label>Tasa de cambio (1 USD = C$)</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value)">Actualizar</button></div></div>`:''}
   </div>
   ${isStandalone()?'':`<div class="sec"><h2>Install app</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:10px">Install Vault on your phone's home screen for full-screen access and offline use.</p><button class="btn" style="margin-top:0" onclick="triggerInstall()">📲 Install Vault on phone</button></div>`}
-  <div class="sec"><h2>Export</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">Download PDF report</button><button class="btn ghost" onclick="csv()">Export all receipts (CSV)</button></div>
+  <div class="sec"><h2>Export</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">Download PDF report</button><button class="btn ghost" onclick="csv()">Export receipts (CSV)</button></div>
   <div class="sec"><h2>Spending alerts</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:12px">A summary of what you've spent this week, this month and this year, each time you save a receipt and about once a day while the app is installed.</p><button class="btn ${on?'ghost':''}" style="margin-top:0" onclick="alerts()">${on?'Turn alerts off':'Turn alerts on'}</button>${on?'<button class="btn ghost" onclick="notify()">Send a test alert</button>':''}</div>`;
 }
 
@@ -631,13 +729,21 @@ const close_=()=>{stopCam();$('#ov').classList.remove('show')};
 const open_=h=>{stopCam();$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#ov').classList.add('show')};
 
 function setRecCur(c){
+  if(mode!=='COMBO')return;
   recCur=c==='USD'?'USD':'NIO';
   document.querySelectorAll('#rcSw button').forEach(b=>b.classList.toggle('on',b.dataset.c===recCur));
   const inp=$('#a');
   if(inp)inp.placeholder=(recCur==='USD'?'$':'C$')+'0.00';
 }
 
-$('#add').onclick=()=>{img='';cat='Groceries';recCur=targetCur();
+$('#add').onclick=()=>{img='';cat='Groceries';recCur=mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
+  const curControl=mode==='COMBO'
+    ?`<div class="cur-sw" id="rcSw">
+        <button type="button" data-c="NIO" class="${recCur==='NIO'?'on':''}" onclick="setRecCur('NIO')">C$</button>
+        <button type="button" data-c="USD" class="${recCur==='USD'?'on':''}" onclick="setRecCur('USD')">$</button>
+      </div>`
+    :`<div class="cur-locked">${recCur==='USD'?'$ USD':'C$ NIO'}</div>`;
+
   open_(`<h3>New receipt</h3>
   <div class="cap-grid">
     <label class="cap-btn cam">
@@ -660,10 +766,7 @@ $('#add').onclick=()=>{img='';cat='Groceries';recCur=targetCur();
   <div class="scan-box" id="scanBox"><img id="th" alt=""><span id="pt">Reading receipt…</span></div>
   <div class="amt-row">
     <input class="amount" id="a" type="number" inputmode="decimal" step="0.01" placeholder="${recCur==='USD'?'$':'C$'}0.00">
-    <div class="cur-sw" id="rcSw">
-      <button type="button" data-c="NIO" class="${recCur==='NIO'?'on':''}" onclick="setRecCur('NIO')">C$</button>
-      <button type="button" data-c="USD" class="${recCur==='USD'?'on':''}" onclick="setRecCur('USD')">$</button>
-    </div>
+    ${curControl}
   </div>
   <div class="f"><label>Store</label><input id="m" placeholder="La Colonia, Walmart, Puma"></div>
   <div class="f"><label>Date</label><input id="d" type="date" value="${today()}"></div>
@@ -738,8 +841,10 @@ async function processSource(src,w,h,onDone){
     const {data:{text}}=await Tesseract.recognize(ocr,'eng');
     let name=pickName(text);
     if(!name){$('#pt').textContent='Reading the header…';name=pickName((await Tesseract.recognize(head(),'eng')).data.text)}
-    if(/C\$|CORDOBAS|CÓRDOBAS|NIO/i.test(text))setRecCur('NIO');
-    else if(/\$\s*\d+\.\d{2}|USD/i.test(text))setRecCur('USD');
+    if(mode==='COMBO'){
+      if(/C\$|CORDOBAS|CÓRDOBAS|NIO/i.test(text))setRecCur('NIO');
+      else if(/\$\s*\d+\.\d{2}|USD/i.test(text))setRecCur('USD');
+    }
     const d=pickDate(text),amt=pickTotal(text);
     if(name&&!$('#m').value)$('#m').value=name;
     if(d)$('#d').value=d;
@@ -760,11 +865,13 @@ async function saveR(){
   const amount=parseFloat($('#a').value),merchant=$('#m').value.trim(),date=$('#d').value,notes=$('#n').value.trim();
   if(!amount||amount<=0)return alert('Enter the amount on the receipt.');
   if(!merchant)return alert('Enter the store name.');
+  const saveCurrency=mode==='USD'?'USD':mode==='NIO'?'NIO':recCur;
   const btn=$('#saveBtn');btn.disabled=true;btn.textContent='Saving…';
-  const rec={id:Date.now(),amount,currency:recCur,date,merchant,category:cat,notes,hasImg:!!img};
+  const rec={id:Date.now(),amount,currency:saveCurrency,date,merchant,category:cat,notes,hasImg:!!img};
   if(img)await ip(rec.id,img);
   R.unshift(rec);
   if(!store()){R.shift();ip(rec.id);btn.disabled=false;btn.textContent='Save receipt';return}
+  if(driveToken)syncWithDrive();
   mo=new Date(date+'T00:00');mo.setDate(1);close_();go('home')}
 
 async function detail(id){
@@ -774,7 +881,7 @@ async function detail(id){
   const eqVal=rc==='USD'?r.amount*rate:r.amount/rate;
   open_(`<div class="det"><h3>${esc(r.merchant)}</h3>${im?`<img src="${im}" alt="Receipt photo">`:''}
   <div class="kv"><span>Amount (${rc})</span><b>${fmtCur(r.amount,rc)}</b></div>
-  <div class="kv"><span>Equivalent (${alt})</span><b>≈ ${fmtCur(eqVal,alt)}</b></div>
+  ${mode==='COMBO'?`<div class="kv"><span>Equivalent (${alt})</span><b>≈ ${fmtCur(eqVal,alt)}</b></div>`:''}
   <div class="kv"><span>Date</span><b>${fd(r.date,{weekday:'short',month:'long',day:'numeric',year:'numeric'})}</b></div>
   <div class="kv"><span>Category</span><b>${e} ${l}</b></div>${r.notes?`<div class="kv"><span>Note</span><b>${esc(r.notes)}</b></div>`:''}
   <button class="btn" onclick="shareR(${r.id})">📤 Share</button>
@@ -796,12 +903,14 @@ async function shareR(id){
 
 function del(id){
   if(!confirm('Delete this receipt? This can’t be undone.'))return;
-  R=R.filter(r=>r.id!=id);ip(id);store();close_();render();
+  R=R.filter(r=>r.id!=id);ip(id);store();if(driveToken)syncWithDrive();close_();render();
 }
 
 function csv(){
-  const tc=targetCur();
-  const rows=[['Date','Store','Category','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Note'],...R.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>{const rc=rCur(r);return[r.date,r.merchant,r.category,rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.notes||'']})];
+  const tc=targetCur(),listRows=visibleR().slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const rows=mode==='COMBO'
+    ?[['Date','Store','Category','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,r.merchant,r.category,rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.notes||'']})]
+    :[['Date','Store','Category','Currency','Amount','Note'],...listRows.map(r=>[r.date,r.merchant,r.category,rCur(r),r.amount.toFixed(2),r.notes||''])];
   const t=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='vault-receipts.csv';a.click();
 }
@@ -816,7 +925,7 @@ const _sv=saveR;saveR=async function(){const n=R.length;await _sv();if(R.length>
 /* ---- spending alerts ---- */
 let pd;
 const alertsOn=()=>localStorage.getItem('vault_n')=='1'&&'Notification' in window&&Notification.permission=='granted';
-function pushData(){if(window.caches)pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:R.map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
+function pushData(){if(window.caches)pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:visibleR().map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
 async function notify(){
   if(!alertsOn()||!navigator.serviceWorker)return;
   try{pushData();await pd;const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.active)reg.active.postMessage('summary')}catch(e){}}
@@ -842,7 +951,7 @@ function pdfSheet(){
 async function pdf(){
   if(!window.jspdf||!window.jspdf.jsPDF)return alert('The PDF tool is still loading. Check your connection and try again.');
   const per=document.querySelector('#per .on').dataset.p,ph=$('#pp').checked,btn=$('#pgo');
-  const rows=R.filter(r=>per=='all'||(per=='year'?r.date.slice(0,4)==mo.getFullYear():r.date.slice(0,7)===key(mo))).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+  const rows=visibleR().filter(r=>per=='all'||(per=='year'?r.date.slice(0,4)==mo.getFullYear():r.date.slice(0,7)===key(mo))).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
   if(!rows.length)return alert('There are no receipts in that period.');
   btn.disabled=true;btn.textContent='Building PDF…';
   try{
@@ -851,8 +960,11 @@ async function pdf(){
     const tc=targetCur(),nioTot=sumRaw(rows,'NIO'),usdTot=sumRaw(rows,'USD');
     doc.setFillColor(15,42,36);doc.rect(0,0,W,88,'F');doc.setFillColor(200,161,74);doc.rect(0,88,W,3,'F');
     doc.setTextColor(244,241,232);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Vault',40,42);
-    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text('Expense report: '+label+' · Combined in '+tc+' ($1 = C$'+rate.toFixed(2)+')',40,62);
-    doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(`Breakdown: ${fmtCur(nioTot,'NIO')} + ${fmtCur(usdTot,'USD')}`,40,77);
+    doc.setFont('helvetica','normal');doc.setFontSize(10.5);
+    doc.text(mode==='COMBO'?'Expense report: '+label+' · Combined in '+tc+' ($1 = C$'+rate.toFixed(2)+')':'Expense report: '+label+' ('+tc+')',40,62);
+    if(mode==='COMBO'){
+      doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(`Breakdown: ${fmtCur(nioTot,'NIO')} + ${fmtCur(usdTot,'USD')}`,40,77);
+    }
     doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(200,161,74);doc.text(money(sumConv(rows)),W-40,48,{align:'right'});
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(rows.length+' receipt'+(rows.length>1?'s':''),W-40,65,{align:'right'});
     const by={};rows.forEach(r=>(by[r.date.slice(0,7)]=by[r.date.slice(0,7)]||[]).push(r));
@@ -860,13 +972,13 @@ async function pdf(){
     Object.keys(by).forEach(m=>{
       body.push([{content:new Date(m+'-01T00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),colSpan:5,styles:{fillColor:[232,239,236],fontStyle:'bold',textColor:[15,42,36]}}]);
       by[m].forEach(r=>{const rc=rCur(r);body.push([fd(r.date,{month:'short',day:'numeric'}),r.merchant,(CATS[r.category]||CATS.Other)[2],r.notes||'',fmtCur(r.amount,rc)])});
-      body.push([{content:'Month combined ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold'}},{content:money(sumConv(by[m])),styles:{halign:'right',fontStyle:'bold'}}]);
+      body.push([{content:'Month total ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold'}},{content:money(sumConv(by[m])),styles:{halign:'right',fontStyle:'bold'}}]);
     });
     body.push([{content:'GRAND TOTAL ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold',fillColor:[15,42,36],textColor:[244,241,232]}},{content:money(sumConv(rows)),styles:{halign:'right',fontStyle:'bold',fillColor:[15,42,36],textColor:[200,161,74]}}]);
     const st={fontSize:9,cellPadding:5,lineColor:[227,233,230],lineWidth:.5,textColor:[20,33,28]},hs={fillColor:[15,42,36],textColor:[244,241,232]};
     doc.autoTable({startY:108,head:[['Date','Store','Category','Note','Amount']],body,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{0:{cellWidth:62},2:{cellWidth:70},4:{halign:'right',cellWidth:86}}});
     const cs=Object.entries(CATS).map(([k,v])=>[v[2],rows.filter(r=>r.category==k).length,sumConv(rows.filter(r=>r.category==k))]).filter(x=>x[1]).map(x=>[x[0],String(x[1]),money(x[2])]);
-    doc.autoTable({startY:doc.lastAutoTable.finalY+26,head:[['Category','Receipts','Combined ('+tc+')']],body:cs,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{1:{halign:'right'},2:{halign:'right'}}});
+    doc.autoTable({startY:doc.lastAutoTable.finalY+26,head:[['Category','Receipts','Total ('+tc+')']],body:cs,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{1:{halign:'right'},2:{halign:'right'}}});
     if(ph)for(const r of rows){if(!r.hasImg)continue;const im=await ig(r.id);if(!im)continue;
       doc.addPage();doc.setTextColor(20,33,28);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(`${r.merchant}   ${fmtCur(r.amount,rCur(r))}`,40,50);
       doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(107,122,116);doc.text(fd(r.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),40,65);
@@ -877,6 +989,7 @@ async function pdf(){
   }catch(e){btn.disabled=false;btn.textContent='Download PDF';alert('Could not build the PDF. Try again without photos.')}
 }
 
+initOfficialGoogle('gOfficialBtn',!user);
 if(!onboarded){
   showOnboarding();
 }else{
