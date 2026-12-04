@@ -1,4 +1,4 @@
-const C = 'vault-v9';
+const C = 'vault-v10';
 const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 self.addEventListener('install', e => {
