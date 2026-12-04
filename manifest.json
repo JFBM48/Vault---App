@@ -1,15 +1,13 @@
 {
-  "id": "./",
   "name": "Vault — Expense Tracker",
   "short_name": "Vault",
-  "description": "Track receipts and spending in Córdobas and US Dollars.",
+  "description": "Personal receipt scanner and multi-currency expense tracker (C$ & $)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f3f5f4",
   "theme_color": "#0f2a24",
-  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-192.png",
