@@ -1,4 +1,4 @@
-const C = 'vault-v27';
+const C = 'vault-v28';
 const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const CDN = /(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/;
 const LIBS = [
