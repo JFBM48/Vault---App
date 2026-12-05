@@ -208,7 +208,7 @@ button:active{transform:scale(.96)}
 .sched-toggle-bar.on .sched-pill-state{background:var(--deep);color:var(--brass)}
 .sched-box{display:none;background:var(--sf);border:1.5px solid var(--brass);border-radius:14px;padding:12px;margin-bottom:12px}
 .sched-box.show{display:block;animation:rise .25s var(--ease) both}
-.sched-modes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sf2);border-radius:9px;padding:3px;margin-bottom:10px}
+.sched-modes{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf2);border-radius:9px;padding:3px;margin-bottom:10px}
 .sched-modes button{padding:6px 4px;border-radius:7px;font-size:11px;font-weight:700;color:var(--mu)}
 .sched-modes button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .sched-date-add{display:flex;gap:7px;align-items:center;margin-bottom:8px}
@@ -1732,7 +1732,30 @@ function installGuideSheet(){
 }
 
 /* ---- Motor de Programación de Fechas (Ingresos y Gastos Programados) ---- */
-let schedEnabled=false,schedMode='dates',schedDates=[],schedMonthDays=[15,30],schedStartDate='',schedEndDate='',schedAutoLog=true,editingSchedId=null;
+let schedEnabled=false,schedMode='dates',schedDates=[],schedMonthDays=[15,30],schedStartDate='',schedEndDate='',schedAutoLog=true,editingSchedId=null,schedFrom=1,schedTo=15;
+
+/* Rango de días: una ocurrencia por mes, identificada por el último día del plazo */
+function rangeStartFor(s,endKey){
+  const from=Math.min(Number(s.monthDays&&s.monthDays[0])||1,Number(endKey.slice(8,10)));
+  return endKey.slice(0,8)+String(from).padStart(2,'0');
+}
+function schedBadge(s,dateStr){
+  if(s.schedMode!=='range')return relativeDateBadge(dateStr);
+  const t=today();
+  if(t>dateStr)return{text:tr('Atrasado','Overdue'),cls:'overdue'};
+  if(t>=rangeStartFor(s,dateStr))return{text:tr('En plazo','Due window'),cls:''};
+  return relativeDateBadge(rangeStartFor(s,dateStr));
+}
+function schedWhen(s,dateStr){
+  if(s.schedMode!=='range')return formatShortDate(dateStr);
+  return `${Number(rangeStartFor(s,dateStr).slice(8,10))}–${formatShortDate(dateStr)}`;
+}
+function setSchedRange(which,val){
+  const n=Math.min(31,Math.max(1,Math.round(Number(val))||1));
+  if(which==='from'){schedFrom=n;if(schedTo<n)schedTo=n;}
+  else{schedTo=n;if(schedFrom>n)schedFrom=n;}
+  renderSchedPanelBody();
+}
 
 function addDaysToDateStr(dateStr,days){
   const [y,m,d]=(dateStr||today()).split('-').map(Number);
@@ -1779,7 +1802,9 @@ function getScheduleOccurrences(s,horizonDays=120){
   const endStr=(s.endDate&&s.endDate<maxFuture)?s.endDate:maxFuture;
   if(effectiveStart>endStr)return out;
 
-  const daysList=s.schedMode==='monthly'
+  const daysList=s.schedMode==='range'
+    ?[Number(s.monthDays&&s.monthDays[1])||15]
+    :s.schedMode==='monthly'
     ?[Number((s.startDate||t).slice(8,10))||1]
     :[...new Set((Array.isArray(s.monthDays)?s.monthDays:[]).map(Number).filter(n=>n>=1&&n<=31))].sort((a,b)=>a-b);
   if(!daysList.length)return out;
@@ -1797,7 +1822,7 @@ function getScheduleOccurrences(s,horizonDays=120){
       const dt=ym+'-'+String(d).padStart(2,'0');
       if(dt<effectiveStart||dt>endStr)continue;
       if(logged.has(dt)||skipped.has(dt))continue;
-      out.push({date:dt,isDue:dt<=t});
+      out.push({date:dt,isDue:(s.schedMode==='range'?rangeStartFor(s,dt):dt)<=t});
     }
     m++;
     if(m>11){m=0;y++;}
@@ -1812,7 +1837,7 @@ function processScheduledItems(showToast=true){
   const nowTs=Date.now();
 
   for(const s of S){
-    if(!s||!s.autoLog)continue;
+    if(!s||!s.autoLog||s.schedMode==='range')continue;
     const occs=getScheduleOccurrences(s,0).filter(o=>o.isDue);
     if(!occs.length)continue;
     if(!Array.isArray(s.loggedDates))s.loggedDates=[];
@@ -1834,7 +1859,7 @@ function processScheduledItems(showToast=true){
           extra:isInc&&Boolean(s.extra),
           war:!isInc&&Boolean(s.war),
           reimb:!isInc&&Boolean(s.reimb),
-          rec:s.schedMode!=='dates',
+          rec:s.schedMode!=='dates'&&s.schedMode!=='range',
           schedId:s.id,
           notes:s.notes||'',
           hasImg:false,
@@ -1875,14 +1900,14 @@ async function logScheduleOccurrence(schedId,dateStr,overrideAmt=null){
     type:isInc?'income':'expense',
     amount:finalAmt,
     currency:(s.currency==='USD'||s.currency==='NIO')?s.currency:'NIO',
-    date:dateStr||today(),
+    date:s.schedMode==='range'&&dateStr&&(today()<dateStr||today().slice(0,7)===dateStr.slice(0,7))?today():(dateStr||today()),
     merchant:s.merchant,
     category:s.category,
     pay:s.pay||'cash',
     extra:isInc&&Boolean(s.extra),
     war:!isInc&&Boolean(s.war),
     reimb:!isInc&&Boolean(s.reimb),
-    rec:s.schedMode!=='dates',
+    rec:s.schedMode!=='dates'&&s.schedMode!=='range',
     schedId:s.id,
     notes:s.notes||'',
     hasImg:false,
@@ -1936,6 +1961,10 @@ function scheduleSummaryText(s){
     const ds=(s.monthDays||[]).join(', ');
     return tr(`Días ${ds} de cada mes`,`Days ${ds} each month`);
   }
+  if(s.schedMode==='range'){
+    const [a,b]=s.monthDays||[1,15];
+    return tr(`Entre el ${a} y el ${b} de cada mes`,`Between day ${a} and ${b} each month`);
+  }
   const dayNum=Number((s.startDate||today()).slice(8,10))||1;
   return tr(`Día ${dayNum} de cada mes`,`Day ${dayNum} each month`);
 }
@@ -1956,7 +1985,7 @@ function schedulesSheet(filterType='all'){
   const renderCard=({s,next,totalLeft})=>{
     const isInc=s.type==='income';
     const ci=catInfo(s.category);
-    const badge=relativeDateBadge(next.date);
+    const badge=schedBadge(s,next.date);
     return `<div class="sec" style="padding:12px;margin-bottom:9px">
       <div style="display:flex;align-items:center;gap:10px">
         <div class="chip" style="background:${ci.color}1c">${ci.emoji}</div>
@@ -1964,7 +1993,7 @@ function schedulesSheet(filterType='all'){
           <b>${isInc?'▲':'▼'} ${esc(s.merchant)}</b>
           <small>${esc(ci.label)} · ${esc(scheduleSummaryText(s))}</small>
           <div class="badges">
-            <span class="bdg ${isInc?'inc':''}">${tr('Próxima:','Next:')} ${formatShortDate(next.date)}</span>
+            <span class="bdg ${isInc?'inc':''}">${tr('Próxima:','Next:')} ${schedWhen(s,next.date)}</span>
             <span class="sched-due-tag ${badge.cls}">${badge.text}</span>
             <span class="bdg">${s.autoLog?'⚡ Auto':'🔔 Manual'}</span>
           </div>
@@ -2188,11 +2217,11 @@ function home(){
       <button type="button" style="color:var(--brass);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0" onclick="sfx('sheet');schedulesSheet('all')">${tr('Gestionar','Manage')} ›</button>
     </div>
     ${schedQueue.slice(0,4).map(({s,date})=>{
-      const badge=relativeDateBadge(date);
+      const badge=schedBadge(s,date);
       return `<div class="rec-item">
         <div class="grow">
           <b>${s.type==='income'?'▲':'▼'} ${esc(s.merchant)} <span class="sched-due-tag ${badge.cls}">${badge.text}</span></b>
-          <small>${formatShortDate(date)} · ${esc(catInfo(s.category).label)} · ${fmtCur(s.amount,s.currency||'NIO')}</small>
+          <small>${schedWhen(s,date)} · ${esc(catInfo(s.category).label)} · ${fmtCur(s.amount,s.currency||'NIO')}</small>
         </div>
         <div class="rec-btns">
           <button type="button" class="rec-edit" aria-label="${tr('Editar programación','Edit schedule')}" onclick="openScheduleEditor(${s.id})">✎</button>
@@ -2588,7 +2617,7 @@ function toggleSchedPanel(forceState=null){
 
 function setSchedMode(m){
   sfx('chip');
-  schedMode=['dates','monthdays','monthly'].includes(m)?m:'dates';
+  schedMode=['dates','monthdays','monthly','range'].includes(m)?m:'dates';
   if(schedMode==='dates'&&!schedDates.length)schedDates=[today()];
   if(schedMode==='monthdays'&&!schedMonthDays.length)schedMonthDays=[15,30];
   renderSchedPanelBody();
@@ -2632,6 +2661,7 @@ function renderSchedPanelBody(){
     <button type="button" class="${schedMode==='dates'?'on':''}" onclick="setSchedMode('dates')">${tr('Fechas exactas','Exact dates')}</button>
     <button type="button" class="${schedMode==='monthdays'?'on':''}" onclick="setSchedMode('monthdays')">${tr('Días del mes','Days of month')}</button>
     <button type="button" class="${schedMode==='monthly'?'on':''}" onclick="setSchedMode('monthly')">${tr('Cada mes','Monthly')}</button>
+    <button type="button" class="${schedMode==='range'?'on':''}" onclick="setSchedMode('range')">${tr('Rango','Range')}</button>
   </div>`;
 
   let inner='';
@@ -2669,6 +2699,14 @@ function renderSchedPanelBody(){
       <div class="f" style="margin:0"><label>${tr('Desde','Start date')}</label><input type="date" id="schedStartInp" value="${schedStartDate||today()}" onchange="schedStartDate=this.value"></div>
       <div class="f" style="margin:0"><label>${tr('Hasta (opcional)','End date (optional)')}</label><input type="date" id="schedEndInp" value="${schedEndDate||''}" onchange="schedEndDate=this.value"></div>
     </div>`;
+  }else if(schedMode==='range'){
+    inner=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+      <div class="f" style="margin:0"><label>${tr('Del día','From day')}</label><input type="number" inputmode="numeric" min="1" max="31" value="${schedFrom}" onchange="setSchedRange('from',this.value)"></div>
+      <div class="f" style="margin:0"><label>${tr('Al día (a más tardar)','To day (latest)')}</label><input type="number" inputmode="numeric" min="1" max="31" value="${schedTo}" onchange="setSchedRange('to',this.value)"></div>
+      <div class="f" style="margin:0"><label>${tr('Desde','Start date')}</label><input type="date" id="schedStartInp" value="${schedStartDate||today()}" onchange="schedStartDate=this.value"></div>
+      <div class="f" style="margin:0"><label>${tr('Hasta (opcional)','End date (optional)')}</label><input type="date" id="schedEndInp" value="${schedEndDate||''}" onchange="schedEndDate=this.value"></div>
+    </div>
+    <small style="display:block;color:var(--mu);font-size:11.5px;margin-bottom:6px">${tr('Una vez al mes. Cuando se haga el pago, toca Registrar y se guarda con la fecha de ese día.','Once a month. When the payment happens, tap Log and it is saved with that day.')}</small>`;
   }else{
     inner=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
       <div class="f" style="margin:0"><label>${tr('Primera fecha','First date')}</label><input type="date" id="schedStartInp" value="${schedStartDate||today()}" onchange="schedStartDate=this.value"></div>
@@ -2684,7 +2722,7 @@ function renderSchedPanelBody(){
     ?tr('Cuando llegue cada fecha programada, se agregará solo a tus movimientos y saldo.','When each scheduled date arrives, it will be added automatically to your activity and balance.')
     :tr('Aparecerá en la sección Programados para que lo confirmes con un toque.','It will appear in Scheduled so you can confirm it with one tap.')}</small>`;
 
-  body.innerHTML=modeTabs+inner+autoRow;
+  body.innerHTML=modeTabs+inner+(schedMode==='range'?'':autoRow);
 }
 
 function openScheduleEditor(schedId){
@@ -2843,6 +2881,9 @@ async function openReceiptForm(editId=null,defaultType=null,startScheduled=false
   schedStartDate=schedObj?(schedObj.startDate||today()):today();
   schedEndDate=schedObj?(schedObj.endDate||''):'';
   schedAutoLog=schedObj?Boolean(schedObj.autoLog):true;
+  const isRange=schedObj&&schedObj.schedMode==='range';
+  schedFrom=isRange?schedObj.monthDays[0]:1;
+  schedTo=isRange?schedObj.monthDays[1]:15;
 
   recType=srcObj?(srcObj.type==='income'?'income':'expense'):(defaultType||(view==='income'?'income':'expense'));
   cat=srcObj?srcObj.category:(recType==='income'?'Salary':'Groceries');
@@ -3113,10 +3154,10 @@ async function saveR(editId=null){
         existingSched.notes=notes;
         existingSched.schedMode=schedMode;
         existingSched.dates=schedMode==='dates'?[...schedDates].sort():[];
-        existingSched.monthDays=schedMode==='monthdays'?[...schedMonthDays].sort((a,b)=>a-b):[];
+        existingSched.monthDays=schedMode==='range'?[schedFrom,schedTo]:schedMode==='monthdays'?[...schedMonthDays].sort((a,b)=>a-b):[];
         existingSched.startDate=schedStartDate||today();
         existingSched.endDate=schedEndDate||'';
-        existingSched.autoLog=Boolean(schedAutoLog);
+        existingSched.autoLog=schedMode!=='range'&&Boolean(schedAutoLog);
       }
     }else{
       S.unshift({
@@ -3134,10 +3175,10 @@ async function saveR(editId=null){
         notes,
         schedMode,
         dates:schedMode==='dates'?[...schedDates].sort():[],
-        monthDays:schedMode==='monthdays'?[...schedMonthDays].sort((a,b)=>a-b):[],
+        monthDays:schedMode==='range'?[schedFrom,schedTo]:schedMode==='monthdays'?[...schedMonthDays].sort((a,b)=>a-b):[],
         startDate:schedStartDate||today(),
         endDate:schedEndDate||'',
-        autoLog:Boolean(schedAutoLog),
+        autoLog:schedMode!=='range'&&Boolean(schedAutoLog),
         loggedDates:[],
         skippedDates:[]
       });
