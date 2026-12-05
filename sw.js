@@ -1,44 +1,48 @@
-const C = 'vault-v11';
+const C = 'vault-v12';
 const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const CDN = /(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/;
+const LIBS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
+];
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(C).then(async c => {
-      const core = ['./', './index.html', './manifest.json'];
-      await c.addAll(core);
-      for (const icon of ['./icon-192.png', './icon-512.png']) {
-        try {
-          const res = await fetch(icon);
-          if (res.ok) await c.put(icon, res);
-        } catch (_) {}
-      }
-    })
-  );
+  e.waitUntil(caches.open(C).then(async c => {
+    await c.addAll(['./', './index.html', './manifest.json']);
+    await Promise.allSettled([
+      ...['./icon-192.png', './icon-512.png'].map(u => c.add(u)),
+      ...LIBS.map(u => fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)))
+    ]);
+  }));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(k => Promise.all(k.filter(x => x !== C && x !== 'vault-data').map(x => caches.delete(x))))
-      .then(() => clients.claim())
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(x => x !== C && x !== 'vault-data').map(x => caches.delete(x)));
+    await clients.claim();
+    (await clients.matchAll({ type: 'window' })).forEach(w => w.postMessage('updated'));
+  })());
 });
 
+/* Opens instantly from cache, refreshes in the background (stale-while-revalidate) */
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;
-
-  e.respondWith(
-    fetch(e.request).then(r => {
-      if (r.ok) {
-        const clone = r.clone();
-        caches.open(C).then(x => x.put(e.request, clone));
-      }
+  const u = new URL(e.request.url);
+  const same = u.origin === self.location.origin;
+  if (!same && !CDN.test(u.hostname)) return;
+  e.respondWith((async () => {
+    const c = await caches.open(C);
+    const hit = await c.match(e.request, { ignoreSearch: same && e.request.mode === 'navigate' });
+    const net = fetch(e.request).then(r => {
+      if (r && (r.ok || r.type === 'opaque')) c.put(e.request, r.clone());
       return r;
-    }).catch(() => caches.match(e.request))
-  );
+    }).catch(() => null);
+    e.waitUntil(net);
+    return hit || (await net) || (same ? await c.match('./index.html') : Response.error());
+  })());
 });
 
 async function summary() {
@@ -73,4 +77,3 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : clients.openWindow('./')));
 });
-
