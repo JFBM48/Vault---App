@@ -535,6 +535,51 @@ html[data-theme="dark"] .chip{border-color:rgba(255,255,255,.06)}
 .sv-sum b.zero{color:var(--mu);opacity:.6}
 #saveBtn{padding:16px;border-radius:16px;font-size:15.5px;box-shadow:0 12px 24px -10px rgba(9,31,26,.6)}
 html[data-theme="dark"] .grp input[type=date]{color-scheme:dark}
+
+/* ---- Login polish v3 ---- */
+.onb{position:relative;justify-content:flex-start;padding:0 0 24px}
+.onb>*{animation:rise .6s var(--ease) both}
+.onb>*:nth-child(2){animation-delay:.04s}.onb>*:nth-child(3){animation-delay:.12s}.onb>*:nth-child(4){animation-delay:.2s}.onb>*:nth-child(n+5){animation-delay:.28s}
+.onb-top{position:absolute;top:0;left:0;right:0;z-index:3;margin:0}
+.onb-top .ico-pill{background:#ffffff1a;border:1px solid #ffffff26;color:#f4f1e8}
+.onb-top .lang-sw{background:#ffffff14;border-color:#ffffff26}
+.onb-top .lang-sw button{color:#b8c7c0}
+.onb-top .lang-sw button.on{background:var(--brass);color:#1a1405}
+.onb-hero{position:relative;overflow:hidden;text-align:left;margin:calc(-14px - env(safe-area-inset-top)) -18px 0;padding:calc(84px + env(safe-area-inset-top)) 24px 74px;border-radius:0 0 36px 36px;border-bottom:3px solid var(--brass);background:radial-gradient(90% 70% at 90% 0%,#c59d4530 0%,transparent 60%),radial-gradient(120% 90% at 0% 100%,#1f5a4b 0%,transparent 55%),linear-gradient(165deg,#12362d 0%,#081c17 70%,#05120e 100%)}
+.onb-hero::before,.onb-hero::after{content:"";position:absolute;border-radius:50%;border:1px solid #c59d4530;pointer-events:none}
+.onb-hero::before{width:340px;height:340px;right:-120px;top:-120px}
+.onb-hero::after{width:540px;height:540px;right:-220px;top:-210px;border-color:#c59d4518}
+.onb-logo{margin:0 0 20px;width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#ffffff1f,#ffffff08);border:1px solid #ffffff2a;box-shadow:0 14px 30px -10px #000a,inset 0 1px 0 #ffffff28;animation:onbFloat 5s ease-in-out infinite}
+.onb-logo svg{width:44px;height:44px}
+@keyframes onbFloat{50%{transform:translateY(-5px)}}
+.onb-hero h1{font-size:42px;font-weight:800;letter-spacing:-1.6px;margin-bottom:8px}
+.onb-hero p{font-size:15.5px;line-height:1.5;max-width:32ch;color:#b8c7c0;text-wrap:balance}
+.onb-feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.onb-feats span{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff20;color:#e7efe9;font-size:12px;backdrop-filter:blur(6px)}
+.onb-feats b{font-weight:650}
+.onb-feats svg{color:var(--brass);flex:none}
+.onb-card{border-radius:24px;padding:18px;margin-bottom:14px}
+.onb-hero+.onb-card{position:relative;z-index:2;margin-top:-42px;box-shadow:0 20px 44px -18px rgba(9,31,26,.4)}
+.onb-card h2{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:750;letter-spacing:-.2px;margin-bottom:14px}
+.onb-n{width:24px;height:24px;border-radius:50%;background:var(--deep);color:var(--brass);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.g-official-wrap{min-height:50px}
+.g-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;font-size:12px;line-height:1.4;color:var(--mu);text-align:left}
+.g-note svg{flex:none;color:var(--brass)}
+.g-signed{border-radius:16px;padding:12px 14px}
+.cur-opts{gap:9px}
+.cur-opt{padding:12px 13px;border-radius:16px}
+.cur-opt small{display:none}
+.cur-opt.on small{display:block}
+.cur-opt.on{box-shadow:0 10px 22px -14px rgba(197,157,69,.7)}
+.cur-ico{width:40px;height:40px;border-radius:13px}
+.cur-chk{width:22px;height:22px;font-size:11px}
+.cur-opt:not(.on) .cur-chk{color:transparent}
+#onbEnterBtn{padding:17px;border-radius:18px;font-size:16px;margin-top:4px;box-shadow:0 14px 28px -12px rgba(9,31,26,.65)}
+#onbEnterBtn:disabled{box-shadow:none}
+.priv-foot{margin-top:16px}
+.onb>#onbEnterBtn{animation:onbBtnIn .6s var(--ease) .28s both}
+@keyframes onbBtnIn{from{transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.onb-logo,.onb>*,.onb>#onbEnterBtn{animation:none}}
 </style>
 </head>
 <body>
@@ -552,16 +597,17 @@ html[data-theme="dark"] .grp input[type=date]{color-scheme:dark}
     <div class="onb-hero">
       <div class="onb-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c59d45"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#081c17" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c59d45" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h1>Vault</h1>
-      <p id="onbSub">Inicia sesión con tu cuenta de Google para gestionar tus cuentas, ingresos, gastos y recibos en tu carpeta de Google Drive.</p>
+      <p id="onbSub"></p>
+      <div class="onb-feats"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg><b id="onbF1"></b></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg><b id="onbF2"></b></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4 4 0 0 1-.5 8z"/></svg><b id="onbF3"></b></span></div>
     </div>
 
     <div class="onb-card">
-      <h2 id="onbStep1Title">1. Cuenta de Google obligatoria</h2>
+      <h2><span class="onb-n">1</span><span id="onbStep1Title"></span></h2>
       <div id="onbAuthSlot"></div>
     </div>
 
     <div class="onb-card">
-      <h2 id="onbStep2Title">2. Elige qué monedas ver y guardar</h2>
+      <h2><span class="onb-n">2</span><span id="onbStep2Title"></span></h2>
       <div class="cur-opts" id="onbModes">
         <button type="button" class="cur-opt" data-m="NIO" onclick="sfx('chip');selectOnbMode('NIO')">
           <div class="cur-ico">C$</div>
@@ -817,12 +863,12 @@ function applyOnboardingLang(){
   const bEs=$('#onbLangEs'),bEn=$('#onbLangEn');
   if(bEs)bEs.classList.toggle('on',!isEn());
   if(bEn)bEn.classList.toggle('on',isEn());
-  if($('#onbSub'))$('#onbSub').textContent=tr(
-    'Inicia sesión con tu cuenta de Google para gestionar tus cuentas, ingresos, gastos y recibos en Google Drive.',
-    'Sign in with your Google account to manage your accounts, income, expenses, and receipts in Google Drive.'
-  );
-  if($('#onbStep1Title'))$('#onbStep1Title').textContent=tr('1. Cuenta de Google obligatoria','1. Required Google Account');
-  if($('#onbStep2Title'))$('#onbStep2Title').textContent=tr('2. Elige qué monedas ver y guardar','2. Choose which currencies to view and save');
+  if($('#onbSub'))$('#onbSub').textContent=tr('Tus gastos, ingresos y recibos en un solo lugar, con respaldo en tu Google Drive.','Your expenses, income and receipts in one place, backed up to your Google Drive.');
+  if($('#onbF1'))$('#onbF1').textContent=tr('Escaneo de recibos','Receipt scanning');
+  if($('#onbF2'))$('#onbF2').textContent=tr('Presupuestos y metas','Budgets & goals');
+  if($('#onbF3'))$('#onbF3').textContent=tr('Respaldo en Drive','Drive backup');
+  if($('#onbStep1Title'))$('#onbStep1Title').textContent=tr('Entra con tu cuenta de Google','Sign in with Google');
+  if($('#onbStep2Title'))$('#onbStep2Title').textContent=tr('Elige tu moneda','Choose your currency');
   if($('#onbNioTitle'))$('#onbNioTitle').textContent=tr('Solo Córdobas (C$)','Only Córdobas (C$)');
   if($('#onbNioSub'))$('#onbNioSub').textContent=tr('Guarda y muestra movimientos únicamente en C$','Save and display transactions only in C$');
   if($('#onbUsdTitle'))$('#onbUsdTitle').textContent=tr('Solo Dólares ($)','Only US Dollars ($)');
@@ -1136,10 +1182,10 @@ function initOfficialGoogle(btnTargetId,autoPrompt){
           theme:'outline',
           size:'large',
           type:'standard',
-          shape:'rectangular',
+          shape:'pill',
           text:'continue_with',
           logo_alignment:'left',
-          width:Math.min(340,el.parentElement?el.parentElement.clientWidth-8:320)
+          width:Math.min(400,el.parentElement?el.parentElement.clientWidth-8:320)
         });
       }
       if(autoPrompt&&!hasGoogleAccount()){
@@ -1494,10 +1540,10 @@ function renderOnbAuth(){
     return;
   }
   slot.innerHTML=`<div class="g-official-wrap"><div id="gOfficialBtn"></div></div>
-  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">${tr(
+  <p class="g-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>${tr(
     'Es obligatorio iniciar sesión con Google para acceder a Vault y a tu carpeta <b>Vault</b> en Drive.',
     'Signing in with Google is required to access Vault and your <b>Vault</b> folder on Google Drive.'
-  )}</p>`;
+  )}</span></p>`;
   syncContinueButton();
   initOfficialGoogle('gOfficialBtn',true);
 }
