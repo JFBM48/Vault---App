@@ -467,6 +467,74 @@ html[data-theme="dark"] .chip{border-color:rgba(255,255,255,.06)}
 .hero-sub-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:12px;padding:9px 11px;margin-bottom:10px}
 .hero-sub-item span{display:block;font-size:10.5px;color:#9eb5ac;font-weight:600;margin-bottom:2px}
 .hero-sub-item b{font-size:14px;font-weight:800;color:#fff}
+
+/* ---- Form polish v3 ---- */
+.sheet.fm{border-radius:28px 28px 0 0}
+.sheet.fm>*{animation:rise .5s var(--ease) both}
+.sheet.fm>*:nth-child(2){animation-delay:.03s}.sheet.fm>*:nth-child(3){animation-delay:.06s}.sheet.fm>*:nth-child(4){animation-delay:.09s}
+.sheet.fm>*:nth-child(5){animation-delay:.12s}.sheet.fm>*:nth-child(6){animation-delay:.15s}.sheet.fm>*:nth-child(7){animation-delay:.18s}.sheet.fm>*:nth-child(n+8){animation-delay:.21s}
+.sh-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.sheet .sh-head h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.5px}
+.sh-x{width:36px;height:36px;border-radius:50%;background:var(--sf2);color:var(--mu);display:grid;place-items:center}
+.type-sw{background:var(--sf2);padding:4px;border-radius:16px;gap:4px}
+.type-sw button{border:0;background:transparent;border-radius:12px;padding:11px;font-size:13.5px}
+.type-sw button.on-exp{background:var(--deep);color:#f4f1e8;box-shadow:0 6px 14px -6px rgba(9,31,26,.6)}
+.type-sw button.on-inc{background:#134734;color:#eefbf4;box-shadow:0 6px 14px -6px rgba(19,71,52,.7)}
+.amt-card{position:relative;overflow:hidden;border-radius:22px;padding:15px 16px 13px;margin-bottom:14px;color:#f4f1e8;background:radial-gradient(120% 140% at 0% 0%,#1b4a3e 0%,#0c2a23 62%);border-bottom:3px solid var(--brass);box-shadow:var(--hero-shadow)}
+.amt-card::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#c59d4538,transparent 70%);pointer-events:none}
+.amt-lbl{display:block;font-size:12px;font-weight:650;color:#9db3aa;margin-bottom:2px}
+.amt-card .amt-row{margin:0}
+.amt-card .amount{color:#f7f3e6;font-size:42px;caret-color:var(--brass)}
+.amt-card .amount.inc-amt{color:#7be0b3}
+.amt-card .amount::placeholder{color:#ffffff40}
+.amt-card .cur-sw{background:#ffffff14}
+.amt-card .cur-sw button{color:#c9d6d0;padding:8px 13px}
+.amt-card .cur-sw button.on{background:var(--brass);color:#1a1405}
+.amt-card .cur-locked{background:#ffffff14;color:#f4f1e8}
+.rcp-card{border-radius:20px;background:linear-gradient(135deg,var(--sf),var(--soft-tint));padding:13px 14px;margin-bottom:14px}
+.rcp-ico{width:44px;height:44px;border-radius:14px;box-shadow:inset 0 0 0 1px #c59d4540}
+.rcp-txt b{font-size:14px;font-weight:750}
+.rcp-top{flex-direction:column;align-items:stretch;gap:12px}
+.rcp-btns{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.rcp-btn{justify-content:center;padding:12px 13px;border-radius:13px;font-size:13px}
+.rcp-btn.pri{box-shadow:0 8px 18px -8px rgba(9,31,26,.7)}
+.scan-box{border:0;background:var(--sf);box-shadow:var(--card-shadow);border-radius:20px;padding:12px;margin-bottom:14px}
+.scan-prev{border-radius:14px}
+.ed-tools button{border-radius:12px;padding:9px 4px}
+.sheet .f>label{font-size:12.5px;font-weight:750;margin-bottom:8px;color:var(--mu)}
+.grp{background:var(--sf);border:1px solid var(--ln);border-radius:20px;box-shadow:var(--card-shadow);margin-bottom:14px;overflow:hidden}
+.grp .f{margin:0;border-top:1px solid var(--ln)}
+.grp .f:first-child{border-top:0}
+.f-row{display:flex;align-items:center;gap:13px;padding:11px 14px}
+.f-ico{width:38px;height:38px;border-radius:12px;background:var(--soft-tint);color:var(--brass);display:grid;place-items:center;flex:none;transition:background-color .2s,color .2s}
+.f-row:focus-within .f-ico{background:var(--brass);color:#1a1405}
+.f-body{flex:1;min-width:0}
+.grp .f label{margin:0 0 1px;font-size:11.5px;font-weight:650;color:var(--mu)}
+.grp .f input{border:0;background:transparent;padding:2px 0;border-radius:0;font-size:16px;font-weight:650;color:var(--ink)}
+.grp .f input:focus{box-shadow:none}
+.grp .f input::placeholder{font-weight:500;color:var(--mu);opacity:.7}
+.sched-toggle-bar{border-radius:18px;padding:13px 14px;box-shadow:var(--card-shadow);border:1.5px solid transparent;margin-bottom:14px}
+.sched-toggle-bar.on{border-color:var(--brass)}
+.cats{gap:9px}
+.cats button{position:relative;padding:13px 4px 11px;border-radius:18px;box-shadow:var(--card-shadow);border:1.5px solid transparent;font-size:11.5px;gap:6px}
+.cats button:active{transform:scale(.95)}
+.cats button.on{border-color:var(--brass)}
+.cats button.on::after{content:"✓";position:absolute;top:6px;right:7px;width:17px;height:17px;border-radius:50%;background:var(--brass);color:#1a1405;font-size:10px;font-weight:900;display:grid;place-items:center;animation:chkPop .3s var(--spring)}
+@keyframes chkPop{from{transform:scale(0)}to{transform:scale(1)}}
+.pay-grid{gap:8px}
+.pay-grid button{padding:11px 4px;border-radius:16px;border:1.5px solid transparent;box-shadow:var(--card-shadow);gap:4px;font-size:11.5px}
+.pay-grid button span{font-size:19px}
+.pay-grid button.on{background:var(--deep);color:#f4f1e8;border-color:var(--brass)}
+.tag-pill{padding:10px 13px;border-radius:999px;font-size:12.5px;box-shadow:var(--card-shadow)}
+.tag-pill.on{border-color:var(--brass)}
+.tag-pill.on::before,.tag-pill.on-extra::before{content:"✓";font-weight:900;color:var(--brass)}
+.save-bar{padding-top:30px;background:linear-gradient(to bottom,transparent 0,var(--bg) 28px)}
+.sv-sum{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 10px}
+.sv-sum span{font-size:12.5px;font-weight:650;color:var(--mu)}
+.sv-sum b{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+.sv-sum b.zero{color:var(--mu);opacity:.6}
+#saveBtn{padding:16px;border-radius:16px;font-size:15.5px;box-shadow:0 12px 24px -10px rgba(9,31,26,.6)}
+html[data-theme="dark"] .grp input[type=date]{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -2589,7 +2657,7 @@ function stopCam(){
 }
 let scanSeq=0;
 const close_=(silent=false)=>{scanSeq++;if(!silent)sfx('close');stopCam();$('#ov').classList.remove('show')};
-const open_=(h,sound='sheet')=>{scanSeq++;stopCam();$('#sheet').style.cssText='';if(sound)sfx(sound);$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#ov').classList.add('show')};
+const open_=(h,sound='sheet')=>{scanSeq++;stopCam();$('#sheet').style.cssText='';$('#sheet').classList.remove('fm');if(sound)sfx(sound);$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#ov').classList.add('show')};
 
 /* Deslizar hacia abajo para cerrar la ventana */
 (()=>{
@@ -2943,6 +3011,11 @@ function removeReceiptImg(){
 }
 
 /* ---- Formulario de Nuevo / Editar Movimiento (Recibos al inicio como antes) ---- */
+function formExtras(){
+  const a=$('#a'),out=$('#svAmt');if(!a||!out)return;
+  const upd=()=>{const v=parseFloat(a.value),ok=isFinite(v)&&v>0;out.textContent=(recCur==='USD'?'$':'C$')+(ok?v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'0.00');out.classList.toggle('zero',!ok)};
+  upd();const t=setInterval(()=>{if(!document.body.contains(a))return clearInterval(t);upd()},300);
+}
 async function openReceiptForm(editId=null,defaultType=null,startScheduled=false,schedObj=null){
   if(!hasGoogleAccount())return showOnboarding();
   const existing=editId?R.find(x=>x.id==editId):null;
@@ -2994,11 +3067,16 @@ async function openReceiptForm(editId=null,defaultType=null,startScheduled=false
     :schedEnabled?tr('Programar movimiento','Schedule transaction')
     :tr('Nuevo movimiento','New transaction');
 
-  open_(`<h3>${modalTitle}</h3>
+  open_(`<div class="sh-head"><h3>${modalTitle}</h3><button type="button" class="sh-x" aria-label="${tr('Cerrar','Close')}" onclick="close_()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="type-sw">
     <button type="button" id="rtExp" class="${recType==='expense'?'on-exp':''}" onclick="setRecType('expense',${existing?existing.id:'null'})">▼ ${tr('Gasto','Expense')}</button>
     <button type="button" id="rtInc" class="${recType==='income'?'on-inc':''}" onclick="setRecType('income',${existing?existing.id:'null'})">▲ ${tr('Ingreso','Income')}</button>
   </div>
+
+  <div class="amt-card"><span class="amt-lbl">${tr('Monto','Amount')}</span><div class="amt-row">
+    <input class="amount ${recType==='income'?'inc-amt':''}" id="a" type="number" inputmode="decimal" step="0.01" value="${srcObj?srcObj.amount:''}" placeholder="${recCur==='USD'?'$':'C$'}0.00">
+    ${curControl}
+  </div></div>
 
   <!-- Comprobante / Escáner OCR con diseño bancario limpio -->
   <div class="rcp-card">
@@ -3050,12 +3128,11 @@ async function openReceiptForm(editId=null,defaultType=null,startScheduled=false
     <span id="pt">${needsCloudEditFetch?'☁️ '+tr('Cargando foto desde Google Drive…','Loading photo from Google Drive…'):existingThumb?tr('Imagen adjunta: puedes rotarla, mejorar contraste o quitarla.','Image attached: rotate, enhance contrast, or remove it.'):tr('Leyendo comprobante…','Reading image…')}</span>
   </div>
 
-  <div class="amt-row">
-    <input class="amount ${recType==='income'?'inc-amt':''}" id="a" type="number" inputmode="decimal" step="0.01" value="${srcObj?srcObj.amount:''}" placeholder="${recCur==='USD'?'$':'C$'}0.00">
-    ${curControl}
+  <div class="grp">
+    <div class="f"><div class="f-row"><span class="f-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg></span><div class="f-body"><label id="mLbl">${recType==='income'?tr('Fuente / Pagador','Source / Payer'):tr('Comercio / Tienda','Store')}</label><input id="m" value="${srcObj?esc(srcObj.merchant):''}" placeholder="${recType==='income'?tr('Ej. Salario, Cliente, Venta','e.g. Salary, Client, Sale'):'La Colonia, Walmart, Puma'}"></div></div></div>
+    <div class="f" id="singleDateField" style="display:${schedEnabled?'none':'block'}"><div class="f-row"><span class="f-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></span><div class="f-body"><label>${tr('Fecha','Date')}</label><input id="d" type="date" value="${existing?existing.date:today()}"></div></div></div>
+    <div class="f"><div class="f-row"><span class="f-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12l-5 5H4z"/><path d="M15 21v-5h5M8 9h8M8 13h4"/></svg></span><div class="f-body"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${srcObj?esc(srcObj.notes||''):''}" placeholder="${tr('Detalle adicional…','Additional detail…')}"></div></div></div>
   </div>
-  <div class="f"><label id="mLbl">${recType==='income'?tr('Fuente / Pagador','Source / Payer'):tr('Comercio / Tienda','Store')}</label><input id="m" value="${srcObj?esc(srcObj.merchant):''}" placeholder="${recType==='income'?tr('Ej. Salario, Cliente, Venta','e.g. Salary, Client, Sale'):'La Colonia, Walmart, Puma'}"></div>
-  <div class="f" id="singleDateField" style="display:${schedEnabled?'none':'block'}"><label>${tr('Fecha','Date')}</label><input id="d" type="date" value="${existing?existing.date:today()}"></div>
   ${!existing?`<button type="button" class="sched-toggle-bar ${schedEnabled?'on':''}" id="schedToggleBtn" onclick="toggleSchedPanel()">
     <div>
       <b>📅 ${tr('Programar en ciertas fechas','Schedule on specific dates')}</b>
@@ -3083,8 +3160,8 @@ async function openReceiptForm(editId=null,defaultType=null,startScheduled=false
           <button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Gasto fijo mensual','Monthly recurring')}</button>`}
     </div>
   </div>
-  <div class="f"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${srcObj?esc(srcObj.notes||''):''}" placeholder="${tr('Detalle adicional…','Additional detail…')}"></div>
-  <div class="save-bar"><button class="btn ${recType==='income'?'inc-btn':''}" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${schedObj?tr('Guardar programación','Save schedule'):existing?tr('Guardar cambios','Save changes'):schedEnabled?(recType==='income'?tr('📅 Programar ingreso','📅 Schedule income'):tr('📅 Programar gasto','📅 Schedule expense')):(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'))}</button></div>`);
+  <div class="save-bar"><div class="sv-sum"><span>${tr('Total','Total')}</span><b id="svAmt">—</b></div><button class="btn ${recType==='income'?'inc-btn':''}" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${schedObj?tr('Guardar programación','Save schedule'):existing?tr('Guardar cambios','Save changes'):schedEnabled?(recType==='income'?tr('📅 Programar ingreso','📅 Schedule income'):tr('📅 Programar gasto','📅 Schedule expense')):(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'))}</button></div>`);
+  $('#sheet').classList.add('fm');formExtras();
   if(schedEnabled){
     if(schedMode==='dates'&&!schedDates.length)schedDates=[today()];
     renderSchedPanelBody();
