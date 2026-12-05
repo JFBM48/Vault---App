@@ -3130,7 +3130,7 @@ async function saveR(editId=null){
         pay:payMethod,
         extra:isInc&&isExtra,
         war:!isInc&&isWar,
-        reimb=!isInc&&isReimb,
+        reimb:!isInc&&isReimb,
         notes,
         schedMode,
         dates:schedMode==='dates'?[...schedDates].sort():[],
