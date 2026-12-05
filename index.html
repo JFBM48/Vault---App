@@ -37,7 +37,11 @@ button:active{transform:scale(.96)}
 .mo span{font-size:12.5px;font-weight:600;min-width:86px;text-align:center}
 
 /* Onboarding / Required Google Sign-In */
-.onb{min-height:calc(100dvh - 32px);display:flex;flex-direction:column;justify-content:center;padding:12px 0 24px}
+.onb{min-height:calc(100dvh - 32px);display:flex;flex-direction:column;justify-content:center;padding:8px 0 24px}
+.onb-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+.lang-sw{display:inline-flex;background:#e4eae7;border:1px solid var(--ln);border-radius:999px;padding:2px}
+.lang-sw button{padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--mu)}
+.lang-sw button.on{background:var(--deep);color:#f4f1e8}
 .onb-hero{background:var(--deep);color:#f4f1e8;border-radius:24px;padding:24px 20px;border-bottom:3px solid var(--brass);text-align:center;margin-bottom:16px}
 .onb-logo{width:54px;height:54px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff22;display:grid;place-items:center;margin:0 auto 12px}
 .onb-logo svg{width:34px;height:34px}
@@ -60,6 +64,22 @@ button:active{transform:scale(.96)}
 .cur-opt small{display:block;font-size:12px;color:var(--mu);margin-top:1px}
 .cur-chk{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid #c5d0cb;display:grid;place-items:center;flex:none;font-size:11px;font-weight:800;color:#fff}
 .cur-opt.on .cur-chk{background:var(--deep);border-color:var(--deep)}
+.priv-foot{display:flex;justify-content:center;margin-top:14px}
+.priv-mini{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:12px;font-weight:600;color:var(--mu)}
+.priv-mini:hover{color:var(--deep);border-color:#c9d6d0}
+
+/* Privacy Policy Modal Content */
+.priv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.priv-head h3{margin-bottom:0}
+.priv-banner{background:var(--deep);color:#f4f1e8;border-radius:16px;padding:14px 16px;border-bottom:3px solid var(--brass);margin-bottom:12px}
+.priv-banner b{display:block;font-size:14.5px;margin-bottom:3px}
+.priv-banner small{display:block;font-size:12px;color:#b8c7c0}
+.priv-card{background:var(--sf);border:1px solid var(--ln);border-radius:15px;padding:14px;margin-bottom:10px}
+.priv-card h4{font-size:13.5px;font-weight:700;color:var(--deep);margin-bottom:6px}
+.priv-card p,.priv-card li{font-size:12.8px;color:var(--mu);line-height:1.5;margin-bottom:6px}
+.priv-card p:last-child,.priv-card li:last-child{margin-bottom:0}
+.priv-card ul{padding-left:18px}
+.priv-card code{background:#eef3f1;color:var(--deep);padding:1px 5px;border-radius:5px;font-size:11.5px}
 
 /* Install banner */
 .inst{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-left:3.5px solid var(--brass);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13px}
@@ -207,43 +227,54 @@ button:active{transform:scale(.96)}
 <div class="app">
   <!-- Required Google Sign-In & Setup Screen -->
   <section class="onb hide" id="onbView">
+    <div class="onb-top">
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button type="button" id="onbLangEs" onclick="setAppLang('es')">ES</button>
+        <button type="button" id="onbLangEn" onclick="setAppLang('en')">EN</button>
+      </div>
+    </div>
+
     <div class="onb-hero">
       <div class="onb-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h1>Vault</h1>
-      <p>Inicia sesión con tu cuenta de Google para usar Vault y respaldar tus recibos en tu carpeta de Google Drive.</p>
+      <p id="onbSub">Inicia sesión con tu cuenta de Google para usar Vault y respaldar tus recibos en tu carpeta de Google Drive.</p>
     </div>
 
     <div class="onb-card">
-      <h2>1. Cuenta de Google obligatoria</h2>
+      <h2 id="onbStep1Title">1. Cuenta de Google obligatoria</h2>
       <div id="onbAuthSlot"></div>
     </div>
 
     <div class="onb-card">
-      <h2>2. Elige qué monedas ver y guardar</h2>
+      <h2 id="onbStep2Title">2. Elige qué monedas ver y guardar</h2>
       <div class="cur-opts" id="onbModes">
         <button type="button" class="cur-opt" data-m="NIO" onclick="selectOnbMode('NIO')">
           <div class="cur-ico">C$</div>
-          <div><b>Solo Córdobas (C$)</b><small>Guarda y muestra recibos únicamente en C$</small></div>
+          <div><b id="onbNioTitle">Solo Córdobas (C$)</b><small id="onbNioSub">Guarda y muestra recibos únicamente en C$</small></div>
           <div class="cur-chk">✓</div>
         </button>
         <button type="button" class="cur-opt" data-m="USD" onclick="selectOnbMode('USD')">
           <div class="cur-ico">$</div>
-          <div><b>Solo Dólares ($)</b><small>Guarda y muestra recibos únicamente en USD</small></div>
+          <div><b id="onbUsdTitle">Solo Dólares ($)</b><small id="onbUsdSub">Guarda y muestra recibos únicamente en USD</small></div>
           <div class="cur-chk">✓</div>
         </button>
         <button type="button" class="cur-opt" data-m="COMBO" onclick="selectOnbMode('COMBO')">
           <div class="cur-ico">🔀</div>
-          <div><b>Combinado (C$ + $)</b><small>Permite guardar y sumar recibos en ambas monedas</small></div>
+          <div><b id="onbComboTitle">Combinado (C$ + $)</b><small id="onbComboSub">Permite guardar y sumar recibos en ambas monedas</small></div>
           <div class="cur-chk">✓</div>
         </button>
       </div>
       <div class="f" id="onbRateBox" style="margin-top:12px;margin-bottom:0">
-        <label>Tasa de cambio (1 USD = C$)</label>
+        <label id="onbRateLbl">Tasa de cambio (1 USD = C$)</label>
         <input id="onbRate" type="number" inputmode="decimal" step="0.01" value="36.68">
       </div>
     </div>
 
     <button type="button" class="btn" id="onbEnterBtn" style="margin-top:2px" onclick="finishOnboarding()">Continuar a Vault →</button>
+
+    <div class="priv-foot">
+      <button type="button" class="priv-mini" id="onbPrivBtn" onclick="privacySheet()">🔒 Política de Privacidad</button>
+    </div>
   </section>
 
   <!-- Main App Shell -->
@@ -278,6 +309,137 @@ const $=s=>document.querySelector(s);
 const CID='94273080092-ujhraklc12csj0nak9qm8jn5tc1lhhik.apps.googleusercontent.com';
 const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
 const CATS={Groceries:['🛒','#3f8f6b','Groceries'],Dining:['🍽️','#d17a3a','Dining'],Gas:['⛽','#b8932f','Fuel'],Utilities:['🏠','#3b7ea1','Home'],Shopping:['🛍️','#b5588a','Shopping'],Health:['💊','#c4584f','Health'],Travel:['✈️','#6d63b0','Travel'],Other:['📌','#7b8a85','Other']};
+
+/* ---- Idioma automático del usuario (ES / EN) ---- */
+let appLang='es';
+(function detectLang(){
+  let saved='';
+  try{saved=localStorage.getItem('vault_lang')||'';}catch(_){}
+  if(saved==='en'||saved==='es'){
+    appLang=saved;
+  }else{
+    const prefs=(Array.isArray(navigator.languages)&&navigator.languages.length)?navigator.languages:[navigator.language||'es'];
+    appLang=prefs.some(l=>String(l).toLowerCase().startsWith('en'))?'en':'es';
+  }
+  document.documentElement.lang=appLang;
+})();
+const isEn=()=>appLang==='en';
+const tr=(es,en)=>isEn()?en:es;
+
+function applyOnboardingLang(){
+  document.documentElement.lang=appLang;
+  const bEs=$('#onbLangEs'),bEn=$('#onbLangEn');
+  if(bEs)bEs.classList.toggle('on',!isEn());
+  if(bEn)bEn.classList.toggle('on',isEn());
+  if($('#onbSub'))$('#onbSub').textContent=tr(
+    'Inicia sesión con tu cuenta de Google para usar Vault y respaldar tus recibos en tu carpeta de Google Drive.',
+    'Sign in with your Google account to use Vault and back up your receipts to your Google Drive folder.'
+  );
+  if($('#onbStep1Title'))$('#onbStep1Title').textContent=tr('1. Cuenta de Google obligatoria','1. Required Google Account');
+  if($('#onbStep2Title'))$('#onbStep2Title').textContent=tr('2. Elige qué monedas ver y guardar','2. Choose which currencies to view and save');
+  if($('#onbNioTitle'))$('#onbNioTitle').textContent=tr('Solo Córdobas (C$)','Only Córdobas (C$)');
+  if($('#onbNioSub'))$('#onbNioSub').textContent=tr('Guarda y muestra recibos únicamente en C$','Save and display receipts only in C$');
+  if($('#onbUsdTitle'))$('#onbUsdTitle').textContent=tr('Solo Dólares ($)','Only US Dollars ($)');
+  if($('#onbUsdSub'))$('#onbUsdSub').textContent=tr('Guarda y muestra recibos únicamente en USD','Save and display receipts only in USD');
+  if($('#onbComboTitle'))$('#onbComboTitle').textContent=tr('Combinado (C$ + $)','Combined (C$ + $)');
+  if($('#onbComboSub'))$('#onbComboSub').textContent=tr('Permite guardar y sumar recibos en ambas monedas','Save and combine receipts in both currencies');
+  if($('#onbRateLbl'))$('#onbRateLbl').textContent=tr('Tasa de cambio (1 USD = C$)','Exchange rate (1 USD = C$)');
+  if($('#onbPrivBtn'))$('#onbPrivBtn').textContent=tr('🔒 Política de Privacidad','🔒 Privacy Policy');
+  syncContinueButton();
+}
+
+function setAppLang(l,reopenPrivacy=false){
+  appLang=(l==='en')?'en':'es';
+  try{localStorage.setItem('vault_lang',appLang);}catch(_){}
+  applyOnboardingLang();
+  if(!hasGoogleAccount())renderOnbAuth();
+  if(onboarded&&hasGoogleAccount()){
+    updateUserPill();
+    renderInst();
+    render();
+  }
+  if(reopenPrivacy)privacySheet();
+}
+
+function privacySheet(){
+  const esHtml=`
+  <div class="priv-banner">
+    <b>Tu información es solo tuya</b>
+    <small>Última actualización: Diciembre de 2026 · Idioma adaptado automáticamente</small>
+  </div>
+  <div class="priv-card">
+    <h4>1. Sin servidores propios ni retención de datos</h4>
+    <p><strong>Vault</strong> es una aplicación web (PWA) para registrar recibos y gastos personales. El desarrollador <strong>no opera servidores externos propios para recopilar, almacenar, vender ni leer</strong> tus recibos, fotos, montos ni notas.</p>
+    <p>Toda tu información se guarda únicamente en dos lugares bajo tu control:</p>
+    <ul>
+      <li><strong>Tu propio Google Drive:</strong> Dentro de una carpeta privada llamada <code>Vault</code> en tu cuenta de Google, donde se almacenan <code>vault-backup.json</code> y las imágenes de tus recibos.</li>
+      <li><strong>Tu dispositivo:</strong> Caché local en <code>localStorage</code> e <code>IndexedDB</code> separada por tu correo de Google.</li>
+    </ul>
+  </div>
+  <div class="priv-card">
+    <h4>2. Google Sign-In y permiso de Google Drive</h4>
+    <ul>
+      <li><strong>Identidad básica:</strong> Al iniciar sesión con Google, Vault usa tu correo, nombre y foto de perfil únicamente en tu navegador para identificar tu sesión y mantener separados tus registros.</li>
+      <li><strong>Acceso limitado <code>https://www.googleapis.com/auth/drive.file</code>:</strong> Permite crear y administrar únicamente la carpeta <code>Vault</code> y los archivos creados por la propia aplicación. Vault <strong>no puede ver, modificar ni borrar</strong> otros archivos o carpetas de tu Google Drive.</li>
+      <li><strong>Uso Limitado de Google API:</strong> El uso de la información recibida desde las API de Google cumple con la <em>Política de Datos de Usuario de los Servicios API de Google</em>.</li>
+    </ul>
+  </div>
+  <div class="priv-card">
+    <h4>3. Escaneo OCR local y eliminación de datos</h4>
+    <ul>
+      <li><strong>OCR en tu dispositivo:</strong> El reconocimiento de texto de los recibos se ejecuta directamente en tu navegador con <code>Tesseract.js</code>, sin enviar imágenes a servidores externos.</li>
+      <li><strong>Control total:</strong> Puedes eliminar recibos desde la app, borrar la carpeta <code>Vault</code> en tu Drive o revocar el acceso en cualquier momento desde <strong>myaccount.google.com/permissions</strong>.</li>
+    </ul>
+  </div>
+  <div class="priv-card">
+    <h4>4. Contacto y repositorio oficial</h4>
+    <p>Para soporte o consultas sobre privacidad, puedes comunicarte a través del repositorio oficial de Vault en <strong>github.com/JFBM48/Vault---App</strong>.</p>
+  </div>`;
+
+  const enHtml=`
+  <div class="priv-banner">
+    <b>Your data belongs strictly to you</b>
+    <small>Last updated: December 2026 · Automatically adapted to your language</small>
+  </div>
+  <div class="priv-card">
+    <h4>1. No Developer Servers or Data Retention</h4>
+    <p><strong>Vault</strong> is a web application (PWA) for tracking personal receipts and expenses. The developer <strong>does not operate external servers to collect, store, sell, or access</strong> your receipts, photos, amounts, or notes.</p>
+    <p>All your data lives strictly in two places under your exclusive control:</p>
+    <ul>
+      <li><strong>Your own Google Drive:</strong> Inside a folder named <code>Vault</code> in your Google account, storing <code>vault-backup.json</code> and your uploaded receipt photos.</li>
+      <li><strong>Your device:</strong> Local browser storage (<code>localStorage</code> and <code>IndexedDB</code>) isolated by your Google email.</li>
+    </ul>
+  </div>
+  <div class="priv-card">
+    <h4>2. Google Sign-In &amp; Google Drive Scope</h4>
+    <ul>
+      <li><strong>Basic profile info:</strong> When signing in with Google, Vault uses your email, name, and profile photo solely inside your browser to identify your session and separate accounts.</li>
+      <li><strong>File-scoped permission <code>https://www.googleapis.com/auth/drive.file</code>:</strong> Used solely to create and manage the <code>Vault</code> folder and files created by Vault itself. Vault <strong>cannot view, modify, or delete</strong> any other files or folders in your Google Drive.</li>
+      <li><strong>Google API Limited Use:</strong> Vault's use of information received from Google APIs adheres to the <em>Google API Services User Data Policy</em>, including Limited Use requirements.</li>
+    </ul>
+  </div>
+  <div class="priv-card">
+    <h4>3. On-Device OCR &amp; Data Deletion</h4>
+    <ul>
+      <li><strong>Local OCR processing:</strong> Receipt text recognition runs locally in your browser via <code>Tesseract.js</code> without sending images to external servers.</li>
+      <li><strong>Full control:</strong> You can delete receipts in the app, remove the <code>Vault</code> folder in your Drive, or revoke access at any time at <strong>myaccount.google.com/permissions</strong>.</li>
+    </ul>
+  </div>
+  <div class="priv-card">
+    <h4>4. Contact &amp; Official Repository</h4>
+    <p>For support or privacy inquiries, you can reach out via the official Vault repository at <strong>github.com/JFBM48/Vault---App</strong>.</p>
+  </div>`;
+
+  open_(`<div class="priv-head">
+    <h3>${tr('Política de Privacidad','Privacy Policy')}</h3>
+    <div class="lang-sw" role="group" aria-label="Privacy language">
+      <button type="button" class="${!isEn()?'on':''}" onclick="setAppLang('es',true)">Español</button>
+      <button type="button" class="${isEn()?'on':''}" onclick="setAppLang('en',true)">English</button>
+    </div>
+  </div>
+  ${isEn()?enHtml:esHtml}
+  <button type="button" class="btn" onclick="close_()">${tr('Entendido','Got it')}</button>`);
+}
 
 let user=null;try{user=JSON.parse(localStorage.getItem('vault_user')||'null')}catch(e){}
 const hasGoogleAccount=()=>Boolean(user&&user.email&&user.email.trim());
@@ -408,13 +570,13 @@ function handleGoogleCredential(resp){
     const base64=resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
     const json=decodeURIComponent(atob(base64).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));
     const payload=JSON.parse(json);
-    if(!payload||!payload.email)return alert('La cuenta de Google no devolvió un correo válido.');
+    if(!payload||!payload.email)return alert(tr('La cuenta de Google no devolvió un correo válido.','Google did not return a valid email address.'));
     saveUser({name:payload.name||payload.given_name||'Usuario',email:payload.email,pic:payload.picture||'',sub:payload.sub||'',provider:'google'});
     close_();
-    toast('Cuenta vinculada: '+(payload.given_name||payload.name));
+    toast(tr('Cuenta vinculada: ','Account linked: ')+(payload.given_name||payload.name));
     requestDriveToken(false);
   }catch(e){
-    alert('No se pudo leer la credencial de Google. Inténtalo de nuevo.');
+    alert(tr('No se pudo leer la credencial de Google. Inténtalo de nuevo.','Could not read Google credentials. Please try again.'));
   }
 }
 
@@ -546,7 +708,7 @@ async function syncWithDrive(){
   if(!hasValidToken()||!hasGoogleAccount())return;
   const syncUserEmail=acctKey();
   try{
-    syncStatus='Sincronizando con Drive…';
+    syncStatus=tr('Sincronizando con Drive…','Syncing with Drive…');
     const folderId=await ensureVaultFolder();
     if(!folderId||acctKey()!==syncUserEmail)return;
 
@@ -602,11 +764,11 @@ async function syncWithDrive(){
 
     if(acctKey()===syncUserEmail){
       await pushJsonToDrive(existing?existing.id:null,folderId);
-      syncStatus='Fotos guardadas en Drive (Carpeta Vault)';
+      syncStatus=tr('Fotos guardadas en Drive (Carpeta Vault)','Saved in Drive (Vault folder)');
       if(onboarded&&hasGoogleAccount())render();
     }
   }catch(_){
-    syncStatus='Pendiente de sincronizar';
+    syncStatus=tr('Pendiente de sincronizar','Pending sync');
   }
 }
 
@@ -662,13 +824,13 @@ async function fetchPhotoFromDrive(driveFileId){
 async function clearTempCache(){
   if(!hasGoogleAccount())return;
   const uploaded=R.filter(r=>r.driveFileId&&r.hasImg);
-  if(!uploaded.length)return alert('No hay fotos temporales pendientes: ya se limpió la caché local del celular.');
+  if(!uploaded.length)return alert(tr('No hay fotos temporales pendientes: ya se limpió la caché local del celular.','No temporary photos left: local cache is already clean.'));
   for(const rec of uploaded){
     await ip(rec.id,undefined);
     rec.hasImg=false;
   }
   store();
-  toast(`Caché liberada (${uploaded.length} foto${uploaded.length>1?'s':''} en Drive)`);
+  toast(tr(`Caché liberada (${uploaded.length} foto${uploaded.length>1?'s':''} en Drive)`,`Cache freed (${uploaded.length} photo${uploaded.length>1?'s':''} in Drive)`));
   if(onboarded)render();
 }
 
@@ -677,7 +839,9 @@ function syncContinueButton(){
   if(!btn)return;
   const signed=hasGoogleAccount();
   btn.disabled=!signed;
-  btn.textContent=signed?'Continuar a Vault →':'Inicia sesión con Google para continuar';
+  btn.textContent=signed
+    ?tr('Continuar a Vault →','Continue to Vault →')
+    :tr('Inicia sesión con Google para continuar','Sign in with Google to continue');
 }
 
 function renderOnbAuth(){
@@ -688,15 +852,18 @@ function renderOnbAuth(){
     slot.innerHTML=`<div class="g-signed">
       <div class="g-signed-info">
         <div class="usr-av">${user.pic?`<img src="${esc(user.pic)}" alt="">`:esc(ini)}</div>
-        <div style="min-width:0"><b>${esc(user.name||'Usuario Google')}</b><small>${esc(user.email)}</small></div>
+        <div style="min-width:0"><b>${esc(user.name||'Google User')}</b><small>${esc(user.email)}</small></div>
       </div>
-      <button type="button" class="g-change" onclick="logoutUser()">Cambiar</button>
+      <button type="button" class="g-change" onclick="logoutUser()">${tr('Cambiar','Switch')}</button>
     </div>`;
     syncContinueButton();
     return;
   }
   slot.innerHTML=`<div class="g-official-wrap"><div id="gOfficialBtn"></div></div>
-  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">Es obligatorio iniciar sesión con Google para acceder a Vault y a tu carpeta <b>Vault</b> en Drive.</p>`;
+  <p style="font-size:11.5px;color:var(--mu);text-align:center;margin-top:8px">${tr(
+    'Es obligatorio iniciar sesión con Google para acceder a Vault y a tu carpeta <b>Vault</b> en Drive.',
+    'Signing in with Google is required to access Vault and your <b>Vault</b> folder on Google Drive.'
+  )}</p>`;
   syncContinueButton();
   initOfficialGoogle('gOfficialBtn',true);
 }
@@ -729,7 +896,7 @@ function logoutUser(){
   close_();
   updateUserPill();
   showOnboarding();
-  toast('Sesión cerrada');
+  toast(tr('Sesión cerrada','Signed out'));
 }
 
 function selectOnbMode(m){
@@ -749,7 +916,7 @@ function updateUserPill(){
     nm.textContent=user.name||user.email.split('@')[0];
   }else{
     av.textContent='G';
-    nm.textContent='Sin sesión';
+    nm.textContent=tr('Sin sesión','Signed out');
   }
 }
 
@@ -760,13 +927,14 @@ function showOnboarding(){
   $('#add').classList.add('hide');
   $('#bottomNav').classList.add('hide');
   const ri=$('#onbRate');if(ri)ri.value=rate;
+  applyOnboardingLang();
   renderOnbAuth();
   selectOnbMode(mode);
 }
 
 function finishOnboarding(){
   if(!hasGoogleAccount()){
-    alert('Debes iniciar sesión con tu cuenta de Google para continuar.');
+    alert(tr('Debes iniciar sesión con tu cuenta de Google para continuar.','Please sign in with your Google account to continue.'));
     renderOnbAuth();
     return;
   }
@@ -794,14 +962,21 @@ function accountSheet(){
   const pendingCount=R.filter(r=>!r.driveFileId&&r.hasImg).length;
   const cachedCount=R.filter(r=>r.driveFileId&&r.hasImg).length;
   const folderUrl=vaultFolderId?`https://drive.google.com/drive/folders/${vaultFolderId}`:'https://drive.google.com/drive/my-drive';
-  const status=`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span><br><span style="color:var(--mu);font-size:12px">Recibos en esta cuenta: <b>${R.length}</b></span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} foto(s) pendiente(s) de subir a Drive</span>`:''}`;
-  open_(`<h3>Cuenta y respaldo en Drive</h3>
+  const status=`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span><br><span style="color:var(--mu);font-size:12px">${tr('Recibos en esta cuenta:','Receipts in this account:')} <b>${R.length}</b></span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} ${tr('foto(s) pendiente(s) de subir a Drive','photo(s) pending upload to Drive')}</span>`:''}`;
+  open_(`<div class="priv-head">
+    <h3>${tr('Cuenta y respaldo en Drive','Account & Drive Backup')}</h3>
+    <div class="lang-sw">
+      <button type="button" class="${!isEn()?'on':''}" onclick="setAppLang('es');accountSheet()">ES</button>
+      <button type="button" class="${isEn()?'on':''}" onclick="setAppLang('en');accountSheet()">EN</button>
+    </div>
+  </div>
   <div style="background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:12px;font-size:14px;line-height:1.45">${status}</div>
-  <button type="button" class="btn" style="margin-top:0" onclick="requestDriveToken(false);close_();toast('Sincronizando con Drive…')">☁️ Sincronizar fotos con Drive ahora</button>
-  <a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 Abrir carpeta Vault en Google Drive</a>
-  ${cachedCount?`<button type="button" class="btn ghost" onclick="clearTempCache();close_()">🧹 Limpiar caché temporal (${cachedCount} fotos ya en Drive)</button>`:''}
-  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">Cambiar moneda o preferencias</button>
-  <button type="button" class="btn danger" onclick="logoutUser()">Cerrar sesión de Google</button>`);
+  <button type="button" class="btn" style="margin-top:0" onclick="requestDriveToken(false);close_();toast('${tr('Sincronizando con Drive…','Syncing with Drive…')}')">☁️ ${tr('Sincronizar fotos con Drive ahora','Sync photos with Drive now')}</button>
+  <a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 ${tr('Abrir carpeta Vault en Google Drive','Open Vault folder in Google Drive')}</a>
+  ${cachedCount?`<button type="button" class="btn ghost" onclick="clearTempCache();close_()">🧹 ${tr(`Limpiar caché temporal (${cachedCount} fotos ya en Drive)`,`Clear temporary cache (${cachedCount} photos already in Drive)`)}</button>`:''}
+  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">${tr('Cambiar moneda o preferencias','Change currency or preferences')}</button>
+  <button type="button" class="btn ghost" onclick="privacySheet()">🔒 ${tr('Política de Privacidad','Privacy Policy')}</button>
+  <button type="button" class="btn danger" onclick="logoutUser()">${tr('Cerrar sesión de Google','Sign out of Google')}</button>`);
 }
 
 function setMode(m){
@@ -826,20 +1001,20 @@ function setBaseCur(c){
 function saveRate(val){
   if(!hasGoogleAccount())return showOnboarding();
   const v=parseFloat(val);
-  if(!v||v<=0)return alert('Ingresa una tasa de cambio válida (ej. 36.68).');
+  if(!v||v<=0)return alert(tr('Ingresa una tasa de cambio válida (ej. 36.68).','Enter a valid exchange rate (e.g. 36.68).'));
   rate=v;
   localStorage.setItem(kRate(),String(rate));
   lastBig=0;
-  toast('Tasa actualizada: 1 USD = C$'+rate.toFixed(2));
+  toast(tr('Tasa actualizada: 1 USD = C$','Rate updated: 1 USD = C$')+rate.toFixed(2));
   render();
 }
 
 function editRateSheet(){
   if(!hasGoogleAccount())return showOnboarding();
   open_(`<h3>Exchange rate</h3>
-  <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">Define cuántos Córdobas equivalen a 1 Dólar para combinar los montos.</p>
-  <div class="f"><label>1 USD equivale a (C$)</label>
-    <div class="rate-row"><input id="rtIn" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#rtIn').value);close_()">Guardar</button></div>
+  <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">${tr('Define cuántos Córdobas equivalen a 1 Dólar para combinar los montos.','Set how many Córdobas equal 1 US Dollar to combine totals.')}</p>
+  <div class="f"><label>${tr('1 USD equivale a (C$)','1 USD equals (C$)')}</label>
+    <div class="rate-row"><input id="rtIn" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#rtIn').value);close_()">${tr('Guardar','Save')}</button></div>
   </div>`);
 }
 
@@ -864,8 +1039,8 @@ function renderInst(){
   if(!slot)return;
   if(isStandalone()||!hasGoogleAccount()){slot.innerHTML='';return;}
   slot.innerHTML=`<div class="inst">
-    <div class="inst-txt"><b>Instalar Vault en tu teléfono</b><small>Acceso directo y uso sin conexión</small></div>
-    <button class="inst-go" onclick="triggerInstall()">📲 Instalar</button>
+    <div class="inst-txt"><b>${tr('Instalar Vault en tu teléfono','Install Vault on your phone')}</b><small>${tr('Acceso directo y uso sin conexión','Home screen shortcut & offline access')}</small></div>
+    <button class="inst-go" onclick="triggerInstall()">📲 ${tr('Instalar','Install')}</button>
   </div>`;
 }
 
@@ -952,15 +1127,15 @@ function rep(){
   const by=Object.entries(CATS).map(([k,v])=>[v,sumConv(curM.filter(r=>r.category==k))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   return `<div class="sec"><h2>Last 6 months (${targetCur()})</h2><div class="bars">${ms.map((m,i)=>`<div class="${i==5?'cur':''}"><i style="height:${tot[i]/mx*100}%;--i:${i}"></i>${m.toLocaleDateString('en-US',{month:'short'})}</div>`).join('')}</div></div>
   <div class="sec"><h2>By category</h2>${by.length?by.map(([v,n],i)=>`<div class="cat"><div><span>${v[0]} ${v[2]}</span><b>${money(n)}</b></div><div class="track"><i style="width:${n/t*100}%;background:${v[1]};--i:${i}"></i></div></div>`).join(''):'<div class="empty">No data for this month.</div>'}</div>
-  <div class="sec"><h2>Configuración de moneda</h2>
-    ${mode==='COMBO'?`<p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">Este mes: <b>${fmtCur(nioM,'NIO')}</b> + <b>${fmtCur(usdM,'USD')}</b> = <b>${money(t)}</b></p>`:''}
+  <div class="sec"><h2>${tr('Configuración de moneda','Currency settings')}</h2>
+    ${mode==='COMBO'?`<p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">${tr('Este mes:','This month:')} <b>${fmtCur(nioM,'NIO')}</b> + <b>${fmtCur(usdM,'USD')}</b> = <b>${money(t)}</b></p>`:''}
     <div class="mbar">
       <button class="${mode==='NIO'?'on':''}" onclick="setMode('NIO')">Córdobas (C$)</button>
       <button class="${mode==='USD'?'on':''}" onclick="setMode('USD')">Dólares ($)</button>
-      <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO')">Combinado</button>
+      <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO')">${tr('Combinado','Combined')}</button>
     </div>
-    ${mode==='COMBO'?`<div class="f" style="margin-top:10px"><label>Mostrar total combinado en</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO')">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD')">Dólares ($)</button></div></div>
-    <div class="f" style="margin-top:10px;margin-bottom:0"><label>Tasa de cambio (1 USD = C$)</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value)">Actualizar</button></div></div>`:''}
+    ${mode==='COMBO'?`<div class="f" style="margin-top:10px"><label>${tr('Mostrar total combinado en','Display combined total in')}</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO')">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD')">Dólares ($)</button></div></div>
+    <div class="f" style="margin-top:10px;margin-bottom:0"><label>${tr('Tasa de cambio (1 USD = C$)','Exchange rate (1 USD = C$)')}</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value)">${tr('Actualizar','Update')}</button></div></div>`:''}
   </div>
   ${isStandalone()?'':`<div class="sec"><h2>Install app</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:10px">Install Vault on your phone's home screen for full-screen access and offline use.</p><button class="btn" style="margin-top:0" onclick="triggerInstall()">📲 Install Vault on phone</button></div>`}
   <div class="sec"><h2>Export</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">Download PDF report</button><button class="btn ghost" onclick="csv()">Export receipts (CSV)</button></div>
@@ -1133,7 +1308,7 @@ async function saveR(){
   if(!amount||amount<=0)return alert('Enter the amount on the receipt.');
   if(!merchant)return alert('Enter the store name.');
   const saveCurrency=mode==='USD'?'USD':mode==='NIO'?'NIO':recCur;
-  const btn=$('#saveBtn');btn.disabled=true;btn.textContent='Guardando…';
+  const btn=$('#saveBtn');btn.disabled=true;btn.textContent=tr('Guardando…','Saving…');
   const capturedImg=img;
   const rec={id:Date.now(),amount,currency:saveCurrency,date,merchant,category:cat,notes,hasImg:!!capturedImg,driveFileId:'',driveLink:''};
 
@@ -1142,7 +1317,7 @@ async function saveR(){
   if(!store()){R.shift();ip(rec.id);btn.disabled=false;btn.textContent='Save receipt';return}
 
   if(!hasValidToken()&&tokenClient){
-    btn.textContent='Conectando con Drive…';
+    btn.textContent=tr('Conectando con Drive…','Connecting to Drive…');
     await new Promise(resolve=>{
       const timer=setTimeout(resolve,4000);
       const prevCb=tokenClient.callback;
@@ -1156,7 +1331,7 @@ async function saveR(){
     });
   }
   if(hasValidToken()){
-    btn.textContent='Guardando en Drive…';
+    btn.textContent=tr('Guardando en Drive…','Saving to Drive…');
     const folderId=await ensureVaultFolder();
     if(folderId&&capturedImg){
       const up=await uploadReceiptPhotoToDrive(rec,capturedImg,folderId);
@@ -1184,14 +1359,14 @@ async function detail(id){
   const needsCloudFetch=!im&&r.driveFileId;
 
   open_(`<div class="det"><h3>${esc(r.merchant)}</h3>
-  <div id="detImgBox">${im?`<img src="${im}" alt="Receipt photo">`:needsCloudFetch?`<div style="background:#e8efec;border-radius:14px;padding:24px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">☁️ Cargando foto desde Google Drive…</div>`:''}</div>
+  <div id="detImgBox">${im?`<img src="${im}" alt="Receipt photo">`:needsCloudFetch?`<div style="background:#e8efec;border-radius:14px;padding:24px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">☁️ ${tr('Cargando foto desde Google Drive…','Loading photo from Google Drive…')}</div>`:''}</div>
   <div class="kv"><span>Amount (${rc})</span><b>${fmtCur(r.amount,rc)}</b></div>
   ${mode==='COMBO'?`<div class="kv"><span>Equivalent (${alt})</span><b>≈ ${fmtCur(eqVal,alt)}</b></div>`:''}
   <div class="kv"><span>Date</span><b>${fd(r.date,{weekday:'short',month:'long',day:'numeric',year:'numeric'})}</b></div>
   <div class="kv"><span>Category</span><b>${e} ${l}</b></div>
-  ${r.driveFileId?`<div class="kv"><span>Respaldo</span><b style="color:var(--good)">☁️ Permanente en Drive</b></div>`:''}
+  ${r.driveFileId?`<div class="kv"><span>${tr('Respaldo','Backup')}</span><b style="color:var(--good)">☁️ ${tr('Permanente en Drive','Saved in Drive')}</b></div>`:''}
   ${r.notes?`<div class="kv"><span>Note</span><b>${esc(r.notes)}</b></div>`:''}
-  ${r.driveLink?`<a class="btn ghost" href="${esc(r.driveLink)}" target="_blank" rel="noopener">📂 Ver imagen original en Drive</a>`:''}
+  ${r.driveLink?`<a class="btn ghost" href="${esc(r.driveLink)}" target="_blank" rel="noopener">📂 ${tr('Ver imagen original en Drive','View original image in Drive')}</a>`:''}
   <button class="btn" onclick="shareR(${r.id})">📤 Share</button>
   <button class="btn danger" onclick="del(${r.id})">🗑️ Delete</button></div>`);
 
@@ -1202,7 +1377,7 @@ async function detail(id){
       if(cloudIm){
         box.innerHTML=`<img src="${cloudIm}" alt="Receipt photo">`;
       }else{
-        box.innerHTML=`<div style="background:#e8efec;border-radius:14px;padding:16px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">Foto almacenada en tu Google Drive (Carpeta Vault).</div>`;
+        box.innerHTML=`<div style="background:#e8efec;border-radius:14px;padding:16px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">${tr('Foto almacenada en tu Google Drive (Carpeta Vault).','Photo stored in your Google Drive (Vault folder).')}</div>`;
       }
     }
   }
@@ -1250,7 +1425,7 @@ function csv(){
 function countUp(el,from,to){if(from==to){el.textContent=money(to);return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
 document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast"></div>');
 function toast(msg){const t=$('#toast');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#c8a14a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+esc(msg);t.classList.remove('show');void t.offsetWidth;t.classList.add('show');if(navigator.vibrate)navigator.vibrate(12)}
-const _sv=saveR;saveR=async function(){const n=R.length;await _sv();if(R.length>n){const latest=R[0];toast(latest&&latest.driveFileId?'Guardado en Drive (caché limpia)':'Receipt saved');notify()}};
+const _sv=saveR;saveR=async function(){const n=R.length;await _sv();if(R.length>n){const latest=R[0];toast(latest&&latest.driveFileId?tr('Guardado en Drive (caché limpia)','Saved to Drive (cache cleared)'):'Receipt saved');notify()}};
 
 /* ---- spending alerts ---- */
 let pd;
@@ -1349,6 +1524,7 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('online',()=>autoSync(false));
 
 loadAccountState();
+applyOnboardingLang();
 updateUserPill();
 initOfficialGoogle('gOfficialBtn',!hasGoogleAccount());
 if(!hasGoogleAccount()||!onboarded){
@@ -1361,10 +1537,14 @@ if(!hasGoogleAccount()||!onboarded){
   renderInst();
   render();
 }
+if(location.hash==='#privacy'||new URLSearchParams(location.search).get('privacy')==='1'){
+  privacySheet();
+}
 /* move photos saved by the old version out of localStorage */
 (async()=>{if(!hasGoogleAccount())return;let n=0;for(const r of R)if(r.img){await ip(r.id,r.img);r.hasImg=true;delete r.img;n++}if(n){store();if(onboarded)render()}})();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
+
 
