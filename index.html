@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vault — Expense Tracker</title>
+<title>Vault — Gestor Financiero</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -44,10 +44,12 @@ button:active{transform:scale(.93)}
 .top-r{display:flex;align-items:center;gap:7px}
 .ico-pill{width:40px;height:40px;border-radius:50%;background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center;font-size:16px;box-shadow:0 2px 6px #00000008}
 .ico-pill:active{transform:scale(.88) rotate(18deg)}
-.usr-pill{display:flex;align-items:center;justify-content:center;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:3px;width:40px;height:40px;box-shadow:0 2px 6px #00000008}
-.usr-av{width:32px;height:32px;border-radius:50%;background:#0f2a24;color:var(--brass);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;overflow:hidden}
+.usr-pill{position:relative;display:flex;align-items:center;justify-content:center;background:var(--sf);border:1.5px solid var(--ln);border-radius:999px;padding:3px;width:42px;height:42px;box-shadow:0 2px 6px #00000008}
+.usr-pill:hover{border-color:var(--brass)}
+.usr-av{width:34px;height:34px;border-radius:50%;background:#0f2a24;color:var(--brass);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;overflow:hidden}
 .usr-av img{width:100%;height:100%;object-fit:cover}
-.usr-pill span{display:none}
+.usr-gear{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--deep);color:#f4f1e8;border:1.5px solid var(--bg);font-size:9.5px;display:grid;place-items:center}
+.usr-pill span.nm-hid{display:none}
 .mo{display:flex;align-items:center;gap:1px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:3px;width:100%;justify-content:space-between;box-shadow:0 2px 6px #00000006}
 .mo button{width:42px;height:42px;border-radius:50%;color:var(--mu);font-size:20px}
 .mo button:hover:not(:disabled){background:var(--soft-tint);color:var(--ink)}
@@ -116,7 +118,7 @@ button:active{transform:scale(.93)}
 .mbar button{padding:7px 4px;border-radius:9px;font-size:12px;font-weight:650;color:var(--mu);white-space:nowrap}
 .mbar button.on{background:var(--sf);color:var(--ink);box-shadow:0 2px 6px #00000018}
 
-/* Hero Card + Dynamic Budget/Income */
+/* Hero Card: Cashflow Net Balance + Income/Expense Split */
 .hero{background:linear-gradient(155deg,#133830 0%,#0f2a24 68%,#091b16 100%);color:#f4f1e8;border-radius:24px;padding:20px 20px 18px;border-bottom:3px solid var(--brass);margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 14px 32px #0000002e}
 .hero::before{content:"";position:absolute;top:-40%;right:-25%;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#c8a14a26 0%,transparent 70%);pointer-events:none;animation:pulseGlow 5s ease-in-out infinite}
 @keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.18);opacity:1}}
@@ -127,13 +129,23 @@ button:active{transform:scale(.93)}
 .hero-pills{display:flex;align-items:center;gap:6px}
 .rate-pill{background:#ffffff14;color:#e5d29f;font-size:11.5px;font-weight:650;padding:7px 11px;border-radius:999px;white-space:nowrap;border:1px solid #ffffff14}
 .rate-pill:hover{background:#ffffff24}
-.big-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 10px}
-.big{font-family:Georgia,serif;font-size:38px;letter-spacing:-1px;margin:0;text-shadow:0 2px 10px #00000022}
-.dual-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#ffffff10;border:1px solid #ffffff18;border-radius:12px;padding:8px 11px;margin-bottom:11px;font-size:12.5px;color:#e8efe9}
+.big-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 12px}
+.big{font-family:Georgia,serif;font-size:36px;letter-spacing:-1px;margin:0;text-shadow:0 2px 10px #00000022}
+.big.neg-bal{color:#f4b3ab}
+
+/* Cashflow 2-column strip */
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.cf-card{background:#ffffff10;border:1px solid #ffffff18;border-radius:14px;padding:9px 11px}
+.cf-card span{display:block;font-size:11px;color:#b8c9c1;margin-bottom:2px}
+.cf-card b{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.2px}
+.cf-card.in b{color:#8fd6b4}
+.cf-card.out b{color:#f5b7af}
+
+.dual-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#ffffff0d;border:1px solid #ffffff14;border-radius:11px;padding:7px 10px;margin-bottom:10px;font-size:11.5px;color:#d6e2dc}
 .dual-box b{color:#fff;font-weight:650}
 .dual-sep{color:var(--brass);font-weight:700}
 
-/* Budget & Income Box inside Hero */
+/* Budget Box inside Hero */
 .bud-box{background:#ffffff0f;border:1px solid #ffffff1a;border-radius:14px;padding:10px 12px;margin-bottom:11px}
 .bud-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d6e2dc;margin-bottom:6px;gap:8px}
 .bud-row b{color:#fff}
@@ -141,13 +153,18 @@ button:active{transform:scale(.93)}
 .bud-fill{height:100%;border-radius:999px;background:var(--good);transition:width .9s var(--ease),background-color .3s;animation:wid .9s var(--ease) both}
 .bud-fill.warn{background:var(--brass)}
 .bud-fill.over{background:#e06d61}
-.inc-strip{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9d6d0;padding-top:6px;margin-top:6px;border-top:1px solid #ffffff14}
-.inc-strip b.pos{color:#8fd6b4}
-.inc-strip b.neg{color:#f0a79e}
 
-.hero .row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#c9d6d0;gap:8px;flex-wrap:wrap}
-.delta{padding:4px 10px;border-radius:999px;background:#ffffff14;font-weight:600;white-space:nowrap;font-size:12.5px}
-.delta.up{color:#f0a79e}.delta.down{color:#8fd6b4}
+.hero .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9d6d0;gap:8px;flex-wrap:wrap}
+.delta{padding:4px 10px;border-radius:999px;background:#ffffff14;font-weight:600;white-space:nowrap;font-size:12px}
+.delta.up{color:#8fd6b4}.delta.down{color:#f0a79e}
+
+/* Account Balances Strip */
+.acct-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.acct-box{background:var(--bg);border:1px solid var(--ln);border-radius:13px;padding:10px 11px}
+.acct-box span{display:block;font-size:11.5px;color:var(--mu);margin-bottom:2px}
+.acct-box b{font-size:15px;font-weight:750;color:var(--ink)}
+.acct-box b.pos{color:var(--good)}
+.acct-box b.neg{color:var(--bad)}
 
 /* Recurring Pending Card */
 .rec-card{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--brass);border-radius:18px;padding:13px 14px;margin-bottom:16px;box-shadow:0 4px 14px #0000000a}
@@ -175,7 +192,7 @@ button:active{transform:scale(.93)}
 .leg i{width:9px;height:9px;border-radius:3px;flex:none}
 .leg em{margin-left:auto;font-style:normal;font-weight:650}
 
-/* Receipt Items & Tags */
+/* Receipt / Transaction Items & Tags */
 .item{display:flex;align-items:center;gap:12px;padding:11px 6px;border-top:1px solid var(--ln);width:100%;text-align:left;border-radius:12px;animation:itemCascade .45s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes itemCascade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .item:first-of-type{border-top:0}
@@ -188,17 +205,18 @@ button:active{transform:scale(.93)}
 .grow small{font-size:12px;color:var(--mu);display:block;margin-top:1px}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .bdg{font-size:10.5px;font-weight:650;padding:2px 7px;border-radius:999px;background:var(--soft-tint);color:var(--ink)}
+.bdg.inc{background:#3f8f6b24;color:var(--good)}
 .bdg.war{background:#2b638424;color:#4f97c2}
 .bdg.reimb{background:#d9822b24;color:#d98c3f}
 .bdg.rec{background:#6d63b024;color:#978ee0}
 .amt-col{text-align:right;flex:none}
 .amt{display:block;font-weight:700;font-size:15px}
+.amt.inc{color:var(--good)}
 .amt-sub{display:block;font-size:11px;color:var(--mu);margin-top:1px}
 .day{font-size:12px;color:var(--mu);font-weight:650;margin:16px 4px 6px;display:flex;justify-content:space-between}
 .empty{text-align:center;padding:26px 10px;color:var(--mu);font-size:14px;line-height:1.5}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
-.pg-title{font-family:Georgia,serif;font-size:26px;letter-spacing:-.4px;margin:2px 4px 14px}
 .frow{display:flex;gap:8px;margin-bottom:10px}
 .search{flex:1;min-width:0;width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .search:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px #c8a14a22}
@@ -208,11 +226,19 @@ button:active{transform:scale(.93)}
 .chips button{flex:none;padding:9px 13px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-size:12.5px;font-weight:600;color:var(--mu)}
 .chips button.on{background:var(--deep);border-color:var(--brass);color:#f4f1e8;box-shadow:0 3px 10px #0f2a2422}
 
-.bars{display:flex;align-items:flex-end;gap:10px;height:135px;padding-top:12px}
-.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:11px;color:var(--mu)}
-.bars i{width:100%;border-radius:8px 8px 3px 3px;background:var(--sf2);min-height:4px;transform-origin:bottom;animation:barElastic .85s var(--spring) both;animation-delay:calc(var(--i)*75ms)}
+/* Dual Bars in Reports */
+.bars{display:flex;align-items:flex-end;gap:10px;height:145px;padding-top:12px}
+.bars .bcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:11px;color:var(--mu)}
+.bars .bpair{width:100%;height:112px;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.bars .bpair i{flex:1;max-width:14px;border-radius:6px 6px 2px 2px;min-height:4px;transform-origin:bottom;animation:barElastic .85s var(--spring) both;animation-delay:calc(var(--i)*75ms)}
+.bars .bpair i.bin{background:var(--good)}
+.bars .bpair i.bout{background:var(--sf2)}
+.bars .bcol.cur .bpair i.bout{background:var(--deep);border-bottom:2.5px solid var(--brass)}
 @keyframes barElastic{from{transform:scaleY(0)}70%{transform:scaleY(1.04)}to{transform:scaleY(1)}}
-.bars .cur i{background:var(--deep);border-bottom:3px solid var(--brass)}
+.rep-leg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-top:10px;justify-content:center}
+.rep-leg span{display:inline-flex;align-items:center;gap:5px}
+.rep-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
 .cat{margin-bottom:13px;font-size:13px}
 .cat div:first-child{display:flex;justify-content:space-between;margin-bottom:5px}
 .track{height:7px;border-radius:5px;background:var(--ln);overflow:hidden}
@@ -220,6 +246,7 @@ button:active{transform:scale(.93)}
 @keyframes wid{from{width:0}}
 
 .btn{width:100%;padding:14px 15px;border-radius:14px;background:var(--deep);color:#f4f1e8;font-weight:650;font-size:15px;border-bottom:3px solid var(--brass);display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;margin-top:10px;box-shadow:0 4px 12px #0000001e}
+.btn.inc-btn{background:#184a38;border-bottom-color:#68d39f}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.ghost{background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-shadow:none}
 .btn.danger{background:var(--sf);color:var(--bad);border:1px solid var(--ln);box-shadow:none}
@@ -238,7 +265,7 @@ button:active{transform:scale(.93)}
 #main>*{animation:rise .55s var(--spring) both;animation-delay:calc(var(--i,0)*65ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
 
-.nav .fab{flex:none;width:58px;height:58px;margin:-26px 4px 0;padding:0;border-radius:50%;background:#0f2a24;color:var(--brass);display:grid;place-items:center;box-shadow:0 10px 22px #00000048,0 0 0 5px var(--bg);z-index:2;border-bottom:3px solid var(--brass);transition:transform .28s var(--spring),box-shadow .28s}
+.nav .fab{flex:none;width:58px;height:58px;margin:-26px 6px 0;padding:0;border-radius:50%;background:#0f2a24;color:var(--brass);display:grid;place-items:center;box-shadow:0 10px 22px #00000048,0 0 0 5px var(--bg);z-index:2;border-bottom:3px solid var(--brass);transition:transform .28s var(--spring),box-shadow .28s}
 .nav .fab:hover{transform:translateY(-3px) scale(1.05)}
 .nav .fab:active{transform:scale(.88) rotate(90deg)}
 .nav .fab svg{width:26px;height:26px;transition:transform .3s var(--spring)}
@@ -261,8 +288,16 @@ button:active{transform:scale(.93)}
 
 .grab{width:38px;height:4px;border-radius:3px;background:var(--mu);opacity:.45;margin:0 auto 14px}
 .sheet h3{font-size:18px;margin-bottom:14px}
+
+/* Type Switcher (Gasto vs Ingreso) */
+.type-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.type-sw button{padding:11px 10px;border-radius:14px;border:1.5px solid var(--ln);background:var(--sf);font-size:13.5px;font-weight:700;color:var(--mu);display:flex;align-items:center;justify-content:center;gap:7px}
+.type-sw button.on-exp{background:var(--deep);border-color:var(--brass);color:#f4f1e8;box-shadow:0 4px 12px #0f2a2424}
+.type-sw button.on-inc{background:#184a38;border-color:#68d39f;color:#eefbf4;box-shadow:0 4px 12px #184a382e}
+
 .amt-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .amount{flex:1;min-width:0;width:100%;border:0;background:none;font-family:Georgia,serif;font-size:44px;color:var(--ink);letter-spacing:-1px}
+.amount.inc-amt{color:var(--good)}
 .amount:focus{outline:none}
 .cur-sw{display:flex;background:var(--sf2);border-radius:12px;padding:3px;flex:none}
 .cur-sw button{padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mu)}
@@ -344,7 +379,7 @@ button:active{transform:scale(.93)}
     <div class="onb-hero">
       <div class="onb-logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h1>Vault</h1>
-      <p id="onbSub">Inicia sesión con tu cuenta de Google para usar Vault y respaldar tus recibos en tu carpeta de Google Drive.</p>
+      <p id="onbSub">Inicia sesión con tu cuenta de Google para gestionar tus ingresos, gastos y recibos en tu carpeta de Google Drive.</p>
     </div>
 
     <div class="onb-card">
@@ -357,17 +392,17 @@ button:active{transform:scale(.93)}
       <div class="cur-opts" id="onbModes">
         <button type="button" class="cur-opt" data-m="NIO" onclick="sfx('chip');selectOnbMode('NIO')">
           <div class="cur-ico">C$</div>
-          <div><b id="onbNioTitle">Solo Córdobas (C$)</b><small id="onbNioSub">Guarda y muestra recibos únicamente en C$</small></div>
+          <div><b id="onbNioTitle">Solo Córdobas (C$)</b><small id="onbNioSub">Guarda y muestra movimientos únicamente en C$</small></div>
           <div class="cur-chk">✓</div>
         </button>
         <button type="button" class="cur-opt" data-m="USD" onclick="sfx('chip');selectOnbMode('USD')">
           <div class="cur-ico">$</div>
-          <div><b id="onbUsdTitle">Solo Dólares ($)</b><small id="onbUsdSub">Guarda y muestra recibos únicamente en USD</small></div>
+          <div><b id="onbUsdTitle">Solo Dólares ($)</b><small id="onbUsdSub">Guarda y muestra movimientos únicamente en USD</small></div>
           <div class="cur-chk">✓</div>
         </button>
         <button type="button" class="cur-opt" data-m="COMBO" onclick="sfx('chip');selectOnbMode('COMBO')">
           <div class="cur-ico">🔀</div>
-          <div><b id="onbComboTitle">Combinado (C$ + $)</b><small id="onbComboSub">Permite guardar y sumar recibos en ambas monedas</small></div>
+          <div><b id="onbComboTitle">Combinado (C$ + $)</b><small id="onbComboSub">Permite guardar y sumar ingresos y gastos en ambas monedas</small></div>
           <div class="cur-chk">✓</div>
         </button>
       </div>
@@ -390,9 +425,10 @@ button:active{transform:scale(.93)}
       <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Vault</div>
       <div class="top-r">
         <button type="button" class="ico-pill" id="themeBtn" aria-label="Modo oscuro" onclick="cycleTheme()">🌓</button>
-        <button class="usr-pill" id="usrBtn" aria-label="Cuenta" onclick="accountSheet()">
+        <button class="usr-pill" id="usrBtn" aria-label="Perfil y Ajustes" onclick="accountSheet()">
           <div class="usr-av" id="usrAv">G</div>
-          <span id="usrName">Google</span>
+          <div class="usr-gear">⚙</div>
+          <span class="nm-hid" id="usrName">Google</span>
         </button>
       </div>
     </div>
@@ -402,12 +438,12 @@ button:active{transform:scale(.93)}
   </div>
 </div>
 
+<!-- 3 Tabs + Center FAB (Settings moved to Profile Icon) -->
 <nav class="nav hide" id="bottomNav"><div id="nav">
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H15v-7H9v7H3z"/></svg><span id="navHomeLbl">Inicio</span></button>
-  <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span id="navListLbl">Recibos</span></button>
-  <button class="fab hide" id="add" aria-label="Nuevo recibo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span id="navListLbl">Movimientos</span></button>
+  <button class="fab hide" id="add" aria-label="Nuevo movimiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-v="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span id="navRepLbl">Reportes</span></button>
-  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="navSetLbl">Ajustes</span></button>
 </div></nav>
 
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
@@ -417,78 +453,98 @@ const $=s=>document.querySelector(s);
 const CID='94273080092-ujhraklc12csj0nak9qm8jn5tc1lhhik.apps.googleusercontent.com';
 const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
 
-/* ---- Motor de sonido Web Audio API (offline, cero latencia) ---- */
+/* ---- Motor de sonido Web Audio API (Desbloqueado para móviles + volumen audible) ---- */
 let audioCtx=null;
 let soundOn=true;
 try{soundOn=localStorage.getItem('vault_sfx')!=='0';}catch(_){}
 
-function sfx(type='tap'){
-  if(!soundOn)return;
+function unlockAudio(){
   try{
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC)return;
     if(!audioCtx)audioCtx=new AC();
     if(audioCtx.state==='suspended')audioCtx.resume();
+    const buf=audioCtx.createBuffer(1,1,22050);
+    const src=audioCtx.createBufferSource();
+    src.buffer=buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  }catch(_){}
+}
+['touchstart','pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+
+async function sfx(type='tap'){
+  if(!soundOn)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==='suspended')await audioCtx.resume();
     const now=audioCtx.currentTime;
-    const tone=(freq,endFreq,dur,wave='sine',vol=0.07,delay=0)=>{
+    const tone=(freq,endFreq,dur,wave='triangle',vol=0.22,delay=0)=>{
       const osc=audioCtx.createOscillator();
       const gain=audioCtx.createGain();
       osc.type=wave;
       osc.frequency.setValueAtTime(freq,now+delay);
       if(endFreq&&endFreq!==freq)osc.frequency.exponentialRampToValueAtTime(endFreq,now+delay+dur);
       gain.gain.setValueAtTime(0.0001,now+delay);
-      gain.gain.linearRampToValueAtTime(vol,now+delay+0.008);
+      gain.gain.linearRampToValueAtTime(vol,now+delay+0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001,now+delay+dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now+delay);
-      osc.stop(now+delay+dur+0.015);
+      osc.stop(now+delay+dur+0.02);
     };
     switch(type){
       case 'nav':
-        tone(420,290,0.05,'sine',0.065);
+        tone(680,440,0.065,'triangle',0.19);
         break;
       case 'chip':
-        tone(640,920,0.042,'triangle',0.055);
+        tone(760,1140,0.055,'triangle',0.18);
         break;
       case 'toggle':
-        tone(520,780,0.055,'sine',0.06);
+        tone(620,960,0.07,'sine',0.2);
         break;
       case 'sheet':
-        tone(340,560,0.095,'sine',0.06);
-        tone(510,760,0.09,'sine',0.04,0.03);
+        tone(440,660,0.11,'triangle',0.18);
+        tone(660,990,0.11,'sine',0.14,0.035);
         break;
       case 'close':
-        tone(460,280,0.075,'sine',0.05);
+        tone(620,360,0.09,'triangle',0.17);
         break;
       case 'snap':
-        tone(1250,420,0.032,'square',0.05);
-        tone(950,320,0.04,'triangle',0.06,0.038);
+        tone(1500,520,0.04,'square',0.16);
+        tone(1100,400,0.05,'triangle',0.18,0.045);
         break;
       case 'scan':
-        tone(587.3,587.3,0.07,'sine',0.055,0);
-        tone(880,880,0.07,'sine',0.055,0.055);
-        tone(1174.6,1174.6,0.12,'sine',0.06,0.11);
+        tone(784,784,0.08,'triangle',0.18,0);
+        tone(1046.5,1046.5,0.08,'triangle',0.18,0.06);
+        tone(1568,1568,0.14,'sine',0.2,0.12);
         break;
       case 'save':
-        tone(659.25,659.25,0.16,'triangle',0.075,0);
-        tone(830.61,830.61,0.18,'triangle',0.065,0.055);
-        tone(987.77,1318.5,0.28,'sine',0.08,0.11);
+        tone(659.25,659.25,0.17,'triangle',0.22,0);
+        tone(830.61,830.61,0.19,'triangle',0.2,0.06);
+        tone(987.77,1318.5,0.3,'sine',0.24,0.12);
+        break;
+      case 'income':
+        tone(587.33,587.33,0.14,'triangle',0.22,0);
+        tone(880,880,0.16,'triangle',0.22,0.06);
+        tone(1174.66,1567.98,0.3,'sine',0.24,0.12);
         break;
       case 'delete':
-        tone(240,115,0.13,'triangle',0.075);
+        tone(340,150,0.16,'sawtooth',0.17);
         break;
       default:
-        tone(500,380,0.04,'sine',0.05);
+        tone(640,480,0.05,'triangle',0.18);
     }
   }catch(_){}
 }
 
-function toggleSound(){
+function toggleSound(reopenProfile=false){
   soundOn=!soundOn;
   try{localStorage.setItem('vault_sfx',soundOn?'1':'0');}catch(_){}
   if(soundOn)sfx('save');
-  render();
+  if(reopenProfile)accountSheet();
 }
 
 /* ---- Modo Oscuro (Auto / Claro / Oscuro) ---- */
@@ -506,24 +562,26 @@ function applyTheme(){
   if($('#onbThemeBtn'))$('#onbThemeBtn').textContent=icon;
 }
 
-function setTheme(m){
+function setTheme(m,reopenProfile=false){
   themeMode=['auto','light','dark'].includes(m)?m:'auto';
   try{localStorage.setItem('vault_theme',themeMode);}catch(_){}
   applyTheme();
   sfx('toggle');
-  if(onboarded&&hasGoogleAccount())render();
+  if(reopenProfile)accountSheet();
+  else if(onboarded&&hasGoogleAccount())render();
 }
 
 function cycleTheme(){
   const order=['auto','dark','light'];
   const next=order[(order.indexOf(themeMode)+1)%order.length];
-  setTheme(next);
+  setTheme(next,false);
   toast(next==='dark'?tr('Modo oscuro activado','Dark mode on'):next==='light'?tr('Modo claro activado','Light mode on'):tr('Tema automático del sistema','System auto theme'));
 }
 sysDarkMQ.addEventListener('change',()=>{if(themeMode==='auto')applyTheme();});
 applyTheme();
 
-const BASE_CATS={
+/* ---- Categorías de Gastos e Ingresos ---- */
+const EXP_CATS={
   Groceries:['🛒','#3f8f6b','Compras','Groceries'],
   Dining:['🍽️','#d17a3a','Comida','Dining'],
   Gas:['⛽','#b8932f','Combustible','Fuel'],
@@ -532,6 +590,15 @@ const BASE_CATS={
   Health:['💊','#c4584f','Salud','Health'],
   Travel:['✈️','#6d63b0','Viajes','Travel'],
   Other:['📌','#7b8a85','Otros','Other']
+};
+
+const INC_CATS={
+  Salary:['💼','#3f8f6b','Salario / Pago','Salary / Pay'],
+  Freelance:['💻','#2b7a78','Servicios / Extra','Freelance / Work'],
+  Sales:['🏷️','#c8a14a','Ventas','Sales'],
+  Refund:['🔄','#3b7ea1','Reembolso','Refund'],
+  Gift:['🎁','#8c63b0','Bono / Regalo','Bonus / Gift'],
+  OtherInc:['💰','#5a8f49','Otros ingresos','Other Income']
 };
 
 const PAY_METHODS={
@@ -560,9 +627,8 @@ const locale=()=>isEn()?'en-US':'es-NI';
 
 function updateNavLabels(){
   if($('#navHomeLbl'))$('#navHomeLbl').textContent=tr('Inicio','Home');
-  if($('#navListLbl'))$('#navListLbl').textContent=tr('Recibos','Receipts');
+  if($('#navListLbl'))$('#navListLbl').textContent=tr('Movimientos','Activity');
   if($('#navRepLbl'))$('#navRepLbl').textContent=tr('Reportes','Reports');
-  if($('#navSetLbl'))$('#navSetLbl').textContent=tr('Ajustes','Settings');
 }
 
 function applyOnboardingLang(){
@@ -572,17 +638,17 @@ function applyOnboardingLang(){
   if(bEs)bEs.classList.toggle('on',!isEn());
   if(bEn)bEn.classList.toggle('on',isEn());
   if($('#onbSub'))$('#onbSub').textContent=tr(
-    'Inicia sesión con tu cuenta de Google para usar Vault y respaldar tus recibos en tu carpeta de Google Drive.',
-    'Sign in with your Google account to use Vault and back up your receipts to your Google Drive folder.'
+    'Inicia sesión con tu cuenta de Google para gestionar tus ingresos, gastos y recibos en tu carpeta de Google Drive.',
+    'Sign in with your Google account to manage your income, expenses, and receipts in your Google Drive folder.'
   );
   if($('#onbStep1Title'))$('#onbStep1Title').textContent=tr('1. Cuenta de Google obligatoria','1. Required Google Account');
   if($('#onbStep2Title'))$('#onbStep2Title').textContent=tr('2. Elige qué monedas ver y guardar','2. Choose which currencies to view and save');
   if($('#onbNioTitle'))$('#onbNioTitle').textContent=tr('Solo Córdobas (C$)','Only Córdobas (C$)');
-  if($('#onbNioSub'))$('#onbNioSub').textContent=tr('Guarda y muestra recibos únicamente en C$','Save and display receipts only in C$');
+  if($('#onbNioSub'))$('#onbNioSub').textContent=tr('Guarda y muestra movimientos únicamente en C$','Save and display transactions only in C$');
   if($('#onbUsdTitle'))$('#onbUsdTitle').textContent=tr('Solo Dólares ($)','Only US Dollars ($)');
-  if($('#onbUsdSub'))$('#onbUsdSub').textContent=tr('Guarda y muestra recibos únicamente en USD','Save and display receipts only in USD');
+  if($('#onbUsdSub'))$('#onbUsdSub').textContent=tr('Guarda y muestra movimientos únicamente en USD','Save and display transactions only in USD');
   if($('#onbComboTitle'))$('#onbComboTitle').textContent=tr('Combinado (C$ + $)','Combined (C$ + $)');
-  if($('#onbComboSub'))$('#onbComboSub').textContent=tr('Permite guardar y sumar recibos en ambas monedas','Save and combine receipts in both currencies');
+  if($('#onbComboSub'))$('#onbComboSub').textContent=tr('Permite guardar y sumar ingresos y gastos en ambas monedas','Save and combine income and expenses in both currencies');
   if($('#onbRateLbl'))$('#onbRateLbl').textContent=tr('Tasa de cambio (1 USD = C$)','Exchange rate (1 USD = C$)');
   if($('#onbPrivBtn'))$('#onbPrivBtn').textContent=tr('🔒 Política de Privacidad','🔒 Privacy Policy');
   syncContinueButton();
@@ -609,10 +675,10 @@ function privacySheet(){
   </div>
   <div class="priv-card">
     <h4>1. Sin servidores propios ni retención de datos</h4>
-    <p><strong>Vault</strong> es una aplicación web (PWA) para registrar recibos y gastos personales. El desarrollador <strong>no opera servidores externos propios para recopilar, almacenar, vender ni leer</strong> tus recibos, fotos, montos ni notas.</p>
+    <p><strong>Vault</strong> es una aplicación web (PWA) para gestionar ingresos, gastos y recibos personales. El desarrollador <strong>no opera servidores externos propios para recopilar, almacenar, vender ni leer</strong> tus movimientos, fotos, montos ni notas.</p>
     <p>Toda tu información se guarda únicamente en dos lugares bajo tu control:</p>
     <ul>
-      <li><strong>Tu propio Google Drive:</strong> Dentro de una carpeta privada llamada <code>Vault</code> en tu cuenta de Google, donde se almacenan <code>vault-backup.json</code> y las imágenes de tus recibos.</li>
+      <li><strong>Tu propio Google Drive:</strong> Dentro de una carpeta privada llamada <code>Vault</code> en tu cuenta de Google, donde se almacenan <code>vault-backup.json</code> y las imágenes de tus comprobantes.</li>
       <li><strong>Tu dispositivo:</strong> Caché local en <code>localStorage</code> e <code>IndexedDB</code> separada por tu correo de Google.</li>
     </ul>
   </div>
@@ -621,19 +687,14 @@ function privacySheet(){
     <ul>
       <li><strong>Identidad básica:</strong> Al iniciar sesión con Google, Vault usa tu correo, nombre y foto de perfil únicamente en tu navegador para identificar tu sesión y mantener separados tus registros.</li>
       <li><strong>Acceso limitado <code>https://www.googleapis.com/auth/drive.file</code>:</strong> Permite crear y administrar únicamente la carpeta <code>Vault</code> y los archivos creados por la propia aplicación. Vault <strong>no puede ver, modificar ni borrar</strong> otros archivos o carpetas de tu Google Drive.</li>
-      <li><strong>Uso Limitado de Google API:</strong> El uso de la información recibida desde las API de Google cumple con la <em>Política de Datos de Usuario de los Servicios API de Google</em>.</li>
     </ul>
   </div>
   <div class="priv-card">
     <h4>3. Escaneo OCR local y eliminación de datos</h4>
     <ul>
       <li><strong>OCR en tu dispositivo:</strong> El reconocimiento de texto de los recibos se ejecuta directamente en tu navegador con <code>Tesseract.js</code>, sin enviar imágenes a servidores externos.</li>
-      <li><strong>Control total:</strong> Puedes eliminar recibos desde la app, borrar la carpeta <code>Vault</code> en tu Drive o revocar el acceso en cualquier momento desde <strong>myaccount.google.com/permissions</strong>.</li>
+      <li><strong>Control total:</strong> Puedes eliminar registros desde la app, borrar la carpeta <code>Vault</code> en tu Drive o revocar el acceso en cualquier momento desde <strong>myaccount.google.com/permissions</strong>.</li>
     </ul>
-  </div>
-  <div class="priv-card">
-    <h4>4. Contacto y repositorio oficial</h4>
-    <p>Para soporte o consultas sobre privacidad, puedes comunicarte a través del repositorio oficial de Vault en <strong>github.com/JFBM48/Vault---App</strong>.</p>
   </div>`;
 
   const enHtml=`
@@ -643,7 +704,7 @@ function privacySheet(){
   </div>
   <div class="priv-card">
     <h4>1. No Developer Servers or Data Retention</h4>
-    <p><strong>Vault</strong> is a web application (PWA) for tracking personal receipts and expenses. The developer <strong>does not operate external servers to collect, store, sell, or access</strong> your receipts, photos, amounts, or notes.</p>
+    <p><strong>Vault</strong> is a web application (PWA) for managing personal income, expenses, and receipts. The developer <strong>does not operate external servers to collect, store, sell, or access</strong> your transactions, photos, amounts, or notes.</p>
     <p>All your data lives strictly in two places under your exclusive control:</p>
     <ul>
       <li><strong>Your own Google Drive:</strong> Inside a folder named <code>Vault</code> in your Google account, storing <code>vault-backup.json</code> and your uploaded receipt photos.</li>
@@ -655,19 +716,14 @@ function privacySheet(){
     <ul>
       <li><strong>Basic profile info:</strong> When signing in with Google, Vault uses your email, name, and profile photo solely inside your browser to identify your session and separate accounts.</li>
       <li><strong>File-scoped permission <code>https://www.googleapis.com/auth/drive.file</code>:</strong> Used solely to create and manage the <code>Vault</code> folder and files created by Vault itself. Vault <strong>cannot view, modify, or delete</strong> any other files or folders in your Google Drive.</li>
-      <li><strong>Google API Limited Use:</strong> Vault's use of information received from Google APIs adheres to the <em>Google API Services User Data Policy</em>, including Limited Use requirements.</li>
     </ul>
   </div>
   <div class="priv-card">
     <h4>3. On-Device OCR &amp; Data Deletion</h4>
     <ul>
       <li><strong>Local OCR processing:</strong> Receipt text recognition runs locally in your browser via <code>Tesseract.js</code> without sending images to external servers.</li>
-      <li><strong>Full control:</strong> You can delete receipts in the app, remove the <code>Vault</code> folder in your Drive, or revoke access at any time at <strong>myaccount.google.com/permissions</strong>.</li>
+      <li><strong>Full control:</strong> You can delete items in the app, remove the <code>Vault</code> folder in your Drive, or revoke access at any time at <strong>myaccount.google.com/permissions</strong>.</li>
     </ul>
-  </div>
-  <div class="priv-card">
-    <h4>4. Contact &amp; Official Repository</h4>
-    <p>For support or privacy inquiries, you can reach out via the official Vault repository at <strong>github.com/JFBM48/Vault---App</strong>.</p>
   </div>`;
 
   open_(`<div class="priv-head">
@@ -697,11 +753,19 @@ const kDeleted=()=>'vault_deleted_'+acctKey();
 
 let R=[],deletedIds=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,vaultFolderId='',budget=0,income=0,customCats=[];
 let driveToken='',driveExp=0,tokenClient=null,syncStatus='';
-let view='home',mo=new Date(),q='',flt='All',tagFlt='all',img='',rawImg='',imgEnhanced=false,imgRemoved=false,cat='Groceries',recCur='NIO',payMethod='cash',isRec=false,isWar=false,isReimb=false,scope='month',camStream=null,lastBig=0;
+let view='home',mo=new Date(),q='',flt='All',typeFlt='all',tagFlt='all',img='',rawImg='',imgEnhanced=false,imgRemoved=false,recType='expense',cat='Groceries',recCur='NIO',payMethod='cash',isRec=false,isWar=false,isReimb=false,scope='month',camStream=null,lastBig=0;
 mo.setDate(1);let showF=false;
 
+function getCatsForType(t){
+  const base=t==='income'?INC_CATS:EXP_CATS;
+  const map={...base};
+  (customCats||[]).forEach(c=>{
+    if(c&&c.id&&(!c.forType||c.forType===t||c.forType==='both'))map[c.id]=[c.emoji||'🏷️',c.color||'#3f8f6b',c.name,c.name];
+  });
+  return map;
+}
 function getAllCats(){
-  const map={...BASE_CATS};
+  const map={...EXP_CATS,...INC_CATS};
   (customCats||[]).forEach(c=>{
     if(c&&c.id)map[c.id]=[c.emoji||'🏷️',c.color||'#3f8f6b',c.name,c.name];
   });
@@ -709,7 +773,7 @@ function getAllCats(){
 }
 const catInfo=k=>{
   const all=getAllCats();
-  const c=all[k]||BASE_CATS.Other;
+  const c=all[k]||EXP_CATS.Other;
   return {emoji:c[0],color:c[1],label:isEn()?c[3]:c[2]};
 };
 const payInfo=k=>{
@@ -778,22 +842,42 @@ const saveDriveToken=res=>{
   sessionStorage.setItem('vault_dt_user',acctKey());
 };
 
+async function ensureValidToken(timeoutMs=3500){
+  if(!hasGoogleAccount())return false;
+  if(hasValidToken())return true;
+  if(!tokenClient)return false;
+  await new Promise(resolve=>{
+    const timer=setTimeout(resolve,timeoutMs);
+    const prevCb=tokenClient.callback;
+    tokenClient.callback=async r=>{
+      clearTimeout(timer);
+      tokenClient.callback=prevCb;
+      if(r&&r.access_token)saveDriveToken(r);
+      resolve();
+    };
+    try{tokenClient.requestAccessToken({prompt:'',login_hint:user.email});}catch(_){clearTimeout(timer);resolve();}
+  });
+  return hasValidToken();
+}
+
 const store=()=>{
   if(!hasGoogleAccount())return false;
   try{
     localStorage.setItem(kRec(),JSON.stringify(R));
-    const cutoff=Date.now()-90*864e5;
-    deletedIds=(deletedIds||[]).filter(d=>d&&d.deletedAt>cutoff);
+    const cutoff=Date.now()-180*864e5;
+    deletedIds=(deletedIds||[]).filter(d=>d&&d.id!==undefined&&Number(d.deletedAt)>cutoff);
     localStorage.setItem(kDeleted(),JSON.stringify(deletedIds));
     return true;
   }catch(e){
-    alert(tr('Almacenamiento lleno. Exporta tus recibos desde Reportes.','Storage full. Export your receipts from Reports.'));
+    alert(tr('Almacenamiento lleno. Exporta tus movimientos desde Reportes.','Storage full. Export your records from Reports.'));
     return false;
   }
 };
+const rType=r=>r.type==='income'?'income':'expense';
 const rCur=r=>(r.currency==='USD'||r.currency==='NIO')?r.currency:'NIO';
 const visibleR=()=>mode==='COMBO'?R:R.filter(r=>rCur(r)===mode);
 const fmtCur=(n,c)=>(c==='USD'?'$':'C$')+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtSigned=(n,c)=>{const v=Number(n||0);return(v<0?'-':v>0?'+':'')+fmtCur(Math.abs(v),c);};
 const targetCur=()=>mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
 const toTarget=(amt,from)=>{
   const to=targetCur();
@@ -801,6 +885,7 @@ const toTarget=(amt,from)=>{
   return from==='USD'?amt*rate:amt/rate;
 };
 const money=n=>fmtCur(n,targetCur());
+const moneySigned=n=>fmtSigned(n,targetCur());
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const today=()=>{const d=new Date();return key(d)+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -811,7 +896,7 @@ const fd=(s,o)=>new Date(s+'T00:00').toLocaleDateString(locale(),o);
 const shift=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
 
 /* ---- Caché temporal local (IndexedDB por cuenta) + Respaldo permanente en Google Drive ---- */
-const idbKey=id=>acctKey()+':'+id;
+const idbKey=id=>acctKey()+':'+String(id);
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('vault',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const ip=async(k,v)=>{if(!hasGoogleAccount())return;const d=await idb;return new Promise(ok=>{const t=d.transaction('img','readwrite'),s=t.objectStore('img');v===undefined?s.delete(idbKey(k)):s.put(v,idbKey(k));t.oncomplete=ok;t.onerror=ok})};
 const ig=async k=>{if(!hasGoogleAccount())return;const d=await idb;return new Promise(ok=>{const g=d.transaction('img').objectStore('img').get(idbKey(k));g.onsuccess=()=>ok(g.result);g.onerror=()=>ok()})};
@@ -842,7 +927,7 @@ function handleGoogleCredential(resp){
     const payload=JSON.parse(json);
     if(!payload||!payload.email)return alert(tr('La cuenta de Google no devolvió un correo válido.','Google did not return a valid email address.'));
     saveUser({name:payload.name||payload.given_name||'Usuario',email:payload.email,pic:payload.picture||'',sub:payload.sub||'',provider:'google'});
-    close_();
+    close_(true);
     toast(tr('Cuenta vinculada: ','Account linked: ')+(payload.given_name||payload.name));
     requestDriveToken(false);
   }catch(e){
@@ -984,110 +1069,133 @@ async function uploadReceiptPhotoToDrive(rec,dataUrl,folderId){
   return await res.json();
 }
 
+/* ---- Mutex / Cola de sincronización para evitar carreras y resurrección de borrados ---- */
+let syncInFlight=false,syncQueued=false;
+
 async function syncWithDrive(){
   if(!hasValidToken()||!hasGoogleAccount())return;
+  if(syncInFlight){syncQueued=true;return;}
+  syncInFlight=true;
   const syncUserEmail=acctKey();
+
   try{
-    syncStatus=tr('Sincronizando con Drive…','Syncing with Drive…');
-    const folderId=await ensureVaultFolder();
-    if(!folderId||acctKey()!==syncUserEmail)return;
+    do{
+      syncQueued=false;
+      syncStatus=tr('Sincronizando con Drive…','Syncing with Drive…');
+      const folderId=await ensureVaultFolder();
+      if(!folderId||acctKey()!==syncUserEmail)break;
 
-    let uploadedCount=0;
-    for(const rec of R){
-      if(!rec.driveFileId){
-        const localImg=await ig(rec.id);
-        if(localImg){
-          const oldId=rec.staleDriveId||'';
-          const up=await uploadReceiptPhotoToDrive(rec,localImg,folderId);
-          if(up&&up.id){
-            rec.driveFileId=up.id;
-            rec.driveLink=up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`;
-            delete rec.staleDriveId;
-            if(oldId&&oldId!==up.id)deleteDriveFile(oldId);
-            uploadedCount++;
-          }
-        }
-      }
-    }
-    if(uploadedCount>0){
-      store();
-      await trimLocalCache();
-    }
-
-    const existing=await findBackupJson(folderId);
-    if(existing&&acctKey()===syncUserEmail){
-      const dl=await fetch(`https://www.googleapis.com/drive/v3/files/${existing.id}?alt=media`,{
-        headers:{Authorization:'Bearer '+driveToken}
-      });
-      if(dl.ok){
-        const remote=await dl.json();
-        if(remote&&acctKey()===syncUserEmail){
-          if(!budget&&remote.budget){budget=Number(remote.budget)||0;localStorage.setItem(kBudget(),String(budget));}
-          if(!income&&remote.income){income=Number(remote.income)||0;localStorage.setItem(kIncome(),String(income));}
-          if(Array.isArray(remote.customCats)&&remote.customCats.length&&!customCats.length){
-            customCats=remote.customCats;
-            localStorage.setItem(kCats(),JSON.stringify(customCats));
-          }
-
-          /* Unir historial de eliminados para evitar resurrección entre dispositivos */
-          const delMap=new Map();
-          [...(deletedIds||[]),...(Array.isArray(remote.deletedIds)?remote.deletedIds:[])].forEach(d=>{
-            if(!d||!d.id)return;
-            const prev=delMap.get(d.id)||0;
-            if((d.deletedAt||0)>prev)delMap.set(d.id,d.deletedAt||0);
-          });
-          deletedIds=[...delMap.entries()].map(([id,deletedAt])=>({id,deletedAt}));
-
-          let changed=false;
-          /* Eliminar recibos locales que fueron borrados en otro dispositivo */
-          const beforeLen=R.length;
-          R=R.filter(r=>{
-            const dAt=delMap.get(r.id);
-            if(dAt&&dAt>=(r.updatedAt||r.id)){ip(r.id,undefined);return false;}
-            return true;
-          });
-          if(R.length!==beforeLen)changed=true;
-
-          if(Array.isArray(remote.receipts)){
-            const map=new Map(R.map(x=>[x.id,x]));
-            remote.receipts.forEach(x=>{
-              const xTime=x.updatedAt||x.id;
-              const dAt=delMap.get(x.id);
-              if(dAt&&dAt>=xTime)return;
-              if(!map.has(x.id)){
-                map.set(x.id,{...x,hasImg:false});
-                changed=true;
-              }else{
-                const cur=map.get(x.id);
-                const curTime=cur.updatedAt||cur.id;
-                if(xTime>curTime){
-                  const keepLocal=cur.hasImg&&cur.driveFileId===x.driveFileId;
-                  if(!keepLocal&&cur.hasImg)ip(cur.id,undefined);
-                  map.set(x.id,{...x,hasImg:keepLocal});
-                  changed=true;
-                }else if(!cur.driveFileId&&x.driveFileId&&!cur.hasImg){
-                  cur.driveFileId=x.driveFileId;
-                  cur.driveLink=x.driveLink||'';
-                  changed=true;
-                }
-              }
-            });
-            if(changed){
-              R=[...map.values()].sort((a,b)=>b.id-a.id);
-              store();
+      let uploadedCount=0;
+      for(const rec of R){
+        if(!rec.driveFileId){
+          const localImg=await ig(rec.id);
+          if(localImg){
+            const oldId=rec.staleDriveId||'';
+            const up=await uploadReceiptPhotoToDrive(rec,localImg,folderId);
+            if(up&&up.id){
+              rec.driveFileId=up.id;
+              rec.driveLink=up.webViewLink||`https://drive.google.com/file/d/${up.id}/view`;
+              delete rec.staleDriveId;
+              if(oldId&&oldId!==up.id)await deleteDriveFile(oldId);
+              uploadedCount++;
             }
           }
         }
       }
-    }
+      if(uploadedCount>0){
+        store();
+        await trimLocalCache();
+      }
 
-    if(acctKey()===syncUserEmail){
-      await pushJsonToDrive(existing?existing.id:null,folderId);
-      syncStatus=tr('Respaldado en Drive (Carpeta Vault)','Saved in Drive (Vault folder)');
-      if(onboarded&&hasGoogleAccount())render();
-    }
+      const existing=await findBackupJson(folderId);
+      if(existing&&acctKey()===syncUserEmail){
+        const dl=await fetch(`https://www.googleapis.com/drive/v3/files/${existing.id}?alt=media`,{
+          headers:{Authorization:'Bearer '+driveToken}
+        });
+        if(dl.ok){
+          const remote=await dl.json();
+          if(remote&&acctKey()===syncUserEmail){
+            if(!budget&&remote.budget){budget=Number(remote.budget)||0;localStorage.setItem(kBudget(),String(budget));}
+            if(!income&&remote.income){income=Number(remote.income)||0;localStorage.setItem(kIncome(),String(income));}
+            if(Array.isArray(remote.customCats)&&remote.customCats.length&&!customCats.length){
+              customCats=remote.customCats;
+              localStorage.setItem(kCats(),JSON.stringify(customCats));
+            }
+
+            /* Mapa normalizado por String(id) de registros eliminados */
+            const delMap=new Map();
+            [...(deletedIds||[]),...(Array.isArray(remote.deletedIds)?remote.deletedIds:[])].forEach(d=>{
+              if(!d||d.id===undefined||d.id===null)return;
+              const sid=String(d.id);
+              const ts=Number(d.deletedAt)||0;
+              if(ts>(delMap.get(sid)||0))delMap.set(sid,ts);
+            });
+            deletedIds=[...delMap.entries()].map(([id,deletedAt])=>({id,deletedAt}));
+
+            let changed=false;
+            const beforeLen=R.length;
+            R=R.filter(r=>{
+              const sid=String(r.id);
+              const dAt=delMap.get(sid);
+              const rTime=Number(r.updatedAt)||Number(r.id)||0;
+              if(dAt!==undefined&&dAt>=rTime){
+                if(r.driveFileId)deleteDriveFile(r.driveFileId);
+                ip(r.id,undefined);
+                return false;
+              }
+              return true;
+            });
+            if(R.length!==beforeLen)changed=true;
+
+            if(Array.isArray(remote.receipts)){
+              const map=new Map(R.map(x=>[String(x.id),x]));
+              remote.receipts.forEach(x=>{
+                if(!x||x.id===undefined)return;
+                const sid=String(x.id);
+                const xTime=Number(x.updatedAt)||Number(x.id)||0;
+                const dAt=delMap.get(sid);
+                if(dAt!==undefined&&dAt>=xTime){
+                  if(x.driveFileId)deleteDriveFile(x.driveFileId);
+                  return;
+                }
+                if(!map.has(sid)){
+                  map.set(sid,{...x,hasImg:false});
+                  changed=true;
+                }else{
+                  const cur=map.get(sid);
+                  const curTime=Number(cur.updatedAt)||Number(cur.id)||0;
+                  if(xTime>curTime){
+                    const keepLocal=cur.hasImg&&cur.driveFileId===x.driveFileId;
+                    if(!keepLocal&&cur.hasImg)ip(cur.id,undefined);
+                    map.set(sid,{...x,hasImg:keepLocal});
+                    changed=true;
+                  }else if(!cur.driveFileId&&x.driveFileId&&!cur.hasImg){
+                    cur.driveFileId=x.driveFileId;
+                    cur.driveLink=x.driveLink||'';
+                    changed=true;
+                  }
+                }
+              });
+              if(changed){
+                R=[...map.values()].sort((a,b)=>Number(b.id)-Number(a.id));
+              }
+            }
+            store();
+          }
+        }
+      }
+
+      if(acctKey()===syncUserEmail){
+        await pushJsonToDrive(existing?existing.id:null,folderId);
+        syncStatus=tr('Respaldado en Drive (Carpeta Vault)','Saved in Drive (Vault folder)');
+      }
+    }while(syncQueued&&hasValidToken()&&acctKey()===syncUserEmail);
+
+    if(onboarded&&hasGoogleAccount())render();
   }catch(_){
     syncStatus=tr('Pendiente de sincronizar','Pending sync');
+  }finally{
+    syncInFlight=false;
   }
 }
 
@@ -1114,19 +1222,7 @@ async function pushJsonToDrive(fileId,folderId){
 
 async function fetchPhotoFromDrive(driveFileId){
   if(!driveFileId||!hasGoogleAccount())return '';
-  if(!hasValidToken()&&tokenClient){
-    await new Promise(resolve=>{
-      const timer=setTimeout(resolve,3500);
-      const prevCb=tokenClient.callback;
-      tokenClient.callback=async r=>{
-        clearTimeout(timer);
-        tokenClient.callback=prevCb;
-        if(r&&r.access_token)saveDriveToken(r);
-        resolve();
-      };
-      try{tokenClient.requestAccessToken({prompt:'none',login_hint:user.email});}catch(_){clearTimeout(timer);resolve();}
-    });
-  }
+  await ensureValidToken(3500);
   if(!hasValidToken())return '';
   try{
     const res=await fetch(`https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`,{
@@ -1213,7 +1309,7 @@ function logoutUser(){
   if(window.google&&google.accounts&&google.accounts.id){
     try{google.accounts.id.disableAutoSelect();}catch(_){}
   }
-  close_();
+  close_(true);
   updateUserPill();
   showOnboarding();
   toast(tr('Sesión cerrada','Signed out'));
@@ -1278,60 +1374,95 @@ function finishOnboarding(){
   requestDriveToken(false);
 }
 
+/* ---- Perfil y Ajustes Unificados en el Icono de Perfil ---- */
 function accountSheet(){
   if(!hasGoogleAccount())return showOnboarding();
   const pendingCount=R.filter(r=>!r.driveFileId&&r.hasImg).length;
   const cachedCount=R.filter(r=>r.driveFileId&&r.hasImg).length;
   const folderUrl=vaultFolderId?`https://drive.google.com/drive/folders/${vaultFolderId}`:'https://drive.google.com/drive/my-drive';
-  const status=`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span><br><span style="color:var(--mu);font-size:12px">${tr('Recibos en esta cuenta:','Receipts in this account:')} <b>${R.length}</b></span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} ${tr('foto(s) pendiente(s) de subir a Drive','photo(s) pending upload to Drive')}</span>`:''}`;
+  const on=alertsOn();
+  const status=`<b>${esc(user.name)}</b><br><span style="color:var(--mu);font-size:13px">${esc(user.email)}</span><br><span style="color:var(--mu);font-size:12px">${tr('Movimientos guardados:','Saved records:')} <b>${R.length}</b></span>${syncStatus?`<br><span style="color:var(--good);font-size:12px;font-weight:600">● ${esc(syncStatus)}</span>`:''}${pendingCount?`<br><span style="color:var(--bad);font-size:12px;font-weight:600">⏳ ${pendingCount} ${tr('foto(s) pendiente(s) de subir a Drive','photo(s) pending upload to Drive')}</span>`:''}`;
+
   open_(`<div class="priv-head">
-    <h3>${tr('Cuenta y respaldo en Drive','Account & Drive Backup')}</h3>
+    <h3>${tr('Perfil y Ajustes','Profile & Settings')}</h3>
     <div class="lang-sw">
       <button type="button" class="${!isEn()?'on':''}" onclick="sfx('chip');setAppLang('es');accountSheet()">ES</button>
       <button type="button" class="${isEn()?'on':''}" onclick="sfx('chip');setAppLang('en');accountSheet()">EN</button>
     </div>
   </div>
-  <div style="background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px;margin-bottom:12px;font-size:14px;line-height:1.45">${status}</div>
-  <button type="button" class="btn" style="margin-top:0" onclick="sfx('toggle');requestDriveToken(false);close_();toast('${tr('Sincronizando con Drive…','Syncing with Drive…')}')">☁️ ${tr('Sincronizar con Drive ahora','Sync with Drive now')}</button>
-  <a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 ${tr('Abrir carpeta Vault en Google Drive','Open Vault folder in Google Drive')}</a>
-  ${cachedCount?`<button type="button" class="btn ghost" onclick="clearTempCache();close_()">🧹 ${tr(`Limpiar caché temporal (${cachedCount} fotos ya en Drive)`,`Clear temporary cache (${cachedCount} photos already in Drive)`)}</button>`:''}
-  <button type="button" class="btn ghost" onclick="budgetIncomeSheet()">🎯 ${tr('Presupuesto e ingresos mensuales','Monthly budget & income')}</button>
-  <button type="button" class="btn ghost" onclick="close_();showOnboarding()">${tr('Cambiar moneda o preferencias','Change currency or preferences')}</button>
-  <button type="button" class="btn ghost" onclick="privacySheet()">🔒 ${tr('Política de Privacidad','Privacy Policy')}</button>
-  <button type="button" class="btn danger" onclick="logoutUser()">${tr('Cerrar sesión de Google','Sign out of Google')}</button>`);
+
+  <div class="sec" style="padding:14px">
+    <div style="font-size:14px;line-height:1.45;margin-bottom:10px">${status}</div>
+    <button type="button" class="btn" style="margin-top:0" onclick="sfx('toggle');requestDriveToken(false);close_();toast('${tr('Sincronizando con Drive…','Syncing with Drive…')}')">☁️ ${tr('Sincronizar con Drive ahora','Sync with Drive now')}</button>
+    <a class="btn ghost" href="${folderUrl}" target="_blank" rel="noopener">📂 ${tr('Abrir carpeta Vault en Google Drive','Open Vault folder in Google Drive')}</a>
+    ${cachedCount?`<button type="button" class="btn ghost" onclick="clearTempCache();accountSheet()">🧹 ${tr(`Limpiar caché temporal (${cachedCount} en Drive)`,`Clear temp cache (${cachedCount} in Drive)`)}</button>`:''}
+  </div>
+
+  <div class="sec" style="padding:14px">
+    <h2>🌓 ${tr('Apariencia y sonido','Appearance & sound')}</h2>
+    <div class="f"><label>${tr('Tema visual','Visual theme')}</label>
+      <div class="mbar" style="margin-bottom:0">
+        <button class="${themeMode==='auto'?'on':''}" onclick="setTheme('auto',true)">🌓 ${tr('Auto','Auto')}</button>
+        <button class="${themeMode==='light'?'on':''}" onclick="setTheme('light',true)">☀️ ${tr('Claro','Light')}</button>
+        <button class="${themeMode==='dark'?'on':''}" onclick="setTheme('dark',true)">🌙 ${tr('Oscuro','Dark')}</button>
+      </div>
+    </div>
+    <div class="det-actions" style="margin-top:8px">
+      <button type="button" class="btn ${soundOn?'':'ghost'}" onclick="toggleSound(true)">${soundOn?'🔊 '+tr('Sonido: ON','Sound: ON'):'🔇 '+tr('Sonido: OFF','Sound: OFF')}</button>
+      <button type="button" class="btn ghost" onclick="sfx('save');toast('🔔 ${tr('Sonido probado','Sound tested')}')">🔔 ${tr('Probar','Test')}</button>
+    </div>
+  </div>
+
+  <div class="sec" style="padding:14px">
+    <h2>🎯 ${tr('Presupuesto y categorías','Budget & categories')}</h2>
+    <p style="font-size:12.5px;color:var(--mu);margin-bottom:8px">${tr('Tope mensual de gastos:','Monthly expense limit:')} <b>${budget>0?money(budget):tr('No definido','Not set')}</b></p>
+    <button type="button" class="btn ghost" style="margin-top:0" onclick="budgetIncomeSheet()">🎯 ${tr('Configurar presupuesto mensual','Configure monthly budget')}</button>
+    <button type="button" class="btn ghost" onclick="catManagerSheet(false,null,'')">🏷️ ${tr('Categorías personalizadas','Custom categories')} (${customCats.length})</button>
+  </div>
+
+  <div class="sec" style="padding:14px">
+    <h2>💱 ${tr('Moneda y tasa de cambio','Currency & exchange rate')}</h2>
+    <div class="mbar">
+      <button class="${mode==='NIO'?'on':''}" onclick="setMode('NIO',true)">Córdobas (C$)</button>
+      <button class="${mode==='USD'?'on':''}" onclick="setMode('USD',true)">Dólares ($)</button>
+      <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO',true)">${tr('Combinado','Combined')}</button>
+    </div>
+    ${mode==='COMBO'?`<div class="f" style="margin-top:8px"><label>${tr('Moneda base de cálculo','Base calculation currency')}</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO',true)">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD',true)">Dólares ($)</button></div></div>
+    <div class="f" style="margin-top:8px;margin-bottom:0"><label>${tr('Tasa de cambio (1 USD = C$)','Exchange rate (1 USD = C$)')}</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value);accountSheet()">${tr('Guardar','Save')}</button></div></div>`:''}
+  </div>
+
+  <div class="sec" style="padding:14px">
+    <h2>🔔 ${tr('Alertas y privacidad','Alerts & privacy')}</h2>
+    <button type="button" class="btn ${on?'ghost':''}" style="margin-top:0" onclick="alerts(true)">${on?tr('Desactivar alertas de gasto','Turn alerts off'):tr('Activar alertas de gasto','Turn alerts on')}</button>
+    ${isStandalone()?'':`<button type="button" class="btn ghost" onclick="triggerInstall()">📲 ${tr('Instalar Vault en el teléfono','Install Vault on phone')}</button>`}
+    <button type="button" class="btn ghost" onclick="privacySheet()">🔒 ${tr('Política de Privacidad','Privacy Policy')}</button>
+    <button type="button" class="btn danger" onclick="logoutUser()">${tr('Cerrar sesión de Google','Sign out of Google')}</button>
+  </div>`);
 }
 
-/* ---- Presupuesto e Ingresos Mensuales ---- */
+/* ---- Presupuesto Mensual de Gastos ---- */
 function budgetIncomeSheet(){
   if(!hasGoogleAccount())return showOnboarding();
   const tc=targetCur();
-  open_(`<h3>🎯 ${tr('Presupuesto e ingresos','Budget & Income')}</h3>
+  open_(`<h3>🎯 ${tr('Presupuesto mensual','Monthly budget')}</h3>
   <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">${tr(
-    `Configura tu meta de gasto mensual y tus ingresos en <b>${tc}</b> para ver cuánto te queda disponible cada mes.`,
-    `Set your monthly spending limit and income in <b>${tc}</b> to see how much you have left each month.`
+    `Define un límite máximo de gastos mensuales en <b>${tc}</b> para controlar cuánto puedes gastar sin comprometer tus ingresos.`,
+    `Set a monthly spending limit in <b>${tc}</b> to keep expenses under control.`
   )}</p>
   <div class="f">
-    <label>${tr(`Presupuesto mensual máximo (${tc}) — 0 para desactivar`,`Monthly spending limit (${tc}) — 0 to disable`)}</label>
+    <label>${tr(`Tope mensual de gastos (${tc}) — 0 para desactivar`,`Monthly expense limit (${tc}) — 0 to disable`)}</label>
     <input id="budIn" type="number" inputmode="decimal" step="0.01" min="0" value="${budget||''}" placeholder="0.00">
   </div>
-  <div class="f">
-    <label>${tr(`Ingreso mensual estimado (${tc}) — 0 para ocultar`,`Estimated monthly income (${tc}) — 0 to hide`)}</label>
-    <input id="incIn" type="number" inputmode="decimal" step="0.01" min="0" value="${income||''}" placeholder="0.00">
-  </div>
-  <button type="button" class="btn" onclick="saveBudgetIncome()">${tr('Guardar metas','Save goals')}</button>`);
+  <button type="button" class="btn" onclick="saveBudgetIncome()">${tr('Guardar presupuesto','Save budget')}</button>`);
 }
 
 function saveBudgetIncome(){
   if(!hasGoogleAccount())return;
-  const b=Math.max(0,parseFloat($('#budIn').value)||0);
-  const inc=Math.max(0,parseFloat($('#incIn').value)||0);
-  budget=b;
-  income=inc;
+  budget=Math.max(0,parseFloat($('#budIn').value)||0);
   localStorage.setItem(kBudget(),String(budget));
-  localStorage.setItem(kIncome(),String(income));
   sfx('save');
   close_();
-  toast(tr('Metas actualizadas','Goals updated'));
+  toast(tr('Presupuesto actualizado','Budget updated'));
   render();
   if(hasValidToken())syncWithDrive();
 }
@@ -1344,7 +1475,7 @@ function catManagerSheet(returnToForm=false,editId=null,catEditId=''){
   const targetCat=editingCatId?customCats.find(c=>c.id===editingCatId):null;
   const listHtml=customCats.length
     ?customCats.map(c=>`<div class="kv">
-        <span><b style="font-size:16px">${esc(c.emoji)}</b> ${esc(c.name)}</span>
+        <span><b style="font-size:16px">${esc(c.emoji)}</b> ${esc(c.name)} <small style="color:var(--mu)">(${c.forType==='income'?tr('Ingreso','Income'):c.forType==='expense'?tr('Gasto','Expense'):tr('Ambos','Both')})</small></span>
         <span style="display:flex;gap:10px;align-items:center">
           <button type="button" style="color:var(--ink);font-size:12.5px;font-weight:700" onclick="sfx('chip');catManagerSheet(${returnToForm},${editId},'${esc(c.id)}')">✏️ ${tr('Editar','Edit')}</button>
           <button type="button" style="color:var(--bad);font-size:12.5px;font-weight:700" onclick="delCustomCat('${esc(c.id)}',${returnToForm},${editId})">${tr('Eliminar','Delete')}</button>
@@ -1352,17 +1483,26 @@ function catManagerSheet(returnToForm=false,editId=null,catEditId=''){
       </div>`).join('')
     :`<p style="font-size:13px;color:var(--mu);margin-bottom:10px">${tr('Aún no has creado categorías propias.','No custom categories yet.')}</p>`;
 
+  const curForType=targetCat?(targetCat.forType||'both'):recType;
+
   open_(`<h3>🏷️ ${tr('Categorías personalizadas','Custom Categories')}</h3>
   ${listHtml}
   <div style="border-top:1px solid var(--ln);padding-top:12px;margin-top:8px">
     <div style="display:grid;grid-template-columns:68px 1fr 56px;gap:8px;margin-bottom:10px">
       <div class="f" style="margin:0"><label>Emoji</label><input id="ccEmoji" maxlength="4" value="${targetCat?esc(targetCat.emoji):'🐶'}" style="text-align:center;font-size:18px"></div>
-      <div class="f" style="margin:0"><label>${tr('Nombre','Name')}</label><input id="ccName" value="${targetCat?esc(targetCat.name):''}" placeholder="${tr('Ej. Mascotas, Gym','e.g. Pets, Gym')}"></div>
+      <div class="f" style="margin:0"><label>${tr('Nombre','Name')}</label><input id="ccName" value="${targetCat?esc(targetCat.name):''}" placeholder="${tr('Ej. Mascotas, Bonos','e.g. Pets, Bonus')}"></div>
       <div class="f" style="margin:0"><label>${tr('Color','Color')}</label><input id="ccColor" type="color" value="${targetCat?esc(targetCat.color):'#3f8f6b'}" style="padding:4px;height:46px"></div>
+    </div>
+    <div class="f"><label>${tr('Disponible en','Available for')}</label>
+      <select id="ccForType">
+        <option value="expense" ${curForType==='expense'?'selected':''}>${tr('Solo Gastos','Expenses only')}</option>
+        <option value="income" ${curForType==='income'?'selected':''}>${tr('Solo Ingresos','Income only')}</option>
+        <option value="both" ${curForType==='both'?'selected':''}>${tr('Gastos e Ingresos','Both Expenses & Income')}</option>
+      </select>
     </div>
     <button type="button" class="btn" style="margin-top:0" onclick="saveCustomCat(${returnToForm},${editId})">${targetCat?'✓ '+tr('Actualizar categoría','Update category'):'+ '+tr('Agregar categoría','Add category')}</button>
     ${targetCat?`<button type="button" class="btn ghost" onclick="catManagerSheet(${returnToForm},${editId},'')">${tr('Cancelar edición','Cancel edit')}</button>`:''}
-    ${returnToForm?`<button type="button" class="btn ghost" onclick="openReceiptForm(${editId})">← ${tr('Volver al recibo','Back to receipt')}</button>`:''}
+    ${returnToForm?`<button type="button" class="btn ghost" onclick="openReceiptForm(${editId})">← ${tr('Volver al formulario','Back to form')}</button>`:''}
   </div>`);
 }
 
@@ -1370,16 +1510,17 @@ function saveCustomCat(returnToForm=false,editId=null){
   const name=($('#ccName').value||'').trim().slice(0,18);
   const emoji=($('#ccEmoji').value||'🏷️').trim()||'🏷️';
   const color=$('#ccColor').value||'#3f8f6b';
+  const forType=$('#ccForType').value||'both';
   if(!name)return alert(tr('Escribe un nombre para la categoría.','Enter a category name.'));
   if(editingCatId){
     const existing=customCats.find(c=>c.id===editingCatId);
-    if(existing){existing.name=name;existing.emoji=emoji;existing.color=color;}
+    if(existing){existing.name=name;existing.emoji=emoji;existing.color=color;existing.forType=forType;}
     cat=editingCatId;
     editingCatId='';
     toast(tr('Categoría actualizada','Category updated'));
   }else{
     const id='custom_'+Date.now();
-    customCats.push({id,name,emoji,color});
+    customCats.push({id,name,emoji,color,forType});
     cat=id;
     toast(tr('Categoría creada','Category created'));
   }
@@ -1394,7 +1535,7 @@ function delCustomCat(id,returnToForm=false,editId=null){
   sfx('delete');
   customCats=customCats.filter(c=>c.id!==id);
   localStorage.setItem(kCats(),JSON.stringify(customCats));
-  if(cat===id)cat='Other';
+  if(cat===id)cat=recType==='income'?'Salary':'Other';
   if(flt===id)flt='All';
   toast(tr('Categoría eliminada','Category removed'));
   if(hasValidToken())syncWithDrive();
@@ -1402,7 +1543,7 @@ function delCustomCat(id,returnToForm=false,editId=null){
   render();
 }
 
-function setMode(m){
+function setMode(m,reopenProfile=false){
   if(!hasGoogleAccount())return showOnboarding();
   sfx('chip');
   mode=['COMBO','NIO','USD'].includes(m)?m:'NIO';
@@ -1411,16 +1552,18 @@ function setMode(m){
   lastBig=0;
   updateUserPill();
   render();
+  if(reopenProfile)accountSheet();
   if(hasValidToken())syncWithDrive();
 }
 
-function setBaseCur(c){
+function setBaseCur(c,reopenProfile=false){
   if(!hasGoogleAccount())return showOnboarding();
   sfx('chip');
   baseCur=c==='USD'?'USD':'NIO';
   localStorage.setItem(kCur(),baseCur);
   lastBig=0;
   render();
+  if(reopenProfile)accountSheet();
 }
 
 function saveRate(val){
@@ -1494,18 +1637,18 @@ function installGuideSheet(){
   <button class="btn" onclick="close_()">${tr('Entendido','Got it')}</button>`);
 }
 
-/* ---- Gastos recurrentes pendientes del mes ---- */
+/* ---- Movimientos fijos pendientes del mes (Ingresos y Gastos) ---- */
 function getPendingRecurring(){
   const curMonthKey=key(mo);
   const curMonthRecs=visibleR().filter(r=>r.date.slice(0,7)===curMonthKey);
   const templates=new Map();
   visibleR().filter(r=>r.rec).forEach(r=>{
-    const sig=(r.merchant.toLowerCase().trim()+'|'+r.category+'|'+rCur(r));
+    const sig=(rType(r)+'|'+r.merchant.toLowerCase().trim()+'|'+r.category+'|'+rCur(r));
     if(!templates.has(sig))templates.set(sig,r);
   });
   const pending=[];
   templates.forEach((tpl,sig)=>{
-    const alreadyInMonth=curMonthRecs.some(r=>(r.merchant.toLowerCase().trim()+'|'+r.category+'|'+rCur(r))===sig);
+    const alreadyInMonth=curMonthRecs.some(r=>(rType(r)+'|'+r.merchant.toLowerCase().trim()+'|'+r.category+'|'+rCur(r))===sig);
     if(!alreadyInMonth)pending.push(tpl);
   });
   return pending;
@@ -1523,7 +1666,7 @@ function editRecurringAmountSheet(tplId){
   <div class="f"><label>${tr(`Monto (${rc})`,`Amount (${rc})`)}</label>
     <input id="recCustomAmt" type="number" inputmode="decimal" step="0.01" value="${tpl.amount}">
   </div>
-  <button type="button" class="btn" onclick="logRecurringNow(${tpl.id},parseFloat($('#recCustomAmt').value));close_()">+ ${tr('Registrar este mes','Log for this month')}</button>`);
+  <button type="button" class="btn ${rType(tpl)==='income'?'inc-btn':''}" onclick="logRecurringNow(${tpl.id},parseFloat($('#recCustomAmt').value));close_()">+ ${tr('Registrar este mes','Log for this month')}</button>`);
 }
 
 async function logRecurringNow(tplId,overrideAmt=null){
@@ -1533,9 +1676,11 @@ async function logRecurringNow(tplId,overrideAmt=null){
   const maxDay=new Date(mo.getFullYear(),mo.getMonth()+1,0).getDate();
   const origDay=Math.min(maxDay,Number((tpl.date||'01').slice(8,10))||1);
   const newDate=`${key(mo)}-${String(origDay).padStart(2,'0')}`;
+  const isInc=rType(tpl)==='income';
   const rec={
     id:Date.now(),
     updatedAt:Date.now(),
+    type:rType(tpl),
     amount:finalAmt,
     currency:rCur(tpl),
     date:newDate,
@@ -1543,8 +1688,8 @@ async function logRecurringNow(tplId,overrideAmt=null){
     category:tpl.category,
     pay:tpl.pay||'cash',
     rec:true,
-    war:Boolean(tpl.war),
-    reimb:Boolean(tpl.reimb),
+    war:!isInc&&Boolean(tpl.war),
+    reimb:!isInc&&Boolean(tpl.reimb),
     notes:tpl.notes||'',
     hasImg:false,
     driveFileId:'',
@@ -1552,22 +1697,35 @@ async function logRecurringNow(tplId,overrideAmt=null){
   };
   R.unshift(rec);
   store();
-  sfx('save');
-  toast(tr('Gasto fijo registrado','Recurring expense logged'));
+  sfx(isInc?'income':'save');
+  toast(isInc?tr('Ingreso fijo registrado','Recurring income logged'):tr('Gasto fijo registrado','Recurring expense logged'));
   render();
-  if(hasValidToken())syncWithDrive();
+  if(await ensureValidToken(2500))syncWithDrive();
 }
 
-/* ---- views ---- */
+/* ---- Cálculos de Cuentas / Métodos de Pago ---- */
+function calcAccountBalances(){
+  const bals={cash:0,debit:0,transfer:0,credit:0};
+  visibleR().forEach(r=>{
+    const p=PAY_METHODS[r.pay]?r.pay:'cash';
+    const val=toTarget(r.amount,rCur(r));
+    bals[p]+=(rType(r)==='income'?val:-val);
+  });
+  return bals;
+}
+
+/* ---- Views ---- */
 function item(r,idx=0){
+  const isInc=rType(r)==='income';
   const ci=catInfo(r.category);
   const pi=payInfo(r.pay);
   const rc=rCur(r),tc=targetCur();
   const conv=(mode==='COMBO'&&rc!==tc)?`<span class="amt-sub">≈ ${fmtCur(toTarget(r.amount,rc),tc)}</span>`:'';
   const photoBadge=r.driveFileId?' · ☁️ Drive':r.hasImg?` · 📱 ${tr('local','local')}`:'';
   const badges=[];
-  if(r.war)badges.push(`<span class="bdg war">🛡️ ${tr('Garantía','Warranty')}</span>`);
-  if(r.reimb)badges.push(`<span class="bdg reimb">💸 ${tr('Reembolsable','Reimbursable')}</span>`);
+  if(isInc)badges.push(`<span class="bdg inc">▲ ${tr('Ingreso','Income')}</span>`);
+  if(!isInc&&r.war)badges.push(`<span class="bdg war">🛡️ ${tr('Garantía','Warranty')}</span>`);
+  if(!isInc&&r.reimb)badges.push(`<span class="bdg reimb">💸 ${tr('Reembolsable','Reimbursable')}</span>`);
   if(r.rec)badges.push(`<span class="bdg rec">🔁 ${tr('Fijo','Recurring')}</span>`);
 
   return `<button class="item" style="--i:${idx}" onclick="detail(${r.id})">
@@ -1577,51 +1735,55 @@ function item(r,idx=0){
       <small>${esc(ci.label)} · ${pi.emoji} ${pi.label}${photoBadge}</small>
       ${badges.length?`<div class="badges">${badges.join('')}</div>`:''}
     </div>
-    <div class="amt-col"><span class="amt">${fmtCur(r.amount,rc)}</span>${conv}</div>
+    <div class="amt-col"><span class="amt ${isInc?'inc':''}">${isInc?'+':''}${fmtCur(r.amount,rc)}</span>${conv}</div>
   </button>`;
 }
 
 function home(){
   const curM=inM(mo);
-  const personalM=curM.filter(r=>!r.reimb);
-  const reimbTotal=sumConv(curM.filter(r=>r.reimb));
-  const t=sumConv(personalM);
-  const p=sumConv(inM(shift(mo,-1)).filter(r=>!r.reimb));
-  const d=p?Math.round((t-p)/p*100):null;
-  const ytd=sumConv(visibleR().filter(r=>r.date.slice(0,4)==mo.getFullYear()&&!r.reimb));
-  const nioM=sumRaw(personalM,'NIO'),usdM=sumRaw(personalM,'USD');
+  const expM=curM.filter(r=>rType(r)==='expense'&&!r.reimb);
+  const incM=curM.filter(r=>rType(r)==='income');
+  const reimbTotal=sumConv(curM.filter(r=>rType(r)==='expense'&&r.reimb));
 
-  const allCats=getAllCats();
-  const by=Object.keys(allCats).map(k=>{
+  const tExp=sumConv(expM);
+  const tInc=sumConv(incM);
+  const netBal=tInc-tExp;
+  const savePct=tInc>0?Math.round((netBal/tInc)*100):null;
+
+  const yearRows=visibleR().filter(r=>r.date.slice(0,4)==mo.getFullYear());
+  const ytdInc=sumConv(yearRows.filter(r=>rType(r)==='income'));
+  const ytdExp=sumConv(yearRows.filter(r=>rType(r)==='expense'&&!r.reimb));
+  const ytdNet=ytdInc-ytdExp;
+
+  const nioExp=sumRaw(expM,'NIO'),usdExp=sumRaw(expM,'USD');
+  const nioInc=sumRaw(incM,'NIO'),usdInc=sumRaw(incM,'USD');
+
+  const by=Object.keys(EXP_CATS).concat(customCats.map(c=>c.id)).map(k=>{
     const ci=catInfo(k);
-    return [k,ci,sumConv(personalM.filter(r=>r.category==k))];
+    return [k,ci,sumConv(expM.filter(r=>r.category==k))];
   }).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
 
-  let a=0;const g=by.map(x=>{const s=a/t*360;a+=x[2];return `${x[1].color} ${s}deg ${a/t*360}deg`}).join(',');
-  const recent=curM.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,4);
+  let a=0;const g=by.map(x=>{const s=a/tExp*360;a+=x[2];return `${x[1].color} ${s}deg ${a/tExp*360}deg`}).join(',');
+  const recent=curM.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
   const titleLabel=mode==='COMBO'?`${tr('Combinado','Combined')} (${targetCur()})`:targetCur();
   const emptyCurHint=mode==='COMBO'?tr('en C$ o $','in C$ or $'):mode==='USD'?tr('en USD ($)','in USD ($)'):tr('en Córdobas (C$)','in Córdobas (C$)');
   const monthName=mo.toLocaleDateString(locale(),{month:'long'});
 
-  /* Budget & Income calculations */
-  const pct=budget>0?Math.min(100,Math.round(t/budget*100)):0;
-  const rawPct=budget>0?Math.round(t/budget*100):0;
+  /* Budget progress bar (tracks expenses against monthly budget) */
+  const pct=budget>0?Math.min(100,Math.round(tExp/budget*100)):0;
+  const rawPct=budget>0?Math.round(tExp/budget*100):0;
   const budClass=rawPct>100?'over':rawPct>=75?'warn':'';
-  const budRem=budget-t;
-  const incRem=income-t;
-  const showMetaBox=budget>0||income>0;
-
-  const metaBoxHtml=showMetaBox?`<div class="bud-box">
-    ${budget>0?`<div class="bud-row"><span>🎯 <b>${rawPct}%</b> ${tr('de','of')} ${money(budget)}</span><span>${budRem>=0?tr('Quedan ','Left ')+'<b>'+money(budRem)+'</b>':tr('Excedido ','Over ')+'<b>'+money(Math.abs(budRem))+'</b>'}</span></div>
-    <div class="bud-track"><div class="bud-fill ${budClass}" style="width:${pct}%"></div></div>`:''}
-    ${income>0?`<div class="inc-strip" style="${budget>0?'':'border-top:0;padding-top:0;margin-top:0'}"><span>💰 ${tr('Ingreso mensual','Monthly income')}: <b>${money(income)}</b></span><span>${tr('Saldo','Balance')}: <b class="${incRem>=0?'pos':'neg'}">${incRem>=0?'+':''}${money(incRem)}</b></span></div>`:''}
+  const budRem=budget-tExp;
+  const metaBoxHtml=budget>0?`<div class="bud-box">
+    <div class="bud-row"><span>🎯 <b>${rawPct}%</b> ${tr('del presupuesto','of budget')} (${money(budget)})</span><span>${budRem>=0?tr('Quedan ','Left ')+'<b>'+money(budRem)+'</b>':tr('Excedido ','Over ')+'<b>'+money(Math.abs(budRem))+'</b>'}</span></div>
+    <div class="bud-track"><div class="bud-fill ${budClass}" style="width:${pct}%"></div></div>
   </div>`:'';
 
   const pendingRec=getPendingRecurring();
   const pendingRecHtml=pendingRec.length?`<div class="rec-card">
-    <div class="rec-head"><span>🔁 ${tr('Gastos fijos pendientes este mes','Pending recurring expenses')}</span><span>${pendingRec.length}</span></div>
+    <div class="rec-head"><span>🔁 ${tr('Movimientos fijos pendientes este mes','Pending recurring items')}</span><span>${pendingRec.length}</span></div>
     ${pendingRec.map(r=>`<div class="rec-item">
-      <div class="grow"><b>${esc(r.merchant)}</b><small>${esc(catInfo(r.category).label)} · ${fmtCur(r.amount,rCur(r))}</small></div>
+      <div class="grow"><b>${rType(r)==='income'?'▲':'▼'} ${esc(r.merchant)}</b><small>${esc(catInfo(r.category).label)} · ${fmtCur(r.amount,rCur(r))}</small></div>
       <div class="rec-btns">
         <button type="button" class="rec-edit" aria-label="${tr('Editar monto','Edit amount')}" onclick="editRecurringAmountSheet(${r.id})">✎</button>
         <button type="button" class="rec-log" onclick="logRecurringNow(${r.id})">+ ${tr('Registrar','Log')}</button>
@@ -1629,29 +1791,51 @@ function home(){
     </div>`).join('')}
   </div>`:'';
 
+  const bals=calcAccountBalances();
+  const hasAnyHistory=visibleR().length>0;
+
   return `<div class="hero">
     <div class="hero-top">
-      <small>${tr('Gastado en','Spent in')} ${monthName} · ${titleLabel}</small>
+      <small>${tr('Balance neto en','Net balance in')} ${monthName} · ${titleLabel}</small>
       <div class="hero-pills">
-        <button class="rate-pill" onclick="budgetIncomeSheet()">🎯 ${budget>0||income>0?tr('Metas','Goals'):tr('+ Meta','+ Budget')}</button>
+        <button class="rate-pill" onclick="budgetIncomeSheet()">🎯 ${budget>0?tr('Presupuesto','Budget'):tr('+ Tope','+ Limit')}</button>
         ${mode==='COMBO'?`<button class="rate-pill" onclick="editRateSheet()">$1 = C$${rate.toFixed(2)} ✎</button>`:''}
       </div>
     </div>
-    <div class="big-row"><div class="big" data-val="${t}">${money(t)}</div>${d===null?'':`<span class="delta ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}% ${tr('vs mes ant.','vs last mo')}</span>`}</div>
-    ${mode==='COMBO'?`<div class="dual-box"><span><b>${fmtCur(nioM,'NIO')}</b> ${tr('en Córdobas','in Córdobas')}</span><span class="dual-sep">+</span><span><b>${fmtCur(usdM,'USD')}</b> ${tr('en USD','in USD')}</span></div>`:''}
+    <div class="big-row">
+      <div class="big ${netBal<0?'neg-bal':''}" data-val="${netBal}">${moneySigned(netBal)}</div>
+      ${savePct!==null?`<span class="delta ${savePct>=0?'up':'down'}">${savePct>=0?'💰 '+savePct+'% '+tr('ahorrado','saved'):'⚠️ '+Math.abs(savePct)+'% '+tr('déficit','deficit')}</span>`:''}
+    </div>
+
+    <div class="cf-grid">
+      <div class="cf-card in"><span>▲ ${tr('Ingresos del mes','Monthly income')}</span><b>+${money(tInc)}</b></div>
+      <div class="cf-card out"><span>▼ ${tr('Gastos del mes','Monthly expenses')}</span><b>-${money(tExp)}</b></div>
+    </div>
+
+    ${mode==='COMBO'?`<div class="dual-box"><span><b>C$:</b> +${fmtCur(nioInc,'NIO')} / -${fmtCur(nioExp,'NIO')}</span><span class="dual-sep">·</span><span><b>USD:</b> +${fmtCur(usdInc,'USD')} / -${fmtCur(usdExp,'USD')}</span></div>`:''}
     ${metaBoxHtml}
     <div class="row">
-      <span>${money(ytd)} ${tr('acumulado en','so far in')} ${mo.getFullYear()}${reimbTotal>0?` · 💸 +${money(reimbTotal)} ${tr('reembolsable','reimbursable')}`:''}</span>
+      <span>${tr('Balance anual','YTD net')} ${mo.getFullYear()}: <b>${moneySigned(ytdNet)}</b>${reimbTotal>0?` · 💸 +${money(reimbTotal)} ${tr('reembolsable','reimbursable')}`:''}</span>
     </div>
   </div>
   ${pendingRecHtml}
-  <div class="sec"><h2>${tr('En qué se fue','Where it went')}</h2>${by.length?`<div class="donut"><div class="ring" style="background:conic-gradient(${g})"><div><span><b>${personalM.length}</b>${tr(personalM.length===1?'recibo':'recibos',personalM.length===1?'receipt':'receipts')}</span></div></div>
-    <div class="leg">${by.slice(0,5).map((x,j)=>`<div style="--j:${j}"><i style="background:${x[1].color}"></i>${esc(x[1].label)}<em>${money(x[2])}</em></div>`).join('')}</div></div>`:`<div class="empty"><b>${tr('Sin gastos aún','No spending yet')}</b>${tr('Toca + para agregar tu primer recibo','Tap + to add your first receipt')} ${emptyCurHint}.</div>`}</div>
-  <div class="sec"><h2>${tr('Recientes','Recent')}<button onclick="go('list')">${tr('Ver todos','See all')}</button></h2>${recent.length?recent.map((r,i)=>item(r,i)).join(''):`<div class="empty">${tr('Nada por aquí todavía.','Nothing here yet.')}</div>`}</div>`;
+
+  ${hasAnyHistory?`<div class="sec"><h2>🏦 ${tr('Saldo acumulado por cuenta','Account balances')}</h2>
+    <div class="acct-grid">
+      ${Object.keys(PAY_METHODS).map(k=>{
+        const pi=payInfo(k),v=bals[k]||0;
+        return `<div class="acct-box"><span>${pi.emoji} ${pi.label}</span><b class="${v>0?'pos':v<0?'neg':''}">${moneySigned(v)}</b></div>`;
+      }).join('')}
+    </div>
+  </div>`:''}
+
+  <div class="sec"><h2>${tr('En qué se fue el gasto','Where expenses went')}</h2>${by.length?`<div class="donut"><div class="ring" style="background:conic-gradient(${g})"><div><span><b>${expM.length}</b>${tr(expM.length===1?'gasto':'gastos',expM.length===1?'expense':'expenses')}</span></div></div>
+    <div class="leg">${by.slice(0,5).map((x,j)=>`<div style="--j:${j}"><i style="background:${x[1].color}"></i>${esc(x[1].label)}<em>${money(x[2])}</em></div>`).join('')}</div></div>`:`<div class="empty"><b>${tr('Sin gastos aún','No expenses yet')}</b>${tr('Toca + para registrar un ingreso o gasto','Tap + to log an income or expense')} ${emptyCurHint}.</div>`}</div>
+  <div class="sec"><h2>${tr('Movimientos recientes','Recent activity')}<button onclick="go('list')">${tr('Ver todos','See all')}</button></h2>${recent.length?recent.map((r,i)=>item(r,i)).join(''):`<div class="empty">${tr('Nada por aquí todavía.','Nothing here yet.')}</div>`}</div>`;
 }
 
 function list(){
-  const allCats=getAllCats();
+  const catsForFilter=typeFlt==='income'?getCatsForType('income'):typeFlt==='expense'?getCatsForType('expense'):getAllCats();
   const nF=(flt!=='All'?1:0)+(tagFlt!=='all'?1:0);
   const smartTags=[
     ['all',tr('Todos','All')],
@@ -1664,8 +1848,13 @@ function list(){
     ['rec','🔁 '+tr('Fijos','Recurring')]
   ];
   return `<div class="seg"><button class="${scope=='month'?'on':''}" onclick="sfx('chip');scope='month';render()">${tr('Este mes','This month')}</button><button class="${scope=='all'?'on':''}" onclick="sfx('chip');scope='all';render()">${tr('Todo el historial','All time')}</button></div>
-  <div class="frow"><input class="search" id="q" placeholder="${tr('Buscar tienda o nota','Search store or note')}" value="${esc(q)}" oninput="q=this.value;draw()"><button class="fbtn ${showF||nF?'on':''}" onclick="sfx('chip');showF=!showF;render()">${tr('Filtros','Filters')}${nF?` (${nF})`:''}</button></div>
-  ${showF?`<div class="chips" style="margin-bottom:4px">${['All',...Object.keys(allCats)].map(k=>`<button class="${flt==k?'on':''}" onclick="sfx('chip');flt='${k}';render()">${k=='All'?tr('Todas','All'):esc(catInfo(k).emoji+' '+catInfo(k).label)}</button>`).join('')}</div>
+  <div class="mbar">
+    <button class="${typeFlt==='all'?'on':''}" onclick="sfx('chip');typeFlt='all';flt='All';render()">${tr('Todos','All')}</button>
+    <button class="${typeFlt==='expense'?'on':''}" onclick="sfx('chip');typeFlt='expense';flt='All';render()">▼ ${tr('Gastos','Expenses')}</button>
+    <button class="${typeFlt==='income'?'on':''}" onclick="sfx('chip');typeFlt='income';flt='All';render()">▲ ${tr('Ingresos','Income')}</button>
+  </div>
+  <div class="frow"><input class="search" id="q" placeholder="${tr('Buscar comercio, fuente o nota','Search store, source or note')}" value="${esc(q)}" oninput="q=this.value;draw()"><button class="fbtn ${showF||nF?'on':''}" onclick="sfx('chip');showF=!showF;render()">${tr('Filtros','Filters')}${nF?` (${nF})`:''}</button></div>
+  ${showF?`<div class="chips" style="margin-bottom:4px">${['All',...Object.keys(catsForFilter)].map(k=>`<button class="${flt==k?'on':''}" onclick="sfx('chip');flt='${k}';render()">${k=='All'?tr('Todas','All'):esc(catInfo(k).emoji+' '+catInfo(k).label)}</button>`).join('')}</div>
   <div class="chips">${smartTags.map(([k,lbl])=>`<button class="${tagFlt==k?'on':''}" onclick="sfx('chip');tagFlt='${k}';render()">${lbl}</button>`).join('')}</div>`:''}
   <div id="lst"></div>`;
 }
@@ -1674,6 +1863,7 @@ function draw(){
   const s=q.toLowerCase(),all=scope=='all'||s;
   const rows=visibleR().filter(r=>{
     if(!(all||r.date.slice(0,7)===key(mo)))return false;
+    if(typeFlt!=='all'&&rType(r)!==typeFlt)return false;
     if(flt!=='All'&&r.category!==flt)return false;
     if(tagFlt==='war'&&!r.war)return false;
     if(tagFlt==='reimb'&&!r.reimb)return false;
@@ -1684,90 +1874,60 @@ function draw(){
   }).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
 
   if(!rows.length){
-    $('#lst').innerHTML=`<div class="empty"><b>${s?tr('Sin coincidencias','No matches'):all?tr('Sin recibos aún','No receipts yet'):tr('Sin recibos este mes','No receipts this month')}</b>${s?tr('Prueba con otro nombre o limpia los filtros.','Try another store name or clear filters.'):tr('Los recibos que agregues aparecerán aquí.','Receipts you add will show up here.')}</div>`;
+    $('#lst').innerHTML=`<div class="empty"><b>${s?tr('Sin coincidencias','No matches'):all?tr('Sin movimientos aún','No activity yet'):tr('Sin movimientos este mes','No activity this month')}</b>${s?tr('Prueba con otro nombre o limpia los filtros.','Try another term or clear filters.'):tr('Los ingresos y gastos que agregues aparecerán aquí.','Income and expenses you add will show up here.')}</div>`;
     return;
   }
   const days={};rows.forEach(r=>(days[r.date]=days[r.date]||[]).push(r));
   const fmt=all?{month:'short',day:'numeric',year:'numeric'}:{weekday:'long',month:'short',day:'numeric'};
-  const nioAll=sumRaw(rows,'NIO'),usdAll=sumRaw(rows,'USD');
-  const subBreakdown=(mode==='COMBO'&&nioAll>0&&usdAll>0)?` (${fmtCur(nioAll,'NIO')} + ${fmtCur(usdAll,'USD')})`:'';
-  $('#lst').innerHTML=(all||tagFlt!=='all'?`<div class="day" style="margin-top:6px"><span>${rows.length} ${tr(rows.length===1?'recibo encontrado':'recibos encontrados',rows.length===1?'receipt found':'receipts found')}</span><span>${money(sumConv(rows))}${subBreakdown}</span></div>`:'')
-    +Object.entries(days).map(([d,a])=>`<div class="day"><span>${fd(d,fmt)}</span><span>${money(sumConv(a))}</span></div><div class="sec" style="padding:4px 12px;margin-bottom:0">${a.map((r,i)=>item(r,i)).join('')}</div>`).join('');
+  const netRows=rows.reduce((t,r)=>t+(rType(r)==='income'?1:-1)*toTarget(r.amount,rCur(r)),0);
+  $('#lst').innerHTML=`<div class="day" style="margin-top:6px"><span>${rows.length} ${tr(rows.length===1?'movimiento':'movimientos',rows.length===1?'item':'items')}</span><span>${tr('Balance','Net')}: ${moneySigned(netRows)}</span></div>`
+    +Object.entries(days).map(([d,a])=>{
+      const dNet=a.reduce((t,r)=>t+(rType(r)==='income'?1:-1)*toTarget(r.amount,rCur(r)),0);
+      return `<div class="day"><span>${fd(d,fmt)}</span><span>${moneySigned(dNet)}</span></div><div class="sec" style="padding:4px 12px;margin-bottom:0">${a.map((r,i)=>item(r,i)).join('')}</div>`;
+    }).join('');
 }
 
 function rep(){
-  const ms=[5,4,3,2,1,0].map(i=>shift(mo,-i)),tot=ms.map(m=>sumConv(inM(m).filter(r=>!r.reimb))),mx=Math.max(...tot,1);
-  const curM=inM(mo).filter(r=>!r.reimb),t=sumConv(curM);
-  const allCats=getAllCats();
-  const by=Object.keys(allCats).map(k=>[catInfo(k),sumConv(curM.filter(r=>r.category==k))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const ms=[5,4,3,2,1,0].map(i=>shift(mo,-i));
+  const expArr=ms.map(m=>sumConv(inM(m).filter(r=>rType(r)==='expense'&&!r.reimb)));
+  const incArr=ms.map(m=>sumConv(inM(m).filter(r=>rType(r)==='income')));
+  const mx=Math.max(...expArr,...incArr,1);
 
-  return `<div class="sec"><h2>${tr('Últimos 6 meses','Last 6 months')} (${targetCur()})</h2><div class="bars">${ms.map((m,i)=>`<div class="${i==5?'cur':''}"><i style="height:${tot[i]/mx*100}%;--i:${i}"></i>${m.toLocaleDateString(locale(),{month:'short'})}</div>`).join('')}</div></div>
-  <div class="sec"><h2>${tr('Por categoría','By category')}</h2>${by.length?by.map(([v,n],i)=>`<div class="cat"><div><span>${v.emoji} ${esc(v.label)}</span><b>${money(n)}</b></div><div class="track"><i style="width:${n/t*100}%;background:${v.color};--i:${i}"></i></div></div>`).join(''):`<div class="empty">${tr('Sin datos para este mes.','No data for this month.')}</div>`}</div>
-  <div class="sec"><h2>${tr('Exportar','Export')}</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">${tr('Descargar reporte PDF','Download PDF report')}</button><button class="btn ghost" onclick="sfx('toggle');csv()">${tr('Exportar recibos (CSV)','Export receipts (CSV)')}</button></div>`;
-}
+  const curM=inM(mo);
+  const expM=curM.filter(r=>rType(r)==='expense'&&!r.reimb);
+  const incM=curM.filter(r=>rType(r)==='income');
+  const tExp=sumConv(expM),tInc=sumConv(incM);
 
-function settings(){
-  const curM=inM(mo).filter(r=>!r.reimb),t=sumConv(curM),on=alertsOn();
-  const nioM=sumRaw(curM,'NIO'),usdM=sumRaw(curM,'USD');
-  return `<div class="pg-title">${tr('Ajustes','Settings')}</div>
+  const byExp=Object.keys(getCatsForType('expense')).map(k=>[catInfo(k),sumConv(expM.filter(r=>r.category==k))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const byInc=Object.keys(getCatsForType('income')).map(k=>[catInfo(k),sumConv(incM.filter(r=>r.category==k))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
 
-  <div class="sec"><h2>🌓 ${tr('Apariencia y sonido','Appearance & sound')}</h2>
-    <div class="f"><label>${tr('Tema visual','Visual theme')}</label>
-      <div class="mbar" style="margin-bottom:0">
-        <button class="${themeMode==='auto'?'on':''}" onclick="setTheme('auto')">🌓 ${tr('Auto','Auto')}</button>
-        <button class="${themeMode==='light'?'on':''}" onclick="setTheme('light')">☀️ ${tr('Claro','Light')}</button>
-        <button class="${themeMode==='dark'?'on':''}" onclick="setTheme('dark')">🌙 ${tr('Oscuro','Dark')}</button>
+  return `<div class="sec"><h2>${tr('Ingresos vs Gastos (6 meses)','Income vs Expenses (6 months)')}</h2>
+    <div class="bars">${ms.map((m,i)=>`<div class="bcol ${i==5?'cur':''}">
+      <div class="bpair">
+        <i class="bin" style="height:${incArr[i]/mx*100}%;--i:${i}"></i>
+        <i class="bout" style="height:${expArr[i]/mx*100}%;--i:${i}"></i>
       </div>
-    </div>
-    <div class="f" style="margin-bottom:0"><label>${tr('Efectos de sonido al tocar','Interactive UI sounds')}</label>
-      <button type="button" class="btn ${soundOn?'':'ghost'}" style="margin-top:0" onclick="toggleSound()">${soundOn?'🔊 '+tr('Sonidos activados','Sounds enabled'):'🔇 '+tr('Sonidos silenciados','Sounds muted')}</button>
-    </div>
+      ${m.toLocaleDateString(locale(),{month:'short'})}
+    </div>`).join('')}</div>
+    <div class="rep-leg"><span><i style="background:var(--good)"></i>${tr('Ingresos','Income')}</span><span><i style="background:var(--deep);border:1px solid var(--brass)"></i>${tr('Gastos','Expenses')}</span></div>
   </div>
 
-  <div class="sec"><h2>🎯 ${tr('Presupuesto e ingresos mensuales','Monthly budget & income')}</h2>
-    <p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">
-      ${tr('Presupuesto:','Budget:')} <b>${budget>0?money(budget):tr('No definido','Not set')}</b> · ${tr('Ingreso:','Income:')} <b>${income>0?money(income):tr('No definido','Not set')}</b>
-    </p>
-    <button class="btn ghost" style="margin-top:0" onclick="budgetIncomeSheet()">✏️ ${tr('Configurar presupuesto e ingreso','Configure budget & income')}</button>
-  </div>
+  <div class="sec"><h2>▲ ${tr('Ingresos por fuente','Income by source')}</h2>${byInc.length?byInc.map(([v,n],i)=>`<div class="cat"><div><span>${v.emoji} ${esc(v.label)}</span><b style="color:var(--good)">+${money(n)}</b></div><div class="track"><i style="width:${n/tInc*100}%;background:${v.color};--i:${i}"></i></div></div>`).join(''):`<div class="empty">${tr('Sin ingresos registrados este mes.','No income logged this month.')}</div>`}</div>
 
-  <div class="sec"><h2>🏷️ ${tr('Categorías personalizadas','Custom categories')}</h2>
-    <p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">${tr('Crea, edita o elimina tus propias categorías con emoji y color.','Create, edit or remove custom categories with emoji and color.')}</p>
-    <button class="btn ghost" style="margin-top:0" onclick="catManagerSheet(false,null,'')">+ ${tr('Administrar categorías','Manage categories')} (${customCats.length})</button>
-  </div>
+  <div class="sec"><h2>▼ ${tr('Gastos por categoría','Expenses by category')}</h2>${byExp.length?byExp.map(([v,n],i)=>`<div class="cat"><div><span>${v.emoji} ${esc(v.label)}</span><b>${money(n)}</b></div><div class="track"><i style="width:${n/tExp*100}%;background:${v.color};--i:${i}"></i></div></div>`).join(''):`<div class="empty">${tr('Sin gastos registrados este mes.','No expenses logged this month.')}</div>`}</div>
 
-  <div class="sec"><h2>${tr('Configuración de moneda e idioma','Currency & language')}</h2>
-    ${mode==='COMBO'?`<p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">${tr('Este mes:','This month:')} <b>${fmtCur(nioM,'NIO')}</b> + <b>${fmtCur(usdM,'USD')}</b> = <b>${money(t)}</b></p>`:''}
-    <div class="mbar">
-      <button class="${mode==='NIO'?'on':''}" onclick="setMode('NIO')">Córdobas (C$)</button>
-      <button class="${mode==='USD'?'on':''}" onclick="setMode('USD')">Dólares ($)</button>
-      <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO')">${tr('Combinado','Combined')}</button>
-    </div>
-    ${mode==='COMBO'?`<div class="f" style="margin-top:10px"><label>${tr('Mostrar total combinado en','Display combined total in')}</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO')">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD')">Dólares ($)</button></div></div>
-    <div class="f" style="margin-top:10px"><label>${tr('Tasa de cambio (1 USD = C$)','Exchange rate (1 USD = C$)')}</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value)">${tr('Actualizar','Update')}</button></div></div>`:''}
-    <div class="f" style="margin-top:10px;margin-bottom:0"><label>${tr('Idioma de la aplicación','App language')}</label>
-      <div class="seg" style="margin-bottom:0">
-        <button class="${!isEn()?'on':''}" onclick="sfx('chip');setAppLang('es')">Español</button>
-        <button class="${isEn()?'on':''}" onclick="sfx('chip');setAppLang('en')">English</button>
-      </div>
-    </div>
-  </div>
-
-  ${isStandalone()?'':`<div class="sec"><h2>${tr('Instalar app','Install app')}</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:10px">${tr('Instala Vault en la pantalla de inicio de tu teléfono para acceso rápido y uso sin conexión.','Install Vault on your phone\'s home screen for full-screen access and offline use.')}</p><button class="btn" style="margin-top:0" onclick="triggerInstall()">📲 ${tr('Instalar Vault en el teléfono','Install Vault on phone')}</button></div>`}
-  <div class="sec"><h2>${tr('Alertas de gasto','Spending alerts')}</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:12px">${tr('Un resumen de lo que has gastado esta semana, este mes y este año cada vez que guardas un recibo.','A summary of what you\'ve spent this week, this month and this year each time you save a receipt.')}</p><button class="btn ${on?'ghost':''}" style="margin-top:0" onclick="alerts()">${on?tr('Desactivar alertas','Turn alerts off'):tr('Activar alertas','Turn alerts on')}</button>${on?`<button class="btn ghost" onclick="notify()">${tr('Enviar alerta de prueba','Send a test alert')}</button>`:''}</div>`;
+  <div class="sec"><h2>${tr('Exportar','Export')}</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">${tr('Descargar reporte PDF','Download PDF report')}</button><button class="btn ghost" onclick="sfx('toggle');csv()">${tr('Exportar movimientos (CSV)','Export activity (CSV)')}</button></div>`;
 }
 
 function render(){
   if(!hasGoogleAccount())return showOnboarding();
   updateNavLabels();
-  const mr=$('.mrow');if(mr)mr.style.display=view==='set'?'none':'';
-  const is=$('#instSlot');if(is)is.style.display=view==='set'?'none':'';
   $('#ml').textContent=mo.toLocaleDateString(locale(),{month:'long',year:'numeric'});
   $('#next').disabled=key(mo)>=key(new Date());
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
-  $('#main').innerHTML={home,list,rep,set:settings}[view]();
+  document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
+  $('#main').innerHTML={home,list,rep}[view]();
   [...$('#main').children].forEach((c,i)=>c.style.setProperty('--i',i));
-  const b=$('.big');if(b){const to=parseFloat(b.dataset.val||'0');countUp(b,lastBig,to);lastBig=to}
+  const b=$('.big');if(b){const to=parseFloat(b.dataset.val||'0');countUp(b,lastBig,to,true);lastBig=to}
   if(view=='list')draw();
   if(alertsOn())pushData();
 }
@@ -1783,6 +1943,49 @@ function stopCam(){
 }
 const close_=(silent=false)=>{if(!silent)sfx('close');stopCam();$('#ov').classList.remove('show')};
 const open_=(h,sound='sheet')=>{stopCam();if(sound)sfx(sound);$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#ov').classList.add('show')};
+
+function setRecType(t,editId=null){
+  sfx('chip');
+  recType=t==='income'?'income':'expense';
+  const cats=getCatsForType(recType);
+  if(!cats[cat])cat=Object.keys(cats)[0]||'Other';
+
+  const bExp=$('#rtExp'),bInc=$('#rtInc');
+  if(bExp)bExp.className=recType==='expense'?'on-exp':'';
+  if(bInc)bInc.className=recType==='income'?'on-inc':'';
+
+  const amtInp=$('#a');
+  if(amtInp)amtInp.classList.toggle('inc-amt',recType==='income');
+
+  const mLbl=$('#mLbl'),mInp=$('#m');
+  if(mLbl)mLbl.textContent=recType==='income'?tr('Fuente / Pagador','Source / Payer'):tr('Comercio / Tienda','Store');
+  if(mInp)mInp.placeholder=recType==='income'?tr('Ej. Salario, Cliente, Venta','e.g. Salary, Client, Sale'):'La Colonia, Walmart, Puma';
+
+  const cs=$('#cs');
+  if(cs){
+    cs.innerHTML=Object.keys(cats).map(k=>{
+      const ci=catInfo(k);
+      return `<button type="button" data-k="${esc(k)}" class="${k==cat?'on':''}"><span>${ci.emoji}</span>${esc(ci.label)}</button>`;
+    }).join('')+`<button type="button" data-k="__new__"><span>➕</span>${tr('Nueva','New')}</button>`;
+  }
+
+  const tagsBox=$('#smartTagsBox');
+  if(tagsBox){
+    tagsBox.innerHTML=recType==='income'
+      ?`<button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Ingreso fijo mensual','Monthly recurring income')}</button>`
+      :`<button type="button" id="tg_war" class="tag-pill ${isWar?'on':''}" onclick="toggleSmartTag('war')">🛡️ ${tr('Garantía','Warranty')}</button>
+        <button type="button" id="tg_reimb" class="tag-pill ${isReimb?'on':''}" onclick="toggleSmartTag('reimb')">💸 ${tr('Reembolsable','Reimbursable')}</button>
+        <button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Gasto fijo mensual','Monthly recurring')}</button>`;
+  }
+
+  const sBtn=$('#saveBtn');
+  if(sBtn){
+    sBtn.classList.toggle('inc-btn',recType==='income');
+    sBtn.textContent=editId
+      ?tr('Guardar cambios','Save changes')
+      :(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'));
+  }
+}
 
 function setRecCur(c){
   if(mode!=='COMBO')return;
@@ -1849,7 +2052,7 @@ async function rotateReceiptImg(){
     else rawImg=nextImg;
     setEditorPhoto(nextImg,false);
     const pt=$('#pt');
-    if(pt)pt.textContent=tr('Foto rotada 90°. Toca "Re-escanear" si deseas leer los datos de nuevo.','Photo rotated 90°. Tap "Re-scan" to read receipt details again.');
+    if(pt)pt.textContent=tr('Foto rotada 90°. Toca "Re-escanear" si deseas leer los datos de nuevo.','Photo rotated 90°. Tap "Re-scan" to read details again.');
   }catch(_){}
   if(prev)setTimeout(()=>prev.classList.remove('spin'),220);
 }
@@ -1875,7 +2078,7 @@ async function toggleReceiptEnhance(){
     const enhancedUrl=c.toDataURL('image/jpeg',0.82);
     setEditorPhoto(enhancedUrl,false);
     const pt=$('#pt');
-    if(pt)pt.textContent=tr('Modo recibo legible activado (alto contraste).','Legible receipt mode enabled (high contrast).');
+    if(pt)pt.textContent=tr('Modo legible activado (alto contraste).','Legible mode enabled (high contrast).');
   }catch(_){}
 }
 
@@ -1883,7 +2086,7 @@ async function rescanCurrentImg(){
   if(!img)return;
   sfx('chip');
   const pt=$('#pt');
-  if(pt)pt.textContent=tr('Re-escaneando recibo…','Re-scanning receipt…');
+  if(pt)pt.textContent=tr('Re-escaneando imagen…','Re-scanning image…');
   try{
     if(!window.Tesseract)throw 0;
     const {data:{text}}=await Tesseract.recognize(img,'eng');
@@ -1898,8 +2101,8 @@ async function rescanCurrentImg(){
     if(amt)$('#a').value=amt.toFixed(2);
     sfx('scan');
     if(pt)pt.textContent=tr(
-      `Escaneado: ${name||'tienda no detectada'}, ${amt?fmtCur(amt,recCur):'monto no detectado'}.`,
-      `Scanned: ${name||'store not found'}, ${amt?fmtCur(amt,recCur):'no total found'}.`
+      `Escaneado: ${name||'no detectado'}, ${amt?fmtCur(amt,recCur):'monto no detectado'}.`,
+      `Scanned: ${name||'not found'}, ${amt?fmtCur(amt,recCur):'no total found'}.`
     );
   }catch(_){
     if(pt)pt.textContent=tr('No se pudo leer texto automático. Verifica los campos manualmente.','Could not read text automatically. Check fields manually.');
@@ -1912,16 +2115,17 @@ function removeReceiptImg(){
   const box=$('#scanBox'),th=$('#th');
   if(th)th.src='';
   if(box)box.classList.remove('show');
-  toast(tr('Foto quitada del recibo','Photo removed from receipt'));
+  toast(tr('Foto quitada','Photo removed'));
 }
 
-/* ---- Crear o Editar Recibo ---- */
+/* ---- Crear o Editar Movimiento (Gasto o Ingreso) ---- */
 async function openReceiptForm(editId=null){
   if(!hasGoogleAccount())return showOnboarding();
   const existing=editId?R.find(x=>x.id==editId):null;
 
   img='';rawImg='';imgEnhanced=false;imgRemoved=false;
-  cat=existing?existing.category:'Groceries';
+  recType=existing?rType(existing):'expense';
+  cat=existing?existing.category:(recType==='income'?'Salary':'Groceries');
   recCur=existing?rCur(existing):(mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur);
   payMethod=existing?(existing.pay||'cash'):'cash';
   isWar=existing?Boolean(existing.war):false;
@@ -1940,20 +2144,25 @@ async function openReceiptForm(editId=null){
       </div>`
     :`<div class="cur-locked">${recCur==='USD'?'$ USD':'C$ NIO'}</div>`;
 
-  const allCats=getAllCats();
-  const catButtons=Object.keys(allCats).map(k=>{
+  const cats=getCatsForType(recType);
+  const catButtons=Object.keys(cats).map(k=>{
     const ci=catInfo(k);
     return `<button type="button" data-k="${esc(k)}" class="${k==cat?'on':''}"><span>${ci.emoji}</span>${esc(ci.label)}</button>`;
   }).join('')+`<button type="button" data-k="__new__"><span>➕</span>${tr('Nueva','New')}</button>`;
 
-  open_(`<h3>${existing?tr('Editar recibo','Edit receipt'):tr('Nuevo recibo','New receipt')}</h3>
+  open_(`<h3>${existing?tr('Editar movimiento','Edit transaction'):tr('Nuevo movimiento','New transaction')}</h3>
+  <div class="type-sw">
+    <button type="button" id="rtExp" class="${recType==='expense'?'on-exp':''}" onclick="setRecType('expense',${existing?existing.id:'null'})">▼ ${tr('Gasto','Expense')}</button>
+    <button type="button" id="rtInc" class="${recType==='income'?'on-inc':''}" onclick="setRecType('income',${existing?existing.id:'null'})">▲ ${tr('Ingreso','Income')}</button>
+  </div>
+
   <div class="cap-grid">
     <label class="cap-btn cam">
       📷 ${existing?tr('Nueva foto','New photo'):tr('Cámara','Camera')}
       <input type="file" accept="image/*" capture="environment" onchange="pick(event)">
     </label>
     <label class="cap-btn">
-      🖼️ ${tr('Galería','Gallery')}
+      🖼️ ${tr('Galería / Captura','Gallery / Screenshot')}
       <input type="file" accept="image/*" onchange="pick(event)">
     </label>
   </div>
@@ -1961,7 +2170,7 @@ async function openReceiptForm(editId=null){
   <div class="cam-box" id="camBox">
     <video id="camVid" autoplay playsinline muted></video>
     <div class="cam-bar">
-      <button type="button" class="cam-snap" onclick="snapCam()">📸 ${tr('Capturar recibo','Capture receipt')}</button>
+      <button type="button" class="cam-snap" onclick="snapCam()">📸 ${tr('Capturar','Capture')}</button>
       <button type="button" class="cam-cancel" onclick="stopCam()">${tr('Cancelar','Cancel')}</button>
     </div>
   </div>
@@ -1973,16 +2182,16 @@ async function openReceiptForm(editId=null){
       <button type="button" onclick="rescanCurrentImg()">🔍 ${tr('Re-escanear','Re-scan')}</button>
       <button type="button" class="rm" onclick="removeReceiptImg()">✕ ${tr('Quitar','Remove')}</button>
     </div>
-    <span id="pt">${needsCloudEditFetch?'☁️ '+tr('Cargando foto desde Google Drive para editar…','Loading photo from Google Drive to edit…'):existingThumb?tr('Foto adjunta: puedes rotarla, mejorar contraste o reemplazarla.','Photo attached: rotate, enhance contrast, or replace it.'):tr('Leyendo recibo…','Reading receipt…')}</span>
+    <span id="pt">${needsCloudEditFetch?'☁️ '+tr('Cargando foto desde Google Drive…','Loading photo from Google Drive…'):existingThumb?tr('Imagen adjunta: puedes rotarla, mejorar contraste o quitarla.','Image attached: rotate, enhance contrast, or remove it.'):tr('Leyendo comprobante…','Reading image…')}</span>
   </div>
   <div class="amt-row">
-    <input class="amount" id="a" type="number" inputmode="decimal" step="0.01" value="${existing?existing.amount:''}" placeholder="${recCur==='USD'?'$':'C$'}0.00">
+    <input class="amount ${recType==='income'?'inc-amt':''}" id="a" type="number" inputmode="decimal" step="0.01" value="${existing?existing.amount:''}" placeholder="${recCur==='USD'?'$':'C$'}0.00">
     ${curControl}
   </div>
-  <div class="f"><label>${tr('Comercio / Tienda','Store')}</label><input id="m" value="${existing?esc(existing.merchant):''}" placeholder="La Colonia, Walmart, Puma"></div>
+  <div class="f"><label id="mLbl">${recType==='income'?tr('Fuente / Pagador','Source / Payer'):tr('Comercio / Tienda','Store')}</label><input id="m" value="${existing?esc(existing.merchant):''}" placeholder="${recType==='income'?tr('Ej. Salario, Cliente, Venta','e.g. Salary, Client, Sale'):'La Colonia, Walmart, Puma'}"></div>
   <div class="f"><label>${tr('Fecha','Date')}</label><input id="d" type="date" value="${existing?existing.date:today()}"></div>
   <div class="f"><label>${tr('Categoría','Category')}</label><div class="cats" id="cs">${catButtons}</div></div>
-  <div class="f"><label>${tr('Método de pago','Payment method')}</label>
+  <div class="f"><label>${tr('Cuenta / Método','Account / Method')}</label>
     <div class="pay-grid" id="paySw">
       ${Object.keys(PAY_METHODS).map(k=>{
         const pi=payInfo(k);
@@ -1990,15 +2199,17 @@ async function openReceiptForm(editId=null){
       }).join('')}
     </div>
   </div>
-  <div class="f"><label>${tr('Etiquetas especiales (opcional)','Smart tags (optional)')}</label>
-    <div class="tag-toggles">
-      <button type="button" id="tg_war" class="tag-pill ${isWar?'on':''}" onclick="toggleSmartTag('war')">🛡️ ${tr('Garantía','Warranty')}</button>
-      <button type="button" id="tg_reimb" class="tag-pill ${isReimb?'on':''}" onclick="toggleSmartTag('reimb')">💸 ${tr('Reembolsable','Reimbursable')}</button>
-      <button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Gasto fijo mensual','Monthly recurring')}</button>
+  <div class="f"><label>${tr('Opciones rápidas','Quick options')}</label>
+    <div class="tag-toggles" id="smartTagsBox">
+      ${recType==='income'
+        ?`<button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Ingreso fijo mensual','Monthly recurring income')}</button>`
+        :`<button type="button" id="tg_war" class="tag-pill ${isWar?'on':''}" onclick="toggleSmartTag('war')">🛡️ ${tr('Garantía','Warranty')}</button>
+          <button type="button" id="tg_reimb" class="tag-pill ${isReimb?'on':''}" onclick="toggleSmartTag('reimb')">💸 ${tr('Reembolsable','Reimbursable')}</button>
+          <button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Gasto fijo mensual','Monthly recurring')}</button>`}
     </div>
   </div>
-  <div class="f"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${existing?esc(existing.notes||''):''}" placeholder="${tr('¿Para qué fue este gasto?','What was it for?')}"></div>
-  <div class="save-bar"><button class="btn" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${existing?tr('Guardar cambios','Save changes'):tr('Guardar recibo','Save receipt')}</button></div>`);
+  <div class="f"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${existing?esc(existing.notes||''):''}" placeholder="${tr('Detalle adicional…','Additional detail…')}"></div>
+  <div class="save-bar"><button class="btn ${recType==='income'?'inc-btn':''}" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${existing?tr('Guardar cambios','Save changes'):(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'))}</button></div>`);
 
   $('#cs').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -2019,7 +2230,7 @@ async function openReceiptForm(editId=null){
       if(pt)pt.textContent=tr('Foto cargada desde Drive: ya puedes editarla o reemplazarla.','Photo loaded from Drive: you can edit or replace it now.');
     }else if(!imgRemoved){
       const pt=$('#pt');
-      if(pt)pt.textContent=tr('No se pudo cargar la miniatura de Drive (revisa tu conexión) o sube una nueva foto arriba.','Could not load Drive preview (check connection) or upload a new photo above.');
+      if(pt)pt.textContent=tr('No se pudo cargar la miniatura de Drive o sube una nueva foto arriba.','Could not load Drive preview or upload a new photo above.');
     }
   }
 }
@@ -2088,7 +2299,7 @@ async function processSource(src,w,h,onDone){
     const x=c.getContext('2d');x.filter='contrast(1.35) grayscale(1)';x.drawImage(src,0,0,w,hh,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.9)};
   const ocr=mk(1600,1);
   setEditorPhoto(mk(1200,0),true);
-  $('#pt').textContent=tr('Leyendo recibo…','Reading receipt…');
+  $('#pt').textContent=tr('Leyendo imagen…','Reading image…');
   try{
     if(!window.Tesseract)throw 0;
     const {data:{text}}=await Tesseract.recognize(ocr,'eng');
@@ -2104,8 +2315,8 @@ async function processSource(src,w,h,onDone){
     if(amt&&!$('#a').value)$('#a').value=amt.toFixed(2);
     sfx('scan');
     $('#pt').textContent=tr(
-      `Escaneado: ${name||'tienda no detectada'}, ${amt?fmtCur(amt,recCur):'monto no detectado'}. Verifica los datos.`,
-      `Scanned: ${name||'store not found'}, ${amt?fmtCur(amt,recCur):'no total found'}. Check the details.`
+      `Escaneado: ${name||'no detectado'}, ${amt?fmtCur(amt,recCur):'monto no detectado'}. Verifica los datos.`,
+      `Scanned: ${name||'not found'}, ${amt?fmtCur(amt,recCur):'no total found'}. Check the details.`
     );
   }catch(err){$('#pt').textContent=tr('Foto adjunta. Completa los datos manualmente.','Photo attached. Enter the details manually.')}
   if(onDone)onDone();
@@ -2123,11 +2334,12 @@ function pick(e){
 async function saveR(editId=null){
   if(!hasGoogleAccount())return showOnboarding();
   const amount=parseFloat($('#a').value),merchant=$('#m').value.trim(),date=$('#d').value,notes=$('#n').value.trim();
-  if(!amount||amount<=0){sfx('delete');return alert(tr('Ingresa el monto del recibo.','Enter the amount on the receipt.'));}
-  if(!merchant){sfx('delete');return alert(tr('Ingresa el nombre del comercio.','Enter the store name.'));}
+  if(!amount||amount<=0){sfx('delete');return alert(tr('Ingresa el monto.','Enter the amount.'));}
+  if(!merchant){sfx('delete');return alert(tr('Ingresa el nombre del comercio o fuente.','Enter the store or source name.'));}
   const saveCurrency=mode==='USD'?'USD':mode==='NIO'?'NIO':recCur;
   const btn=$('#saveBtn');btn.disabled=true;btn.textContent=tr('Guardando…','Saving…');
   const capturedImg=img;
+  const isInc=recType==='income';
   let oldDriveId='';
 
   let rec;
@@ -2136,14 +2348,15 @@ async function saveR(editId=null){
     if(!rec){btn.disabled=false;return;}
     oldDriveId=rec.driveFileId||'';
     rec.updatedAt=Date.now();
+    rec.type=recType;
     rec.amount=amount;
     rec.currency=saveCurrency;
     rec.date=date;
     rec.merchant=merchant;
     rec.category=cat;
     rec.pay=payMethod;
-    rec.war=isWar;
-    rec.reimb=isReimb;
+    rec.war=!isInc&&isWar;
+    rec.reimb=!isInc&&isReimb;
     rec.rec=isRec;
     rec.notes=notes;
     if(imgRemoved&&!capturedImg){
@@ -2151,7 +2364,7 @@ async function saveR(editId=null){
       rec.hasImg=false;
       rec.driveFileId='';
       rec.driveLink='';
-      if(oldDriveId)deleteDriveFile(oldDriveId);
+      if(oldDriveId&&await ensureValidToken(2500))await deleteDriveFile(oldDriveId);
       oldDriveId='';
     }else if(capturedImg){
       await ip(rec.id,capturedImg);
@@ -2165,14 +2378,15 @@ async function saveR(editId=null){
     rec={
       id:Date.now(),
       updatedAt:Date.now(),
+      type:recType,
       amount,
       currency:saveCurrency,
       date,
       merchant,
       category:cat,
       pay:payMethod,
-      war:isWar,
-      reimb:isReimb,
+      war:!isInc&&isWar,
+      reimb:!isInc&&isReimb,
       rec:isRec,
       notes,
       hasImg:!!capturedImg,
@@ -2181,25 +2395,11 @@ async function saveR(editId=null){
     };
     if(capturedImg)await ip(rec.id,capturedImg);
     R.unshift(rec);
-    if(!store()){R.shift();ip(rec.id);btn.disabled=false;btn.textContent=tr('Guardar recibo','Save receipt');return}
+    if(!store()){R.shift();ip(rec.id);btn.disabled=false;btn.textContent=tr('Guardar','Save');return}
   }
 
-  if(!hasValidToken()&&tokenClient){
-    btn.textContent=tr('Conectando con Drive…','Connecting to Drive…');
-    await new Promise(resolve=>{
-      const timer=setTimeout(resolve,4000);
-      const prevCb=tokenClient.callback;
-      tokenClient.callback=async r=>{
-        clearTimeout(timer);
-        tokenClient.callback=prevCb;
-        if(r&&r.access_token)saveDriveToken(r);
-        resolve();
-      };
-      try{tokenClient.requestAccessToken({prompt:'',login_hint:user.email});}catch(_){clearTimeout(timer);resolve();}
-    });
-  }
-  if(hasValidToken()){
-    btn.textContent=tr('Guardando en Drive…','Saving to Drive…');
+  btn.textContent=tr('Sincronizando…','Syncing…');
+  if(await ensureValidToken(3500)){
     const folderId=await ensureVaultFolder();
     if(folderId&&capturedImg){
       const up=await uploadReceiptPhotoToDrive(rec,capturedImg,folderId);
@@ -2210,24 +2410,25 @@ async function saveR(editId=null){
         await ip(rec.id,undefined);
         rec.hasImg=false;
         store();
-        if(oldDriveId&&oldDriveId!==up.id)deleteDriveFile(oldDriveId);
+        if(oldDriveId&&oldDriveId!==up.id)await deleteDriveFile(oldDriveId);
       }
     }
     await syncWithDrive();
   }
 
-  sfx('save');
+  sfx(isInc?'income':'save');
   mo=new Date(date+'T00:00');mo.setDate(1);close_(true);go('home');
   toast(editId
-    ?tr('Recibo actualizado','Receipt updated')
-    :(rec.driveFileId?tr('Guardado en Drive (caché limpia)','Saved to Drive (cache cleared)'):tr('Recibo guardado','Receipt saved'))
+    ?tr('Movimiento actualizado','Transaction updated')
+    :(isInc?tr('Ingreso guardado','Income saved'):tr('Gasto guardado','Expense saved'))
   );
-  if(!editId)notify();
+  if(!editId&&!isInc)notify();
 }
 
 async function detail(id){
   if(!hasGoogleAccount())return showOnboarding();
   const r=R.find(x=>x.id==id);if(!r)return;
+  const isInc=rType(r)==='income';
   const ci=catInfo(r.category);
   const pi=payInfo(r.pay);
   const rc=rCur(r),alt=rc==='USD'?'NIO':'USD';
@@ -2236,18 +2437,19 @@ async function detail(id){
   const needsCloudFetch=!im&&r.driveFileId;
 
   const tags=[];
-  if(r.war)tags.push('🛡️ '+tr('Garantía','Warranty'));
-  if(r.reimb)tags.push('💸 '+tr('Reembolsable','Reimbursable'));
+  tags.push(isInc?'▲ '+tr('Ingreso','Income'):'▼ '+tr('Gasto','Expense'));
+  if(!isInc&&r.war)tags.push('🛡️ '+tr('Garantía','Warranty'));
+  if(!isInc&&r.reimb)tags.push('💸 '+tr('Reembolsable','Reimbursable'));
   if(r.rec)tags.push('🔁 '+tr('Fijo mensual','Monthly recurring'));
 
   open_(`<div class="det"><h3>${esc(r.merchant)}</h3>
-  <div id="detImgBox">${im?`<img src="${im}" alt="Receipt photo">`:needsCloudFetch?`<div style="background:var(--sf2);border-radius:14px;padding:24px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">☁️ ${tr('Cargando foto desde Google Drive…','Loading photo from Google Drive…')}</div>`:''}</div>
-  <div class="kv"><span>${tr('Monto','Amount')} (${rc})</span><b>${fmtCur(r.amount,rc)}</b></div>
+  <div id="detImgBox">${im?`<img src="${im}" alt="Photo">`:needsCloudFetch?`<div style="background:var(--sf2);border-radius:14px;padding:24px;text-align:center;color:var(--mu);font-size:13px;margin-bottom:14px">☁️ ${tr('Cargando foto desde Google Drive…','Loading photo from Google Drive…')}</div>`:''}</div>
+  <div class="kv"><span>${tr('Monto','Amount')} (${rc})</span><b style="color:${isInc?'var(--good)':'inherit'}">${isInc?'+':''}${fmtCur(r.amount,rc)}</b></div>
   ${mode==='COMBO'?`<div class="kv"><span>${tr('Equivalente','Equivalent')} (${alt})</span><b>≈ ${fmtCur(eqVal,alt)}</b></div>`:''}
   <div class="kv"><span>${tr('Fecha','Date')}</span><b>${fd(r.date,{weekday:'short',month:'long',day:'numeric',year:'numeric'})}</b></div>
   <div class="kv"><span>${tr('Categoría','Category')}</span><b>${ci.emoji} ${esc(ci.label)}</b></div>
-  <div class="kv"><span>${tr('Método de pago','Payment method')}</span><b>${pi.emoji} ${pi.label}</b></div>
-  ${tags.length?`<div class="kv"><span>${tr('Etiquetas','Tags')}</span><b>${tags.join(' · ')}</b></div>`:''}
+  <div class="kv"><span>${tr('Cuenta / Método','Account / Method')}</span><b>${pi.emoji} ${pi.label}</b></div>
+  <div class="kv"><span>${tr('Tipo / Etiquetas','Type / Tags')}</span><b>${tags.join(' · ')}</b></div>
   ${r.driveFileId?`<div class="kv"><span>${tr('Respaldo','Backup')}</span><b style="color:var(--good)">☁️ ${tr('Permanente en Drive','Saved in Drive')}</b></div>`:''}
   ${r.notes?`<div class="kv"><span>${tr('Nota','Note')}</span><b>${esc(r.notes)}</b></div>`:''}
   ${r.driveLink?`<a class="btn ghost" href="${esc(r.driveLink)}" target="_blank" rel="noopener">📂 ${tr('Ver imagen original en Drive','View original image in Drive')}</a>`:''}
@@ -2255,14 +2457,14 @@ async function detail(id){
     <button class="btn ghost" onclick="openReceiptForm(${r.id})">✏️ ${tr('Editar','Edit')}</button>
     <button class="btn" onclick="shareR(${r.id})">📤 ${tr('Compartir','Share')}</button>
   </div>
-  <button class="btn danger" onclick="del(${r.id})">🗑️ ${tr('Eliminar recibo','Delete receipt')}</button></div>`);
+  <button class="btn danger" onclick="del(${r.id})">🗑️ ${tr('Eliminar','Delete')}</button></div>`);
 
   if(needsCloudFetch){
     const cloudIm=await fetchPhotoFromDrive(r.driveFileId);
     const box=$('#detImgBox');
     if(box){
       if(cloudIm){
-        box.innerHTML=`<img src="${cloudIm}" alt="Receipt photo">`;
+        box.innerHTML=`<img src="${cloudIm}" alt="Photo">`;
         await ip(r.id,cloudIm);
         r.hasImg=true;
         store();
@@ -2279,7 +2481,7 @@ async function shareR(id){
   sfx('toggle');
   const r=R.find(x=>x.id==id);if(!r)return;
   const rc=rCur(r),ci=catInfo(r.category),pi=payInfo(r.pay);
-  const t=`${tr('Recibo','Receipt')}: ${r.merchant}\n${tr('Fecha','Date')}: ${r.date}\n${tr('Categoría','Category')}: ${ci.label}\n${tr('Pago','Payment')}: ${pi.label}\nTotal: ${fmtCur(r.amount,rc)} (${rc})${r.notes?'\n'+tr('Nota','Note')+': '+r.notes:''}`,n=`${r.date} - ${r.merchant} - ${fmtCur(r.amount,rc)}.jpg`;
+  const t=`${rType(r)==='income'?tr('Ingreso','Income'):tr('Recibo','Receipt')}: ${r.merchant}\n${tr('Fecha','Date')}: ${r.date}\n${tr('Categoría','Category')}: ${ci.label}\n${tr('Cuenta','Account')}: ${pi.label}\nTotal: ${fmtCur(r.amount,rc)} (${rc})${r.notes?'\n'+tr('Nota','Note')+': '+r.notes:''}`,n=`${r.date} - ${r.merchant} - ${fmtCur(r.amount,rc)}.jpg`;
   try{
     let im=r.hasImg?await ig(r.id):'';
     if(!im&&r.driveFileId)im=await fetchPhotoFromDrive(r.driveFileId);
@@ -2292,57 +2494,69 @@ async function shareR(id){
 
 async function del(id){
   if(!hasGoogleAccount())return showOnboarding();
-  if(!confirm(tr('¿Eliminar este recibo? Esta acción no se puede deshacer.','Delete this receipt? This can’t be undone.')))return;
+  if(!confirm(tr('¿Eliminar este registro? Esta acción no se puede deshacer.','Delete this record? This can’t be undone.')))return;
   sfx('delete');
-  const target=R.find(r=>r.id==id);
-  if(target&&target.driveFileId&&hasValidToken()){
-    deleteDriveFile(target.driveFileId);
+  const sid=String(id);
+  const target=R.find(r=>String(r.id)===sid);
+  deletedIds.push({id:sid,deletedAt:Date.now()});
+  R=R.filter(r=>String(r.id)!==sid);
+  await ip(id,undefined);
+  store();
+  close_(true);
+  render();
+  toast(tr('Eliminado — sincronizando con Drive…','Deleted — syncing with Drive…'));
+  if(await ensureValidToken(3500)){
+    if(target&&target.driveFileId)await deleteDriveFile(target.driveFileId);
+    await syncWithDrive();
   }
-  deletedIds.push({id:Number(id),deletedAt:Date.now()});
-  R=R.filter(r=>r.id!=id);ip(id);store();if(hasValidToken())syncWithDrive();close_(true);render();
-  toast(tr('Recibo eliminado','Receipt deleted'));
 }
 
 function csv(){
   if(!hasGoogleAccount())return showOnboarding();
   const tc=targetCur(),listRows=visibleR().slice().sort((a,b)=>a.date.localeCompare(b.date));
   const rows=mode==='COMBO'
-    ?[['Date','Store','Category','Payment','Warranty','Reimbursable','Recurring','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Drive Link','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.driveLink||'',r.notes||'']})]
-    :[['Date','Store','Category','Payment','Warranty','Reimbursable','Recurring','Currency','Amount','Drive Link','Note'],...listRows.map(r=>[r.date,r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rCur(r),r.amount.toFixed(2),r.driveLink||'',r.notes||''])];
+    ?[['Date','Type','Store/Source','Category','Account','Warranty','Reimbursable','Recurring','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Drive Link','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,rType(r)==='income'?'Income':'Expense',r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.driveLink||'',r.notes||'']})]
+    :[['Date','Type','Store/Source','Category','Account','Warranty','Reimbursable','Recurring','Currency','Amount','Drive Link','Note'],...listRows.map(r=>[r.date,rType(r)==='income'?'Income':'Expense',r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rCur(r),r.amount.toFixed(2),r.driveLink||'',r.notes||''])];
   const t=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='vault-receipts.csv';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='vault-movimientos.csv';a.click();
 }
 
 /* ---- animations ---- */
-function countUp(el,from,to){if(from==to){el.textContent=money(to);return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/750),e=1-Math.pow(1-p,3);el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function countUp(el,from,to,signed=false){
+  const fmt=v=>signed?moneySigned(v):money(v);
+  if(from==to){el.textContent=fmt(to);return}
+  const t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/750),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)
+}
 document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast"></div>');
 function toast(msg){const t=$('#toast');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#c8a14a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+esc(msg);t.classList.remove('show');void t.offsetWidth;t.classList.add('show');if(navigator.vibrate)navigator.vibrate(14)}
 
 /* ---- spending alerts ---- */
 let pd;
 const alertsOn=()=>hasGoogleAccount()&&localStorage.getItem('vault_n')=='1'&&'Notification' in window&&Notification.permission=='granted';
-function pushData(){if(window.caches&&hasGoogleAccount())pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:visibleR().filter(r=>!r.reimb).map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
+function pushData(){if(window.caches&&hasGoogleAccount())pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:visibleR().filter(r=>rType(r)==='expense'&&!r.reimb).map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
 async function notify(){
   if(!alertsOn()||!navigator.serviceWorker)return;
   try{pushData();await pd;const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.active)reg.active.postMessage('summary')}catch(e){}}
-async function alerts(){
+async function alerts(reopenProfile=false){
   if(!hasGoogleAccount())return showOnboarding();
   sfx('toggle');
   if(!('Notification' in window))return alert(tr('Este navegador no soporta notificaciones.','This browser does not support notifications.'));
   const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
   if(!reg)return alert(tr('Abre la app sobre HTTPS primero.','Open the app over https first. Alerts need the service worker.'));
-  if(alertsOn()){localStorage.setItem('vault_n','0');try{await reg.periodicSync.unregister('vault-summary')}catch(e){}return render()}
+  if(alertsOn()){localStorage.setItem('vault_n','0');try{await reg.periodicSync.unregister('vault-summary')}catch(e){}if(reopenProfile)accountSheet();return}
   if(await Notification.requestPermission()!=='granted')return alert(tr('Las notificaciones están bloqueadas en los ajustes del navegador.','Notifications are blocked. Allow them in Chrome under Site settings, then Notifications.'));
   localStorage.setItem('vault_n','1');
   try{await reg.periodicSync.register('vault-summary',{minInterval:864e5})}catch(e){}
-  render();notify();
+  if(reopenProfile)accountSheet();
+  notify();
 }
 
 /* ---- PDF report ---- */
 function pdfSheet(){
   if(!hasGoogleAccount())return showOnboarding();
   open_(`<h3>${tr('Reporte PDF','PDF report')}</h3><div class="f"><label>${tr('Período','Period')}</label><div class="seg" id="per" style="grid-template-columns:repeat(3,1fr)"><button class="on" data-p="month">${tr('Este mes','This month')}</button><button data-p="year">${tr('Este año','This year')}</button><button data-p="all">${tr('Todo','All time')}</button></div></div>
-  <label style="display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px"><input type="checkbox" id="pp">${tr('Incluir fotos de recibos','Include receipt photos')}</label>
+  <label style="display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px"><input type="checkbox" id="pp">${tr('Incluir fotos adjuntas','Include attached photos')}</label>
   <button class="btn" id="pgo" onclick="pdf()">${tr('Descargar PDF','Download PDF')}</button>`);
   $('#per').onclick=e=>{const b=e.target.closest('button');if(b){sfx('chip');document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x==b))}};
 }
@@ -2351,38 +2565,40 @@ async function pdf(){
   if(!window.jspdf||!window.jspdf.jsPDF)return alert(tr('La herramienta PDF aún está cargando. Inténtalo de nuevo.','The PDF tool is still loading. Check your connection and try again.'));
   const per=document.querySelector('#per .on').dataset.p,ph=$('#pp').checked,btn=$('#pgo');
   const rows=visibleR().filter(r=>per=='all'||(per=='year'?r.date.slice(0,4)==mo.getFullYear():r.date.slice(0,7)===key(mo))).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
-  if(!rows.length)return alert(tr('No hay recibos en ese período.','There are no receipts in that period.'));
+  if(!rows.length)return alert(tr('No hay movimientos en ese período.','There are no records in that period.'));
   btn.disabled=true;btn.textContent=tr('Generando PDF…','Building PDF…');
   try{
     const doc=new window.jspdf.jsPDF({unit:'pt',format:'letter'}),W=doc.internal.pageSize.getWidth(),Hh=doc.internal.pageSize.getHeight();
-    const label=per=='all'?tr('Todos los recibos','All receipts'):per=='year'?String(mo.getFullYear()):mo.toLocaleDateString(locale(),{month:'long',year:'numeric'});
-    const tc=targetCur(),nioTot=sumRaw(rows,'NIO'),usdTot=sumRaw(rows,'USD');
+    const label=per=='all'?tr('Historial completo','All time'):per=='year'?String(mo.getFullYear()):mo.toLocaleDateString(locale(),{month:'long',year:'numeric'});
+    const tc=targetCur();
+    const totInc=sumConv(rows.filter(r=>rType(r)==='income'));
+    const totExp=sumConv(rows.filter(r=>rType(r)==='expense'));
+    const totNet=totInc-totExp;
+
     doc.setFillColor(15,42,36);doc.rect(0,0,W,88,'F');doc.setFillColor(200,161,74);doc.rect(0,88,W,3,'F');
     doc.setTextColor(244,241,232);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Vault',40,42);
     doc.setFont('helvetica','normal');doc.setFontSize(10.5);
     doc.text(mode==='COMBO'?`Report: ${label} · ${tc} ($1 = C$${rate.toFixed(2)})`:`Report: ${label} (${tc})`,40,62);
-    if(mode==='COMBO'){
-      doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(`Breakdown: ${fmtCur(nioTot,'NIO')} + ${fmtCur(usdTot,'USD')}`,40,77);
-    }
-    doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(200,161,74);doc.text(money(sumConv(rows)),W-40,48,{align:'right'});
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(rows.length+' '+(rows.length>1?'receipts':'receipt'),W-40,65,{align:'right'});
+    doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(`Income: +${money(totInc)}  |  Expenses: -${money(totExp)}`,40,77);
+    doc.setFont('helvetica','bold');doc.setFontSize(19);doc.setTextColor(200,161,74);doc.text(`Net: ${moneySigned(totNet)}`,W-40,48,{align:'right'});
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(rows.length+' '+(rows.length>1?'items':'item'),W-40,65,{align:'right'});
+
     const by={};rows.forEach(r=>(by[r.date.slice(0,7)]=by[r.date.slice(0,7)]||[]).push(r));
     const body=[];
     Object.keys(by).forEach(m=>{
       body.push([{content:new Date(m+'-01T00:00').toLocaleDateString(locale(),{month:'long',year:'numeric'}),colSpan:5,styles:{fillColor:[232,239,236],fontStyle:'bold',textColor:[15,42,36]}}]);
       by[m].forEach(r=>{
-        const rc=rCur(r);
-        const extra=[payInfo(r.pay).label,r.war?'Warranty':'',r.reimb?'Reimbursable':'',r.notes||''].filter(Boolean).join(' · ');
-        body.push([fd(r.date,{month:'short',day:'numeric'}),r.merchant,catInfo(r.category).label,extra,fmtCur(r.amount,rc)]);
+        const rc=rCur(r),isInc=rType(r)==='income';
+        const extra=[isInc?'Income':'Expense',payInfo(r.pay).label,r.notes||''].filter(Boolean).join(' · ');
+        body.push([fd(r.date,{month:'short',day:'numeric'}),r.merchant,catInfo(r.category).label,extra,(isInc?'+':'-')+fmtCur(r.amount,rc)]);
       });
-      body.push([{content:'Month total ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold'}},{content:money(sumConv(by[m])),styles:{halign:'right',fontStyle:'bold'}}]);
+      const mNet=by[m].reduce((t,r)=>t+(rType(r)==='income'?1:-1)*toTarget(r.amount,rCur(r)),0);
+      body.push([{content:'Month net ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold'}},{content:moneySigned(mNet),styles:{halign:'right',fontStyle:'bold'}}]);
     });
-    body.push([{content:'GRAND TOTAL ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold',fillColor:[15,42,36],textColor:[244,241,232]}},{content:money(sumConv(rows)),styles:{halign:'right',fontStyle:'bold',fillColor:[15,42,36],textColor:[200,161,74]}}]);
+    body.push([{content:'NET BALANCE ('+tc+')',colSpan:4,styles:{halign:'right',fontStyle:'bold',fillColor:[15,42,36],textColor:[244,241,232]}},{content:moneySigned(totNet),styles:{halign:'right',fontStyle:'bold',fillColor:[15,42,36],textColor:[200,161,74]}}]);
     const st={fontSize:9,cellPadding:5,lineColor:[227,233,230],lineWidth:.5,textColor:[20,33,28]},hs={fillColor:[15,42,36],textColor:[244,241,232]};
-    doc.autoTable({startY:108,head:[['Date','Store','Category','Details','Amount']],body,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{0:{cellWidth:62},2:{cellWidth:72},4:{halign:'right',cellWidth:86}}});
-    const allCats=getAllCats();
-    const cs=Object.keys(allCats).map(k=>[catInfo(k).label,rows.filter(r=>r.category==k).length,sumConv(rows.filter(r=>r.category==k))]).filter(x=>x[1]).map(x=>[x[0],String(x[1]),money(x[2])]);
-    doc.autoTable({startY:doc.lastAutoTable.finalY+26,head:[['Category','Receipts','Total ('+tc+')']],body:cs,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{1:{halign:'right'},2:{halign:'right'}}});
+    doc.autoTable({startY:108,head:[['Date','Store / Source','Category','Details','Amount']],body,theme:'grid',styles:st,headStyles:hs,margin:{left:40,right:40},columnStyles:{0:{cellWidth:62},2:{cellWidth:76},4:{halign:'right',cellWidth:88}}});
+
     if(ph)for(const r of rows){
       let im=r.hasImg?await ig(r.id):'';
       if(!im&&r.driveFileId)im=await fetchPhotoFromDrive(r.driveFileId);
@@ -2436,7 +2652,6 @@ if(!hasGoogleAccount()||!onboarded){
 if(location.hash==='#privacy'||new URLSearchParams(location.search).get('privacy')==='1'){
   privacySheet();
 }
-/* move photos saved by the old version out of localStorage */
 (async()=>{if(!hasGoogleAccount())return;let n=0;for(const r of R)if(r.img){await ip(r.id,r.img);r.hasImg=true;delete r.img;n++}if(n){store();if(onboarded)render()}})();
 if(new URLSearchParams(location.search).get('new')==='1'&&hasGoogleAccount()&&onboarded)setTimeout(()=>openReceiptForm(null),400);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
