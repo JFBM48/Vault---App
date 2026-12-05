@@ -300,6 +300,39 @@ button:active{transform:scale(.94)}
 .inst-step:first-of-type{border-top:0}
 .inst-num{width:24px;height:24px;border-radius:50%;background:var(--deep);color:var(--brass);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
 .hide{display:none!important}
+
+/* ---- Polish v2 ---- */
+:root{--mu:#5a6963}
+.top{margin-bottom:10px}
+.usr-pill{padding:3px;max-width:none;width:40px;height:40px;justify-content:center}
+.usr-pill span{display:none}
+.usr-av{width:32px;height:32px;font-size:13px}
+.mrow{margin:0 0 14px;animation:fadeDown .5s var(--ease) both}
+.mrow .mo{width:100%;justify-content:space-between;padding:3px}
+.mrow .mo button{width:42px;height:42px;font-size:20px}
+.mrow .mo span{flex:1;font-size:14px;min-width:0;white-space:nowrap}
+.mrow .mo span::first-letter{text-transform:uppercase}
+.inst{position:relative;padding-right:40px}
+.inst-x{position:absolute;top:2px;right:2px;width:36px;height:36px;border-radius:50%;color:var(--mu);font-size:14px}
+.big-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 10px}
+.big-row .big{margin:0}
+.big-row .delta{font-size:12.5px}
+.pg-title{font-family:Georgia,serif;font-size:26px;letter-spacing:-.4px;margin:2px 4px 14px}
+.rate-pill{padding:8px 12px}
+.lang-sw button{padding:8px 13px}
+.chips button{padding:10px 14px}
+.frow{display:flex;gap:8px;margin-bottom:10px}
+.frow .search{flex:1;min-width:0;margin-bottom:0}
+.fbtn{flex:none;padding:0 15px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);font-size:13px;font-weight:650;color:var(--mu)}
+.fbtn.on{background:var(--deep);border-color:var(--deep);color:#f4f1e8}
+.cats{grid-template-columns:repeat(3,1fr)}
+.cats button{padding:12px 4px}
+.save-bar{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));z-index:3;margin:10px -18px calc(-24px - env(safe-area-inset-bottom));padding:14px 18px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,#f3f5f400)}
+.save-bar .btn{margin-top:0}
+.nav div>button{flex:1;width:auto;min-width:0;padding:2px 0}
+.nav .fab{color:var(--brass);position:relative;right:auto;bottom:auto;flex:none;width:58px;height:58px;margin:-26px 4px 0;padding:0;z-index:2;box-shadow:0 10px 22px #0f2a2455,0 0 0 5px var(--bg)}
+.nav .fab:hover{transform:translateY(-2px) scale(1.04)}
+.nav .fab:active{transform:scale(.9) rotate(90deg)}
 </style>
 </head>
 <body>
@@ -361,24 +394,25 @@ button:active{transform:scale(.94)}
     <div class="top">
       <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" fill="none"><path d="M16 14H37L50 67L63 14H84L57 86H43L16 14Z" fill="#c8a14a"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#0f2a24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 50L23 39L37 56L52 28L67 50L82 28L93 38" stroke="#c8a14a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Vault</div>
       <div class="top-r">
-        <button class="usr-pill" id="usrBtn" onclick="accountSheet()">
+        <button class="usr-pill" id="usrBtn" aria-label="Cuenta" onclick="accountSheet()">
           <div class="usr-av" id="usrAv">G</div>
           <span id="usrName">Google</span>
         </button>
-        <div class="mo"><button id="prev" aria-label="Previous month">‹</button><span id="ml"></span><button id="next" aria-label="Next month">›</button></div>
       </div>
     </div>
+    <div class="mrow"><div class="mo"><button id="prev" aria-label="Mes anterior">‹</button><span id="ml"></span><button id="next" aria-label="Mes siguiente">›</button></div></div>
     <div id="instSlot"></div>
     <main id="main"></main>
   </div>
 </div>
 
-<button class="fab hide" id="add" aria-label="Add receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <nav class="nav hide" id="bottomNav"><div id="nav">
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H15v-7H9v7H3z"/></svg><span id="navHomeLbl">Inicio</span></button>
   <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span id="navListLbl">Recibos</span></button>
+  <button class="fab hide" id="add" aria-label="Nuevo recibo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-v="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span id="navRepLbl">Reportes</span></button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="navSetLbl">Ajustes</span></button>
 </div></nav>
 
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
@@ -427,6 +461,7 @@ function updateNavLabels(){
   if($('#navHomeLbl'))$('#navHomeLbl').textContent=tr('Inicio','Home');
   if($('#navListLbl'))$('#navListLbl').textContent=tr('Recibos','Receipts');
   if($('#navRepLbl'))$('#navRepLbl').textContent=tr('Reportes','Reports');
+  if($('#navSetLbl'))$('#navSetLbl').textContent=tr('Ajustes','Settings');
 }
 
 function applyOnboardingLang(){
@@ -561,7 +596,7 @@ const kCats=()=>'vault_cats_'+acctKey();
 let R=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,vaultFolderId='',budget=0,income=0,customCats=[];
 let driveToken='',driveExp=0,tokenClient=null,syncStatus='';
 let view='home',mo=new Date(),q='',flt='All',tagFlt='all',img='',cat='Groceries',recCur='NIO',payMethod='cash',isRec=false,isWar=false,isReimb=false,scope='month',camStream=null,lastBig=0;
-mo.setDate(1);
+mo.setDate(1);let showF=false;
 
 function getAllCats(){
   const map={...BASE_CATS};
@@ -1240,13 +1275,16 @@ window.addEventListener('appinstalled',()=>{
   toast(tr('Vault instalado','Vault installed'));
 });
 
+const instDismissed=()=>Date.now()-Number(localStorage.getItem('vault_inst_x')||0)<12096e5;
+function dismissInst(){localStorage.setItem('vault_inst_x',String(Date.now()));renderInst();}
 function renderInst(){
   const slot=$('#instSlot');
   if(!slot)return;
-  if(isStandalone()||!hasGoogleAccount()){slot.innerHTML='';return;}
+  if(isStandalone()||!hasGoogleAccount()||instDismissed()){slot.innerHTML='';return;}
   slot.innerHTML=`<div class="inst">
     <div class="inst-txt"><b>${tr('Instalar Vault en tu teléfono','Install Vault on your phone')}</b><small>${tr('Acceso directo y uso sin conexión','Home screen shortcut & offline access')}</small></div>
     <button class="inst-go" onclick="triggerInstall()">📲 ${tr('Instalar','Install')}</button>
+    <button class="inst-x" aria-label="${tr('Cerrar','Close')}" onclick="dismissInst()">✕</button>
   </div>`;
 }
 
@@ -1332,7 +1370,7 @@ function item(r,idx=0){
     <div class="chip" style="background:${ci.color}1f">${ci.emoji}</div>
     <div class="grow">
       <b>${esc(r.merchant)}</b>
-      <small>${esc(ci.label)} · ${pi.emoji} ${pi.label} · ${rc}${photoBadge}</small>
+      <small>${esc(ci.label)} · ${pi.emoji} ${pi.label}${photoBadge}</small>
       ${badges.length?`<div class="badges">${badges.join('')}</div>`:''}
     </div>
     <div class="amt-col"><span class="amt">${fmtCur(r.amount,rc)}</span>${conv}</div>
@@ -1370,7 +1408,7 @@ function home(){
   const showMetaBox=budget>0||income>0;
 
   const metaBoxHtml=showMetaBox?`<div class="bud-box">
-    ${budget>0?`<div class="bud-row"><span>🎯 ${tr('Presupuesto','Budget')}: <b>${money(budget)}</b> (${rawPct}%)</span><span>${budRem>=0?tr('Quedan ','Left ')+'<b>'+money(budRem)+'</b>':tr('Excedido ','Over ')+'<b>'+money(Math.abs(budRem))+'</b>'}</span></div>
+    ${budget>0?`<div class="bud-row"><span>🎯 <b>${rawPct}%</b> ${tr('de','of')} ${money(budget)}</span><span>${budRem>=0?tr('Quedan ','Left ')+'<b>'+money(budRem)+'</b>':tr('Excedido ','Over ')+'<b>'+money(Math.abs(budRem))+'</b>'}</span></div>
     <div class="bud-track"><div class="bud-fill ${budClass}" style="width:${pct}%"></div></div>`:''}
     ${income>0?`<div class="inc-strip" style="${budget>0?'':'border-top:0;padding-top:0;margin-top:0'}"><span>💰 ${tr('Ingreso mensual','Monthly income')}: <b>${money(income)}</b></span><span>${tr('Saldo','Balance')}: <b class="${incRem>=0?'pos':'neg'}">${incRem>=0?'+':''}${money(incRem)}</b></span></div>`:''}
   </div>`:'';
@@ -1392,12 +1430,11 @@ function home(){
         ${mode==='COMBO'?`<button class="rate-pill" onclick="editRateSheet()">$1 = C$${rate.toFixed(2)} ✎</button>`:''}
       </div>
     </div>
-    <div class="big" data-val="${t}">${money(t)}</div>
+    <div class="big-row"><div class="big" data-val="${t}">${money(t)}</div>${d===null?'':`<span class="delta ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}% ${tr('vs mes ant.','vs last mo')}</span>`}</div>
     ${mode==='COMBO'?`<div class="dual-box"><span><b>${fmtCur(nioM,'NIO')}</b> ${tr('en Córdobas','in Córdobas')}</span><span class="dual-sep">+</span><span><b>${fmtCur(usdM,'USD')}</b> ${tr('en USD','in USD')}</span></div>`:''}
     ${metaBoxHtml}
     <div class="row">
       <span>${money(ytd)} ${tr('acumulado en','so far in')} ${mo.getFullYear()}${reimbTotal>0?` · 💸 +${money(reimbTotal)} ${tr('reembolsable','reimbursable')}`:''}</span>
-      ${d===null?'':`<span class="delta ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}% ${tr('vs mes ant.','vs last mo')}</span>`}
     </div>
   </div>
   ${pendingRecHtml}
@@ -1408,6 +1445,7 @@ function home(){
 
 function list(){
   const allCats=getAllCats();
+  const nF=(flt!=='All'?1:0)+(tagFlt!=='all'?1:0);
   const smartTags=[
     ['all',tr('Todos','All')],
     ['cash','💵 '+tr('Efectivo','Cash')],
@@ -1419,9 +1457,9 @@ function list(){
     ['rec','🔁 '+tr('Fijos','Recurring')]
   ];
   return `<div class="seg"><button class="${scope=='month'?'on':''}" onclick="scope='month';render()">${tr('Este mes','This month')}</button><button class="${scope=='all'?'on':''}" onclick="scope='all';render()">${tr('Todo el historial','All time')}</button></div>
-  <input class="search" id="q" placeholder="${tr('Buscar tienda o nota','Search store or note')}" value="${esc(q)}" oninput="q=this.value;draw()">
-  <div class="chips" style="margin-bottom:4px">${['All',...Object.keys(allCats)].map(k=>`<button class="${flt==k?'on':''}" onclick="flt='${k}';render()">${k=='All'?tr('Todas','All'):esc(catInfo(k).emoji+' '+catInfo(k).label)}</button>`).join('')}</div>
-  <div class="chips">${smartTags.map(([k,lbl])=>`<button class="${tagFlt==k?'on':''}" onclick="tagFlt='${k}';render()">${lbl}</button>`).join('')}</div>
+  <div class="frow"><input class="search" id="q" placeholder="${tr('Buscar tienda o nota','Search store or note')}" value="${esc(q)}" oninput="q=this.value;draw()"><button class="fbtn ${showF||nF?'on':''}" onclick="showF=!showF;render()">${tr('Filtros','Filters')}${nF?` (${nF})`:''}</button></div>
+  ${showF?`<div class="chips" style="margin-bottom:4px">${['All',...Object.keys(allCats)].map(k=>`<button class="${flt==k?'on':''}" onclick="flt='${k}';render()">${k=='All'?tr('Todas','All'):esc(catInfo(k).emoji+' '+catInfo(k).label)}</button>`).join('')}</div>
+  <div class="chips">${smartTags.map(([k,lbl])=>`<button class="${tagFlt==k?'on':''}" onclick="tagFlt='${k}';render()">${lbl}</button>`).join('')}</div>`:''}
   <div id="lst"></div>`;
 }
 
@@ -1459,7 +1497,13 @@ function rep(){
 
   return `<div class="sec"><h2>${tr('Últimos 6 meses','Last 6 months')} (${targetCur()})</h2><div class="bars">${ms.map((m,i)=>`<div class="${i==5?'cur':''}"><i style="height:${tot[i]/mx*100}%;--i:${i}"></i>${m.toLocaleDateString(locale(),{month:'short'})}</div>`).join('')}</div></div>
   <div class="sec"><h2>${tr('Por categoría','By category')}</h2>${by.length?by.map(([v,n],i)=>`<div class="cat"><div><span>${v.emoji} ${esc(v.label)}</span><b>${money(n)}</b></div><div class="track"><i style="width:${n/t*100}%;background:${v.color};--i:${i}"></i></div></div>`).join(''):`<div class="empty">${tr('Sin datos para este mes.','No data for this month.')}</div>`}</div>
+  <div class="sec"><h2>${tr('Exportar','Export')}</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">${tr('Descargar reporte PDF','Download PDF report')}</button><button class="btn ghost" onclick="csv()">${tr('Exportar recibos (CSV)','Export receipts (CSV)')}</button></div>`;
+}
 
+function settings(){
+  const curM=inM(mo).filter(r=>!r.reimb),t=sumConv(curM),on=alertsOn();
+  const nioM=sumRaw(curM,'NIO'),usdM=sumRaw(curM,'USD');
+  return `<div class="pg-title">${tr('Ajustes','Settings')}</div>
   <div class="sec"><h2>🎯 ${tr('Presupuesto e ingresos mensuales','Monthly budget & income')}</h2>
     <p style="font-size:13px;color:var(--mu);line-height:1.45;margin-bottom:10px">
       ${tr('Presupuesto:','Budget:')} <b>${budget>0?money(budget):tr('No definido','Not set')}</b> · ${tr('Ingreso:','Income:')} <b>${income>0?money(income):tr('No definido','Not set')}</b>
@@ -1490,17 +1534,18 @@ function rep(){
   </div>
 
   ${isStandalone()?'':`<div class="sec"><h2>${tr('Instalar app','Install app')}</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:10px">${tr('Instala Vault en la pantalla de inicio de tu teléfono para acceso rápido y uso sin conexión.','Install Vault on your phone\'s home screen for full-screen access and offline use.')}</p><button class="btn" style="margin-top:0" onclick="triggerInstall()">📲 ${tr('Instalar Vault en el teléfono','Install Vault on phone')}</button></div>`}
-  <div class="sec"><h2>${tr('Exportar','Export')}</h2><button class="btn" style="margin-top:0" onclick="pdfSheet()">${tr('Descargar reporte PDF','Download PDF report')}</button><button class="btn ghost" onclick="csv()">${tr('Exportar recibos (CSV)','Export receipts (CSV)')}</button></div>
   <div class="sec"><h2>${tr('Alertas de gasto','Spending alerts')}</h2><p style="font-size:13px;color:var(--mu);line-height:1.5;margin-bottom:12px">${tr('Un resumen de lo que has gastado esta semana, este mes y este año cada vez que guardas un recibo.','A summary of what you\'ve spent this week, this month and this year each time you save a receipt.')}</p><button class="btn ${on?'ghost':''}" style="margin-top:0" onclick="alerts()">${on?tr('Desactivar alertas','Turn alerts off'):tr('Activar alertas','Turn alerts on')}</button>${on?`<button class="btn ghost" onclick="notify()">${tr('Enviar alerta de prueba','Send a test alert')}</button>`:''}</div>`;
 }
 
 function render(){
   if(!hasGoogleAccount())return showOnboarding();
   updateNavLabels();
+  const mr=$('.mrow');if(mr)mr.style.display=view==='set'?'none':'';
+  const is=$('#instSlot');if(is)is.style.display=view==='set'?'none':'';
   $('#ml').textContent=mo.toLocaleDateString(locale(),{month:'long',year:'numeric'});
   $('#next').disabled=key(mo)>=key(new Date());
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
-  $('#main').innerHTML={home,list,rep}[view]();
+  $('#main').innerHTML={home,list,rep,set:settings}[view]();
   [...$('#main').children].forEach((c,i)=>c.style.setProperty('--i',i));
   const b=$('.big');if(b){const to=parseFloat(b.dataset.val||'0');countUp(b,lastBig,to);lastBig=to}
   if(view=='list')draw();
@@ -1612,7 +1657,7 @@ async function openReceiptForm(editId=null){
     </div>
   </div>
   <div class="f"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${existing?esc(existing.notes||''):''}" placeholder="${tr('¿Para qué fue este gasto?','What was it for?')}"></div>
-  <button class="btn" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${existing?tr('Guardar cambios','Save changes'):tr('Guardar recibo','Save receipt')}</button>`);
+  <div class="save-bar"><button class="btn" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${existing?tr('Guardar cambios','Save changes'):tr('Guardar recibo','Save receipt')}</button></div>`);
 
   $('#cs').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -2011,7 +2056,12 @@ if(location.hash==='#privacy'||new URLSearchParams(location.search).get('privacy
 }
 /* move photos saved by the old version out of localStorage */
 (async()=>{if(!hasGoogleAccount())return;let n=0;for(const r of R)if(r.img){await ip(r.id,r.img);r.hasImg=true;delete r.img;n++}if(n){store();if(onboarded)render()}})();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
+if(new URLSearchParams(location.search).get('new')==='1'&&hasGoogleAccount()&&onboarded)setTimeout(()=>openReceiptForm(null),400);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated'&&hadCtl)toast(tr('Nueva versión instalada. Reabre la app para verla.','New version installed. Reopen the app to see it.'))});
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
