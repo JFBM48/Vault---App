@@ -792,7 +792,7 @@ const kCats=()=>'vault_cats_'+acctKey();
 const kDeleted=()=>'vault_deleted_'+acctKey();
 const kSched=()=>'vault_sched_'+acctKey();
 
-let R=[],S=[],deletedIds=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,vaultFolderId='',budget=0,income=0,customCats=[];
+let R=[],S=[],deletedIds=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,rateSell=36.68,vaultFolderId='',budget=0,income=0,customCats=[];
 let driveToken='',driveExp=0,tokenClient=null,syncStatus='';
 let view='home',homeChart='expense',homeRecentFlt='all',mo=new Date();
 let expQ='',expFlt='All',expTag='all',expScope='month',showExpF=false;
@@ -838,7 +838,7 @@ function updateSyncDot(){
 
 function loadAccountState(){
   if(!hasGoogleAccount()){
-    R=[];S=[];deletedIds=[];onboarded=false;mode='NIO';baseCur='NIO';rate=36.68;vaultFolderId='';budget=0;income=0;customCats=[];
+    R=[];S=[];deletedIds=[];onboarded=false;mode='NIO';baseCur='NIO';rate=36.68;rateSell=36.68;vaultFolderId='';budget=0;income=0;customCats=[];
     recCur='NIO';driveToken='';driveExp=0;syncStatus='';lastBig=0;
     return;
   }
@@ -867,6 +867,7 @@ function loadAccountState(){
   mode=localStorage.getItem(kMode())||'NIO';
   baseCur=localStorage.getItem(kCur())||'NIO';
   rate=parseFloat(localStorage.getItem(kRate())||'36.68')||36.68;
+  rateSell=parseFloat(localStorage.getItem(kRate()+'_sell')||'')||rate;
   vaultFolderId=localStorage.getItem(kFolder())||'';
   budget=parseFloat(localStorage.getItem(kBudget())||'0')||0;
   income=parseFloat(localStorage.getItem(kIncome())||'0')||0;
@@ -940,7 +941,7 @@ const targetCur=()=>mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur;
 const toTarget=(amt,from)=>{
   const to=targetCur();
   if(from===to)return amt;
-  return from==='USD'?amt*rate:amt/rate;
+  return from==='USD'?amt*rate:amt/rateSell;
 };
 const money=n=>fmtCur(n,targetCur());
 const moneySigned=n=>fmtSigned(n,targetCur());
@@ -1294,7 +1295,7 @@ async function syncWithDrive(){
 async function pushJsonToDrive(fileId,folderId){
   if(!hasValidToken())return;
   const cleanReceipts=R.map(({hasImg,staleDriveId,...rest})=>rest);
-  const payload=JSON.stringify({owner:acctKey(),mode,baseCur,rate,budget,income,customCats,deletedIds,schedules:S,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
+  const payload=JSON.stringify({owner:acctKey(),mode,baseCur,rate,rateSell,budget,income,customCats,deletedIds,schedules:S,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
   const boundary='vault_json_boundary';
   const meta=JSON.stringify(fileId?{name:'vault-backup.json'}:{name:'vault-backup.json',parents:[folderId]});
   const body=new Blob([
@@ -1451,7 +1452,7 @@ function finishOnboarding(){
   const ri=$('#onbRate');
   if(ri){
     const v=parseFloat(ri.value);
-    if(v&&v>0){rate=v;localStorage.setItem(kRate(),String(rate));}
+    if(v&&v>0&&v!==rate){rate=rateSell=v;localStorage.setItem(kRate(),String(rate));localStorage.removeItem(kRate()+'_sell');}
   }
   localStorage.setItem(kMode(),mode);
   localStorage.setItem(kCur(),baseCur);
@@ -1522,7 +1523,7 @@ function accountSheet(){
       <button class="${mode==='COMBO'?'on':''}" onclick="setMode('COMBO',true)">${tr('Combinado','Combined')}</button>
     </div>
     ${mode==='COMBO'?`<div class="f" style="margin-top:8px"><label>${tr('Moneda base de cálculo','Base calculation currency')}</label><div class="seg" style="margin-bottom:0"><button class="${baseCur=='NIO'?'on':''}" onclick="setBaseCur('NIO',true)">Córdobas (C$)</button><button class="${baseCur=='USD'?'on':''}" onclick="setBaseCur('USD',true)">Dólares ($)</button></div></div>
-    <div class="f" style="margin-top:8px;margin-bottom:0"><label>${tr('Tasa de cambio (1 USD = C$)','Exchange rate (1 USD = C$)')}</label><div class="rate-row"><input id="repRate" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#repRate').value);accountSheet()">${tr('Guardar','Save')}</button></div></div>`:''}
+    <div style="margin-top:8px">${rateFields('rep')}<button type="button" class="btn ghost" style="margin-top:0" onclick="saveRate($('#repBuy').value,$('#repSell').value);accountSheet()">${tr('Guardar tasas','Save rates')}</button></div>`:''}
   </div>
 
   <div class="sec">
@@ -1661,25 +1662,29 @@ function setBaseCur(c,reopenProfile=false){
   if(reopenProfile)accountSheet();
 }
 
-function saveRate(val){
+function saveRate(buy,sell){
   if(!hasGoogleAccount())return showOnboarding();
-  const v=parseFloat(val);
-  if(!v||v<=0)return alert(tr('Ingresa una tasa de cambio válida (ej. 36.68).','Enter a valid exchange rate (e.g. 36.68).'));
-  rate=v;
+  const b=parseFloat(buy),v=parseFloat(sell);
+  if(!(b>0)||!(v>0))return alert(tr('Ingresa las dos tasas (ej. 36.65 y 37.15).','Enter both rates (e.g. 36.65 and 37.15).'));
+  rate=b;rateSell=v;
   localStorage.setItem(kRate(),String(rate));
+  localStorage.setItem(kRate()+'_sell',String(rateSell));
   lastBig=0;
   sfx('save');
-  toast(tr('Tasa actualizada: 1 USD = C$','Rate updated: 1 USD = C$')+rate.toFixed(2));
+  toast(tr('Tasas actualizadas','Rates updated')+`: ${rate.toFixed(2)} / ${rateSell.toFixed(2)}`);
   render();
+}
+function rateFields(id){
+  return `<div class="f"><label>${tr('Compra: tus $ a C$','Buy: your $ to C$')}</label><div class="rate-row"><input id="${id}Buy" type="number" inputmode="decimal" step="0.01" value="${rate}"></div></div>
+  <div class="f"><label>${tr('Venta: tus C$ a $','Sell: your C$ to $')}</label><div class="rate-row"><input id="${id}Sell" type="number" inputmode="decimal" step="0.01" value="${rateSell}"></div></div>`;
 }
 
 function editRateSheet(){
   if(!hasGoogleAccount())return showOnboarding();
   open_(`<h3>${tr('Tasa de cambio','Exchange rate')}</h3>
-  <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">${tr('Define cuántos Córdobas equivalen a 1 Dólar para combinar los montos.','Set how many Córdobas equal 1 US Dollar to combine totals.')}</p>
-  <div class="f"><label>${tr('1 USD equivale a (C$)','1 USD equals (C$)')}</label>
-    <div class="rate-row"><input id="rtIn" type="number" inputmode="decimal" step="0.01" value="${rate}"><button onclick="saveRate($('#rtIn').value);close_()">${tr('Guardar','Save')}</button></div>
-  </div>`);
+  <p style="font-size:13.5px;color:var(--mu);line-height:1.5;margin-bottom:14px">${tr('Copia las tasas de tu banco (por ejemplo, LAFISE). No se actualizan solas.','Copy your bank rates (for example, LAFISE). They do not update on their own.')}</p>
+  ${rateFields('rt')}
+  <button type="button" class="btn" onclick="saveRate($('#rtBuy').value,$('#rtSell').value);close_()">${tr('Guardar','Save')}</button>`);
 }
 
 /* ---- PWA Install prompt ---- */
@@ -2165,6 +2170,10 @@ function home(){
   const ytdExp=sumConv(yearRows.filter(r=>rType(r)==='expense'&&!r.reimb));
   const ytdNet=ytdInc-ytdExp;
 
+  const monthStart=mo.getFullYear()+'-'+String(mo.getMonth()+1).padStart(2,'0')+'-01';
+  const prevRows=visibleR().filter(r=>r.date<monthStart);
+  const carry=sumConv(prevRows.filter(r=>rType(r)==='income'))-sumConv(prevRows.filter(r=>rType(r)==='expense'&&!r.reimb));
+
   const nioExp=sumRaw(expM,'NIO'),usdExp=sumRaw(expM,'USD');
   const nioInc=sumRaw(incM,'NIO'),usdInc=sumRaw(incM,'USD');
 
@@ -2249,7 +2258,7 @@ function home(){
       <div class="hero-pills">
         <button class="rate-pill" onclick="sfx('sheet');schedulesSheet('all')">📅 ${S.length?S.length:''}</button>
         <button class="rate-pill" onclick="budgetIncomeSheet()">🎯 ${budget>0?tr('Tope','Limit'):tr('+ Tope','+ Limit')}</button>
-        ${mode==='COMBO'?`<button class="rate-pill" onclick="editRateSheet()">$1 = C$${rate.toFixed(2)}</button>`:''}
+        ${mode==='COMBO'?`<button class="rate-pill" onclick="editRateSheet()">$ ${rate.toFixed(2)} / ${rateSell.toFixed(2)}</button>`:''}
       </div>
     </div>
     <div class="big-row">
@@ -2270,6 +2279,7 @@ function home(){
 
     ${mode==='COMBO'?`<div class="dual-box"><span><b>C$:</b> +${fmtCur(nioInc,'NIO')} / -${fmtCur(nioExp,'NIO')}</span><span class="dual-sep">·</span><span><b>USD:</b> +${fmtCur(usdInc,'USD')} / -${fmtCur(usdExp,'USD')}</span></div>`:''}
     ${metaBoxHtml}
+    ${prevRows.length?`<div class="dual-box"><span>${tr('Saldo anterior','Carried over')}: <b>${moneySigned(carry)}</b></span><span class="dual-sep">·</span><span>${tr('Disponible','Available')}: <b>${moneySigned(carry+netBal)}</b></span></div>`:''}
     <div class="bc-foot">
       <span>${tr('Acumulado','YTD')} ${mo.getFullYear()}: <b>${moneySigned(ytdNet)}</b></span>
       ${reimbTotal>0?`<span>💸 <b>+${money(reimbTotal)}</b> ${tr('reemb.','reimb.')}</span>`:`<span>${targetCur()}</span>`}
@@ -3445,7 +3455,7 @@ async function detail(id){
   const ci=catInfo(r.category);
   const pi=payInfo(r.pay);
   const rc=rCur(r),alt=rc==='USD'?'NIO':'USD';
-  const eqVal=rc==='USD'?r.amount*rate:r.amount/rate;
+  const eqVal=rc==='USD'?r.amount*rate:r.amount/rateSell;
   let im=r.hasImg?await ig(r.id):'';
   const needsCloudFetch=!im&&r.driveFileId;
 
@@ -3530,7 +3540,7 @@ function csv(){
   if(!hasGoogleAccount())return showOnboarding();
   const tc=targetCur(),listRows=visibleR().slice().sort((a,b)=>a.date.localeCompare(b.date));
   const rows=mode==='COMBO'
-    ?[['Date','Type','Extra Income','Store/Source','Category','Account','Warranty','Reimbursable','Recurring','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Drive Link','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,rType(r)==='income'?'Income':'Expense',isExtraIncome(r)?'Yes':'No',r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),rate.toFixed(2),r.driveLink||'',r.notes||'']})]
+    ?[['Date','Type','Extra Income','Store/Source','Category','Account','Warranty','Reimbursable','Recurring','Currency','Original Amount','Converted ('+tc+')','Exchange Rate','Drive Link','Note'],...listRows.map(r=>{const rc=rCur(r);return[r.date,rType(r)==='income'?'Income':'Expense',isExtraIncome(r)?'Yes':'No',r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rc,r.amount.toFixed(2),toTarget(r.amount,rc).toFixed(2),(rc==='USD'?rate:rateSell).toFixed(2),r.driveLink||'',r.notes||'']})]
     :[['Date','Type','Extra Income','Store/Source','Category','Account','Warranty','Reimbursable','Recurring','Currency','Amount','Drive Link','Note'],...listRows.map(r=>[r.date,rType(r)==='income'?'Income':'Expense',isExtraIncome(r)?'Yes':'No',r.merchant,catInfo(r.category).label,payInfo(r.pay).label,r.war?'Yes':'No',r.reimb?'Yes':'No',r.rec?'Yes':'No',rCur(r),r.amount.toFixed(2),r.driveLink||'',r.notes||''])];
   const t=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='vault-movimientos.csv';a.click();
@@ -3549,7 +3559,7 @@ function toast(msg){const t=$('#toast');t.innerHTML='<svg viewBox="0 0 24 24" fi
 /* ---- Spending alerts ---- */
 let pd;
 const alertsOn=()=>hasGoogleAccount()&&localStorage.getItem('vault_n')=='1'&&'Notification' in window&&Notification.permission=='granted';
-function pushData(){if(window.caches&&hasGoogleAccount())pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rows:visibleR().filter(r=>rType(r)==='expense'&&!r.reimb).map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
+function pushData(){if(window.caches&&hasGoogleAccount())pd=caches.open('vault-data').then(c=>c.put('d',new Response(JSON.stringify({cur:targetCur(),rate,rateSell,rows:visibleR().filter(r=>rType(r)==='expense'&&!r.reimb).map(r=>[r.date,r.amount,rCur(r)])})))).catch(()=>{})}
 async function notify(){
   if(!alertsOn()||!navigator.serviceWorker)return;
   try{pushData();await pd;const reg=await navigator.serviceWorker.getRegistration();if(reg&&reg.active)reg.active.postMessage('summary')}catch(e){}}
@@ -3593,7 +3603,7 @@ async function pdf(){
     doc.setFillColor(8,28,23);doc.rect(0,0,W,88,'F');doc.setFillColor(197,157,69);doc.rect(0,88,W,3,'F');
     doc.setTextColor(244,241,232);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Vault',40,42);
     doc.setFont('helvetica','normal');doc.setFontSize(10.5);
-    doc.text(mode==='COMBO'?`Statement: ${label} · ${tc} ($1 = C$${rate.toFixed(2)})`:`Statement: ${label} (${tc})`,40,62);
+    doc.text(mode==='COMBO'?`Statement: ${label} · ${tc} (buy ${rate.toFixed(2)} / sell ${rateSell.toFixed(2)})`:`Statement: ${label} (${tc})`,40,62);
     doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(`Income: +${money(totInc)}  |  Expenses: -${money(totExp)}`,40,77);
     doc.setFont('helvetica','bold');doc.setFontSize(19);doc.setTextColor(197,157,69);doc.text(`Net: ${moneySigned(totNet)}`,W-40,48,{align:'right'});
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(157,179,170);doc.text(rows.length+' '+(rows.length>1?'items':'item'),W-40,65,{align:'right'});

@@ -1,4 +1,4 @@
-const C = 'vault-v23';
+const C = 'vault-v24';
 const mf = (n, cur) => (cur === 'USD' ? '$' : 'C$') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const CDN = /(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/;
 const LIBS = [
@@ -52,11 +52,12 @@ async function summary() {
   const rows = Array.isArray(payload) ? payload : (payload.rows || []);
   const cur = Array.isArray(payload) ? 'NIO' : (payload.cur || 'NIO');
   const rate = Number(payload.rate || 36.68);
+  const sell = Number(payload.rateSell || rate);
   const conv = x => {
     const amt = Number(x[1] || 0);
     const rc = x[2] || 'NIO';
     if (rc === cur) return amt;
-    return rc === 'USD' ? amt * rate : amt / rate;
+    return rc === 'USD' ? amt * rate : amt / sell;
   };
   const n = new Date(), p = x => String(x).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
