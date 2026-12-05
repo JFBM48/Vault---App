@@ -199,6 +199,41 @@ button:active{transform:scale(.96)}
 .vb-bar{height:6px;background:#ffffff1c;border-radius:999px;overflow:hidden;margin-top:10px;display:flex}
 .vb-bar i{display:block;height:100%}
 
+/* Scheduled Dates & Recurring Card */
+.sched-toggle-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);text-align:left;margin-bottom:11px}
+.sched-toggle-bar.on{border-color:var(--brass);background:var(--soft-tint)}
+.sched-toggle-bar b{display:block;font-size:13px;color:var(--ink)}
+.sched-toggle-bar small{display:block;font-size:11px;color:var(--mu);margin-top:1px}
+.sched-pill-state{font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;background:var(--sf2);color:var(--mu);white-space:nowrap;flex:none}
+.sched-toggle-bar.on .sched-pill-state{background:var(--deep);color:var(--brass)}
+.sched-box{display:none;background:var(--sf);border:1.5px solid var(--brass);border-radius:14px;padding:12px;margin-bottom:12px}
+.sched-box.show{display:block;animation:rise .25s var(--ease) both}
+.sched-modes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sf2);border-radius:9px;padding:3px;margin-bottom:10px}
+.sched-modes button{padding:6px 4px;border-radius:7px;font-size:11px;font-weight:700;color:var(--mu)}
+.sched-modes button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sched-date-add{display:flex;gap:7px;align-items:center;margin-bottom:8px}
+.sched-date-add input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:13.5px;color:var(--ink)}
+.sched-add-btn{padding:9px 12px;border-radius:10px;background:var(--deep);color:#f4f1e8;font-size:12px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--brass)}
+.sched-quick-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.sched-quick-row button{padding:5px 9px;border-radius:7px;background:var(--sf2);color:var(--ink);font-size:11px;font-weight:650}
+.sched-quick-row button:hover{background:var(--soft-tint)}
+.sched-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sched-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;background:var(--deep);color:#f4f1e8;font-size:11.5px;font-weight:700;border-bottom:2px solid var(--brass)}
+.sched-chip button{color:#e6c26a;font-size:12px;font-weight:800;padding:0 2px;line-height:1}
+.md-presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.md-presets button{padding:5px 9px;border-radius:7px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:11px;font-weight:700}
+.md-presets button.on{background:var(--deep);color:#f4f1e8;border-color:var(--brass)}
+.md-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:9px}
+.md-grid button{padding:7px 0;border-radius:8px;border:1px solid var(--ln);background:var(--bg);font-size:11.5px;font-weight:700;color:var(--mu)}
+.md-grid button.on{background:var(--deep);color:#f4f1e8;border-color:var(--brass)}
+.sched-auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--ln);margin-top:4px;font-size:12px}
+.sched-auto-row label{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--ink);cursor:pointer;margin:0}
+.sched-auto-row input[type="checkbox"]{width:17px;height:17px;accent-color:var(--deep);flex:none}
+.sched-due-tag{display:inline-block;font-size:10px;font-weight:800;padding:1.5px 6px;border-radius:5px;background:var(--brass-soft);color:#9a7420;margin-left:4px}
+html[data-theme="dark"] .sched-due-tag{color:#e6c26a}
+.sched-due-tag.overdue{background:var(--bad-soft);color:var(--bad)}
+.sched-due-tag.future{background:var(--soft-tint);color:var(--mu)}
+
 /* Recurring Pending Card */
 .rec-card{background:var(--sf);border:1px solid var(--ln);border-left:3.5px solid var(--brass);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--card-shadow)}
 .rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--mu)}
@@ -754,8 +789,9 @@ const kBudget=()=>'vault_budget_'+acctKey();
 const kIncome=()=>'vault_income_'+acctKey();
 const kCats=()=>'vault_cats_'+acctKey();
 const kDeleted=()=>'vault_deleted_'+acctKey();
+const kSched=()=>'vault_sched_'+acctKey();
 
-let R=[],deletedIds=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,vaultFolderId='',budget=0,income=0,customCats=[];
+let R=[],S=[],deletedIds=[],onboarded=false,mode='NIO',baseCur='NIO',rate=36.68,vaultFolderId='',budget=0,income=0,customCats=[];
 let driveToken='',driveExp=0,tokenClient=null,syncStatus='';
 let view='home',homeChart='expense',homeRecentFlt='all',mo=new Date();
 let expQ='',expFlt='All',expTag='all',expScope='month',showExpF=false;
@@ -801,7 +837,7 @@ function updateSyncDot(){
 
 function loadAccountState(){
   if(!hasGoogleAccount()){
-    R=[];deletedIds=[];onboarded=false;mode='NIO';baseCur='NIO';rate=36.68;vaultFolderId='';budget=0;income=0;customCats=[];
+    R=[];S=[];deletedIds=[];onboarded=false;mode='NIO';baseCur='NIO';rate=36.68;vaultFolderId='';budget=0;income=0;customCats=[];
     recCur='NIO';driveToken='';driveExp=0;syncStatus='';lastBig=0;
     return;
   }
@@ -819,6 +855,9 @@ function loadAccountState(){
   R=[];
   try{R=JSON.parse(localStorage.getItem(kRec())||'[]')}catch(e){R=[]}
   if(!Array.isArray(R))R=[];
+  S=[];
+  try{S=JSON.parse(localStorage.getItem(kSched())||'[]')}catch(e){S=[]}
+  if(!Array.isArray(S))S=[];
   deletedIds=[];
   try{deletedIds=JSON.parse(localStorage.getItem(kDeleted())||'[]')}catch(e){deletedIds=[]}
   if(!Array.isArray(deletedIds))deletedIds=[];
@@ -880,6 +919,7 @@ const store=()=>{
   if(!hasGoogleAccount())return false;
   try{
     localStorage.setItem(kRec(),JSON.stringify(R));
+    localStorage.setItem(kSched(),JSON.stringify(S));
     const cutoff=Date.now()-180*864e5;
     deletedIds=(deletedIds||[]).filter(d=>d&&d.id!==undefined&&Number(d.deletedAt)>cutoff);
     localStorage.setItem(kDeleted(),JSON.stringify(deletedIds));
@@ -1196,7 +1236,40 @@ async function syncWithDrive(){
                 R=[...map.values()].sort((a,b)=>Number(b.id)-Number(a.id));
               }
             }
+            if(Array.isArray(remote.schedules)){
+              const smap=new Map(S.map(x=>[String(x.id),x]));
+              let sChanged=false;
+              S=S.filter(s=>{
+                const dAt=delMap.get('sched_'+String(s.id));
+                const sTime=Number(s.updatedAt)||Number(s.id)||0;
+                if(dAt!==undefined&&dAt>=sTime){sChanged=true;return false;}
+                return true;
+              });
+              smap.clear();S.forEach(x=>smap.set(String(x.id),x));
+              remote.schedules.forEach(x=>{
+                if(!x||x.id===undefined)return;
+                const sid=String(x.id);
+                const xTime=Number(x.updatedAt)||Number(x.id)||0;
+                const dAt=delMap.get('sched_'+sid);
+                if(dAt!==undefined&&dAt>=xTime)return;
+                if(!smap.has(sid)){
+                  smap.set(sid,x);
+                  sChanged=true;
+                }else{
+                  const cur=smap.get(sid);
+                  const curTime=Number(cur.updatedAt)||Number(cur.id)||0;
+                  if(xTime>curTime){
+                    smap.set(sid,x);
+                    sChanged=true;
+                  }
+                }
+              });
+              if(sChanged){
+                S=[...smap.values()].sort((a,b)=>Number(b.id)-Number(a.id));
+              }
+            }
             store();
+            processScheduledItems(false);
           }
         }
       }
@@ -1220,7 +1293,7 @@ async function syncWithDrive(){
 async function pushJsonToDrive(fileId,folderId){
   if(!hasValidToken())return;
   const cleanReceipts=R.map(({hasImg,staleDriveId,...rest})=>rest);
-  const payload=JSON.stringify({owner:acctKey(),mode,baseCur,rate,budget,income,customCats,deletedIds,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
+  const payload=JSON.stringify({owner:acctKey(),mode,baseCur,rate,budget,income,customCats,deletedIds,schedules:S,receipts:cleanReceipts,updatedAt:new Date().toISOString()});
   const boundary='vault_json_boundary';
   const meta=JSON.stringify(fileId?{name:'vault-backup.json'}:{name:'vault-backup.json',parents:[folderId]});
   const body=new Blob([
@@ -1436,6 +1509,7 @@ function accountSheet(){
     <h2>🎯 ${tr('Presupuesto y categorías','Budget & categories')}</h2>
     <p style="font-size:12.5px;color:var(--mu);margin-bottom:8px">${tr('Tope mensual de gastos:','Monthly expense limit:')} <b>${budget>0?money(budget):tr('No definido','Not set')}</b></p>
     <button type="button" class="btn ghost" style="margin-top:0" onclick="budgetIncomeSheet()">🎯 ${tr('Configurar presupuesto mensual','Configure monthly budget')}</button>
+    <button type="button" class="btn ghost" onclick="schedulesSheet('all')">📅 ${tr('Ingresos y gastos programados','Scheduled income & expenses')} (${S.length})</button>
     <button type="button" class="btn ghost" onclick="catManagerSheet(false,null,'')">🏷️ ${tr('Categorías personalizadas','Custom categories')} (${customCats.length})</button>
   </div>
 
@@ -1657,6 +1731,282 @@ function installGuideSheet(){
   <button class="btn" onclick="close_()">${tr('Entendido','Got it')}</button>`);
 }
 
+/* ---- Motor de Programación de Fechas (Ingresos y Gastos Programados) ---- */
+let schedEnabled=false,schedMode='dates',schedDates=[],schedMonthDays=[15,30],schedStartDate='',schedEndDate='',schedAutoLog=true,editingSchedId=null;
+
+function addDaysToDateStr(dateStr,days){
+  const [y,m,d]=(dateStr||today()).split('-').map(Number);
+  const dt=new Date(y,(m||1)-1,(d||1)+days);
+  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+}
+
+function formatShortDate(dateStr){
+  if(!dateStr)return '';
+  return fd(dateStr,{month:'short',day:'numeric',year:'numeric'});
+}
+
+function relativeDateBadge(dateStr){
+  const t=today();
+  const d1=new Date(t+'T00:00:00'),d2=new Date(dateStr+'T00:00:00');
+  const diff=Math.round((d2-d1)/864e5);
+  if(diff===0)return{text:tr('Hoy','Today'),cls:''};
+  if(diff===1)return{text:tr('Mañana','Tomorrow'),cls:'future'};
+  if(diff===-1)return{text:tr('Ayer','Yesterday'),cls:'overdue'};
+  if(diff<-1)return{text:tr(`Hace ${Math.abs(diff)} días`,`${Math.abs(diff)}d ago`),cls:'overdue'};
+  return{text:tr(`En ${diff} días`,`In ${diff}d`),cls:'future'};
+}
+
+function getScheduleOccurrences(s,horizonDays=120){
+  if(!s)return[];
+  const logged=new Set(Array.isArray(s.loggedDates)?s.loggedDates:[]);
+  const skipped=new Set(Array.isArray(s.skippedDates)?s.skippedDates:[]);
+  const t=today();
+  const maxFuture=addDaysToDateStr(t,horizonDays);
+  const minPast=addDaysToDateStr(t,-365);
+  const out=[];
+
+  if(s.schedMode==='dates'){
+    const list=[...new Set(Array.isArray(s.dates)?s.dates:[])].filter(Boolean).sort();
+    for(const dt of list){
+      if(logged.has(dt)||skipped.has(dt))continue;
+      if(dt<=maxFuture)out.push({date:dt,isDue:dt<=t});
+    }
+    return out;
+  }
+
+  const startStr=(s.startDate&&s.startDate>=minPast)?s.startDate:(s.startDate||t);
+  const effectiveStart=startStr<minPast?minPast:startStr;
+  const endStr=(s.endDate&&s.endDate<maxFuture)?s.endDate:maxFuture;
+  if(effectiveStart>endStr)return out;
+
+  const daysList=s.schedMode==='monthly'
+    ?[Number((s.startDate||t).slice(8,10))||1]
+    :[...new Set((Array.isArray(s.monthDays)?s.monthDays:[]).map(Number).filter(n=>n>=1&&n<=31))].sort((a,b)=>a-b);
+  if(!daysList.length)return out;
+
+  const [sy,sm]=effectiveStart.split('-').map(Number);
+  const [ey,em]=endStr.split('-').map(Number);
+  let y=sy,m=sm-1;
+  let guard=0;
+  while((y<ey||(y===ey&&m<=em-1))&&guard<36){
+    guard++;
+    const lastDay=new Date(y,m+1,0).getDate();
+    const ym=y+'-'+String(m+1).padStart(2,'0');
+    const candidateDays=[...new Set(daysList.map(d=>Math.min(d,lastDay)))].sort((a,b)=>a-b);
+    for(const d of candidateDays){
+      const dt=ym+'-'+String(d).padStart(2,'0');
+      if(dt<effectiveStart||dt>endStr)continue;
+      if(logged.has(dt)||skipped.has(dt))continue;
+      out.push({date:dt,isDue:dt<=t});
+    }
+    m++;
+    if(m>11){m=0;y++;}
+  }
+  return out;
+}
+
+function processScheduledItems(showToast=true){
+  if(!hasGoogleAccount()||!Array.isArray(S)||!S.length)return 0;
+  let autoCount=0;
+  let changed=false;
+  const nowTs=Date.now();
+
+  for(const s of S){
+    if(!s||!s.autoLog)continue;
+    const occs=getScheduleOccurrences(s,0).filter(o=>o.isDue);
+    if(!occs.length)continue;
+    if(!Array.isArray(s.loggedDates))s.loggedDates=[];
+    for(const occ of occs){
+      if(s.loggedDates.includes(occ.date))continue;
+      const existsInR=R.some(r=>r.schedId===s.id&&r.date===occ.date);
+      if(!existsInR){
+        const isInc=s.type==='income';
+        R.unshift({
+          id:nowTs+autoCount+1,
+          updatedAt:nowTs+autoCount+1,
+          type:isInc?'income':'expense',
+          amount:Number(s.amount)||0,
+          currency:(s.currency==='USD'||s.currency==='NIO')?s.currency:'NIO',
+          date:occ.date,
+          merchant:s.merchant,
+          category:s.category,
+          pay:s.pay||'cash',
+          extra:isInc&&Boolean(s.extra),
+          war:!isInc&&Boolean(s.war),
+          reimb:!isInc&&Boolean(s.reimb),
+          rec:s.schedMode!=='dates',
+          schedId:s.id,
+          notes:s.notes||'',
+          hasImg:false,
+          driveFileId:'',
+          driveLink:''
+        });
+        autoCount++;
+      }
+      s.loggedDates.push(occ.date);
+      s.updatedAt=nowTs+autoCount+1;
+      changed=true;
+    }
+  }
+
+  if(changed){
+    R.sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
+    store();
+    if(autoCount>0&&showToast){
+      toast(tr(
+        `📅 ${autoCount} movimiento${autoCount>1?'s':''} programado${autoCount>1?'s':''} registrado${autoCount>1?'s':''}`,
+        `📅 ${autoCount} scheduled transaction${autoCount>1?'s':''} logged`
+      ));
+    }
+  }
+  return autoCount;
+}
+
+async function logScheduleOccurrence(schedId,dateStr,overrideAmt=null){
+  const s=S.find(x=>String(x.id)===String(schedId));
+  if(!s)return;
+  if(!Array.isArray(s.loggedDates))s.loggedDates=[];
+  const finalAmt=(overrideAmt&&overrideAmt>0)?overrideAmt:Number(s.amount)||0;
+  const isInc=s.type==='income';
+  const nowTs=Date.now();
+  const rec={
+    id:nowTs,
+    updatedAt:nowTs,
+    type:isInc?'income':'expense',
+    amount:finalAmt,
+    currency:(s.currency==='USD'||s.currency==='NIO')?s.currency:'NIO',
+    date:dateStr||today(),
+    merchant:s.merchant,
+    category:s.category,
+    pay:s.pay||'cash',
+    extra:isInc&&Boolean(s.extra),
+    war:!isInc&&Boolean(s.war),
+    reimb:!isInc&&Boolean(s.reimb),
+    rec:s.schedMode!=='dates',
+    schedId:s.id,
+    notes:s.notes||'',
+    hasImg:false,
+    driveFileId:'',
+    driveLink:''
+  };
+  R.unshift(rec);
+  if(!s.loggedDates.includes(dateStr))s.loggedDates.push(dateStr);
+  s.updatedAt=nowTs;
+  store();
+  sfx(isInc?'income':'save');
+  toast(isInc?tr('Ingreso programado registrado','Scheduled income logged'):tr('Gasto programado registrado','Scheduled expense logged'));
+  render();
+  if(await ensureValidToken(2500))syncWithDrive();
+}
+
+async function skipScheduleOccurrence(schedId,dateStr){
+  const s=S.find(x=>String(x.id)===String(schedId));
+  if(!s)return;
+  if(!Array.isArray(s.skippedDates))s.skippedDates=[];
+  if(!s.skippedDates.includes(dateStr))s.skippedDates.push(dateStr);
+  s.updatedAt=Date.now();
+  store();
+  sfx('close');
+  toast(tr('Fecha omitida','Date skipped'));
+  render();
+  if(await ensureValidToken(2500))syncWithDrive();
+}
+
+async function deleteSchedule(schedId,reopenManager=false,filterType='all'){
+  if(!confirm(tr('¿Eliminar esta programación? Los movimientos ya registrados se conservarán.','Delete this schedule? Already logged transactions will remain.')))return;
+  sfx('delete');
+  const sid=String(schedId);
+  deletedIds.push({id:'sched_'+sid,deletedAt:Date.now()});
+  S=S.filter(x=>String(x.id)!==sid);
+  store();
+  toast(tr('Programación eliminada','Schedule deleted'));
+  render();
+  if(reopenManager)schedulesSheet(filterType);
+  if(await ensureValidToken(2500))syncWithDrive();
+}
+
+function scheduleSummaryText(s){
+  if(s.schedMode==='dates'){
+    const ds=[...(s.dates||[])].sort();
+    if(!ds.length)return tr('Sin fechas','No dates');
+    if(ds.length<=2)return ds.map(formatShortDate).join(' · ');
+    return `${formatShortDate(ds[0])} · ${formatShortDate(ds[1])} (+${ds.length-2})`;
+  }
+  if(s.schedMode==='monthdays'){
+    const ds=(s.monthDays||[]).join(', ');
+    return tr(`Días ${ds} de cada mes`,`Days ${ds} each month`);
+  }
+  const dayNum=Number((s.startDate||today()).slice(8,10))||1;
+  return tr(`Día ${dayNum} de cada mes`,`Day ${dayNum} each month`);
+}
+
+function schedulesSheet(filterType='all'){
+  if(!hasGoogleAccount())return showOnboarding();
+  const visibleS=S.filter(s=>(mode==='COMBO'||(s.currency||'NIO')===mode)&&(filterType==='all'||s.type===filterType));
+  const activeItems=[];
+  const completedItems=[];
+
+  visibleS.forEach(s=>{
+    const occs=getScheduleOccurrences(s,180);
+    if(occs.length)activeItems.push({s,next:occs[0],totalLeft:occs.length});
+    else completedItems.push(s);
+  });
+  activeItems.sort((a,b)=>a.next.date.localeCompare(b.next.date));
+
+  const renderCard=({s,next,totalLeft})=>{
+    const isInc=s.type==='income';
+    const ci=catInfo(s.category);
+    const badge=relativeDateBadge(next.date);
+    return `<div class="sec" style="padding:12px;margin-bottom:9px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="chip" style="background:${ci.color}1c">${ci.emoji}</div>
+        <div class="grow">
+          <b>${isInc?'▲':'▼'} ${esc(s.merchant)}</b>
+          <small>${esc(ci.label)} · ${esc(scheduleSummaryText(s))}</small>
+          <div class="badges">
+            <span class="bdg ${isInc?'inc':''}">${tr('Próxima:','Next:')} ${formatShortDate(next.date)}</span>
+            <span class="sched-due-tag ${badge.cls}">${badge.text}</span>
+            <span class="bdg">${s.autoLog?'⚡ Auto':'🔔 Manual'}</span>
+          </div>
+        </div>
+        <div class="amt-col">
+          <span class="amt ${isInc?'inc':''}">${isInc?'+':'-'}${fmtCur(s.amount,s.currency||'NIO')}</span>
+          ${s.schedMode==='dates'?`<span class="amt-sub">${totalLeft} ${tr('pend.','left')}</span>`:''}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--ln)">
+        <button type="button" class="rec-log" style="padding:7px 8px" onclick="logScheduleOccurrence(${s.id},'${next.date}');schedulesSheet('${filterType}')">+ ${tr('Registrar ya','Log now')}</button>
+        <button type="button" class="rec-edit" style="width:100%;height:32px;font-size:11.5px;font-weight:700" onclick="openScheduleEditor(${s.id})">✏️ ${tr('Editar','Edit')}</button>
+        <button type="button" class="rec-edit" style="width:32px;height:32px" title="${tr('Omitir esta fecha','Skip this date')}" onclick="skipScheduleOccurrence(${s.id},'${next.date}');schedulesSheet('${filterType}')">⏭️</button>
+        <button type="button" class="rec-edit" style="width:32px;height:32px;color:var(--bad)" title="${tr('Eliminar programación','Delete schedule')}" onclick="deleteSchedule(${s.id},true,'${filterType}')">🗑️</button>
+      </div>
+    </div>`;
+  };
+
+  const completedHtml=completedItems.length?`<div style="margin-top:14px">
+    <div class="day" style="margin-bottom:6px"><span>${tr('Finalizados','Completed')} (${completedItems.length})</span></div>
+    ${completedItems.map(s=>`<div class="kv">
+      <span>${s.type==='income'?'▲':'▼'} <b>${esc(s.merchant)}</b> <small style="color:var(--mu)">(${fmtCur(s.amount,s.currency||'NIO')})</small></span>
+      <span style="display:flex;gap:8px">
+        <button type="button" style="font-size:12px;font-weight:700;color:var(--ink)" onclick="openScheduleEditor(${s.id})">✏️ ${tr('Reprogramar','Reschedule')}</button>
+        <button type="button" style="font-size:12px;font-weight:700;color:var(--bad)" onclick="deleteSchedule(${s.id},true,'${filterType}')">✕</button>
+      </span>
+    </div>`).join('')}
+  </div>`:'';
+
+  open_(`<div class="priv-head">
+    <h3>📅 ${tr('Ingresos y gastos programados','Scheduled Income & Expenses')}</h3>
+  </div>
+  <div class="mbar" style="margin-bottom:12px">
+    <button type="button" class="${filterType==='all'?'on':''}" onclick="sfx('chip');schedulesSheet('all')">${tr('Todos','All')}</button>
+    <button type="button" class="${filterType==='expense'?'on':''}" onclick="sfx('chip');schedulesSheet('expense')">▼ ${tr('Gastos','Expenses')}</button>
+    <button type="button" class="${filterType==='income'?'on':''}" onclick="sfx('chip');schedulesSheet('income')">▲ ${tr('Ingresos','Income')}</button>
+  </div>
+  ${activeItems.length?activeItems.map(renderCard).join(''):`<div class="empty"><b>${tr('Sin movimientos programados','No scheduled items')}</b>${tr('Programa fechas exactas, quincenas o pagos mensuales para ingresos y gastos.','Schedule exact dates, biweekly paydays, or monthly bills.')}</div>`}
+  ${completedHtml}
+  <button type="button" class="btn" onclick="openReceiptForm(null,'${filterType==='income'?'income':'expense'}',true)">+ ${tr('Programar nuevo movimiento','Schedule new transaction')}</button>`);
+}
+
 /* ---- Movimientos fijos pendientes del mes (Ingresos y Gastos) ---- */
 function getPendingRecurring(){
   const curMonthKey=key(mo);
@@ -1820,9 +2170,36 @@ function home(){
     <div class="bud-track"><div class="bud-fill ${budClass}" style="width:${pct}%"></div></div>
   </div>`:'';
 
+  const schedQueue=[];
+  const horizonLimit=addDaysToDateStr(today(),60);
+  S.filter(s=>mode==='COMBO'||(s.currency||'NIO')===mode).forEach(s=>{
+    const occs=getScheduleOccurrences(s,60);
+    occs.forEach(occ=>{
+      if(occ.date<=horizonLimit)schedQueue.push({s,date:occ.date,isDue:occ.isDue});
+    });
+  });
+  schedQueue.sort((a,b)=>a.date.localeCompare(b.date));
+
   const pendingRec=getPendingRecurring();
-  const pendingRecHtml=pendingRec.length?`<div class="rec-card">
-    <div class="rec-head"><span>🔁 ${tr('Programados pendientes','Pending scheduled')}</span><span>${pendingRec.length}</span></div>
+  const totalSchedCount=schedQueue.length+pendingRec.length;
+  const pendingRecHtml=totalSchedCount?`<div class="rec-card">
+    <div class="rec-head">
+      <span>📅 ${tr('Programados','Scheduled')} (${totalSchedCount})</span>
+      <button type="button" style="color:var(--brass);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0" onclick="sfx('sheet');schedulesSheet('all')">${tr('Gestionar','Manage')} ›</button>
+    </div>
+    ${schedQueue.slice(0,4).map(({s,date})=>{
+      const badge=relativeDateBadge(date);
+      return `<div class="rec-item">
+        <div class="grow">
+          <b>${s.type==='income'?'▲':'▼'} ${esc(s.merchant)} <span class="sched-due-tag ${badge.cls}">${badge.text}</span></b>
+          <small>${formatShortDate(date)} · ${esc(catInfo(s.category).label)} · ${fmtCur(s.amount,s.currency||'NIO')}</small>
+        </div>
+        <div class="rec-btns">
+          <button type="button" class="rec-edit" aria-label="${tr('Editar programación','Edit schedule')}" onclick="openScheduleEditor(${s.id})">✎</button>
+          <button type="button" class="rec-log" onclick="logScheduleOccurrence(${s.id},'${date}')">+ ${tr('Registrar','Log')}</button>
+        </div>
+      </div>`;
+    }).join('')}
     ${pendingRec.map(r=>`<div class="rec-item">
       <div class="grow"><b>${rType(r)==='income'?'▲':'▼'} ${esc(r.merchant)}</b><small>${esc(catInfo(r.category).label)} · ${fmtCur(r.amount,rCur(r))}</small></div>
       <div class="rec-btns">
@@ -1840,6 +2217,7 @@ function home(){
     <div class="bc-top">
       <span class="bc-lbl">${tr('Balance neto','Net balance')} · ${monthName} · ${titleLabel}</span>
       <div class="hero-pills">
+        <button class="rate-pill" onclick="sfx('sheet');schedulesSheet('all')">📅 ${S.length?S.length:''}</button>
         <button class="rate-pill" onclick="budgetIncomeSheet()">🎯 ${budget>0?tr('Tope','Limit'):tr('+ Tope','+ Limit')}</button>
         ${mode==='COMBO'?`<button class="rate-pill" onclick="editRateSheet()">$1 = C$${rate.toFixed(2)}</button>`:''}
       </div>
@@ -1942,7 +2320,10 @@ function expensesView(){
   return `<div class="view-banner exp-theme">
     <div class="vb-top">
       <span>▼ ${expScope==='all'?tr('Gastos históricos','All-time expenses'):tr('Gastos ·','Expenses ·')+' '+mo.toLocaleDateString(locale(),{month:'long'})}</span>
-      <button class="rate-pill" onclick="openReceiptForm(null,'expense')">+ ${tr('Nuevo gasto','New expense')}</button>
+      <div class="hero-pills">
+        <button class="rate-pill" onclick="sfx('sheet');schedulesSheet('expense')">📅 ${S.filter(s=>s.type==='expense').length||''}</button>
+        <button class="rate-pill" onclick="openReceiptForm(null,'expense')">+ ${tr('Nuevo gasto','New expense')}</button>
+      </div>
     </div>
     <div class="vb-amt">-${money(netExp)}</div>
     <div class="vb-split">
@@ -2018,7 +2399,10 @@ function incomeView(){
   return `<div class="view-banner inc-theme">
     <div class="vb-top">
       <span>▲ ${incScope==='all'?tr('Ingresos históricos','All-time income'):tr('Ingresos ·','Income ·')+' '+mo.toLocaleDateString(locale(),{month:'long'})}</span>
-      <button class="rate-pill" onclick="openReceiptForm(null,'income')">+ ${tr('Nuevo ingreso','New income')}</button>
+      <div class="hero-pills">
+        <button class="rate-pill" onclick="sfx('sheet');schedulesSheet('income')">📅 ${S.filter(s=>s.type==='income').length||''}</button>
+        <button class="rate-pill" onclick="openReceiptForm(null,'income')">+ ${tr('Nuevo ingreso','New income')}</button>
+      </div>
     </div>
     <div class="vb-amt">+${money(totalInc)}</div>
     <div class="vb-split">
@@ -2168,13 +2552,145 @@ function setRecType(t,editId=null){
         <button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Gasto fijo mensual','Monthly recurring')}</button>`;
   }
 
+  updateFormSaveLabel(editId);
+}
+
+function updateFormSaveLabel(editId=null){
   const sBtn=$('#saveBtn');
-  if(sBtn){
-    sBtn.classList.toggle('inc-btn',recType==='income');
+  if(!sBtn)return;
+  sBtn.classList.toggle('inc-btn',recType==='income');
+  if(editingSchedId){
+    sBtn.textContent=tr('Guardar programación','Save schedule');
+  }else if(schedEnabled){
+    sBtn.textContent=recType==='income'?tr('📅 Programar ingreso','📅 Schedule income'):tr('📅 Programar gasto','📅 Schedule expense');
+  }else{
     sBtn.textContent=editId
       ?tr('Guardar cambios','Save changes')
       :(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'));
   }
+}
+
+function toggleSchedPanel(forceState=null){
+  sfx('toggle');
+  schedEnabled=(forceState!==null)?Boolean(forceState):!schedEnabled;
+  if(schedEnabled&&schedMode==='dates'&&!schedDates.length){
+    const curD=($('#d')&&$('#d').value)||today();
+    schedDates=[curD];
+  }
+  const btn=$('#schedToggleBtn'),badge=$('#schedToggleBadge'),box=$('#schedPanel'),singleF=$('#singleDateField');
+  if(btn)btn.classList.toggle('on',schedEnabled);
+  if(badge)badge.textContent=schedEnabled?tr('Activo','Active'):tr('Activar','Enable');
+  if(box)box.classList.toggle('show',schedEnabled);
+  if(singleF)singleF.style.display=schedEnabled?'none':'block';
+  if(schedEnabled)renderSchedPanelBody();
+  updateFormSaveLabel();
+}
+
+function setSchedMode(m){
+  sfx('chip');
+  schedMode=['dates','monthdays','monthly'].includes(m)?m:'dates';
+  if(schedMode==='dates'&&!schedDates.length)schedDates=[today()];
+  if(schedMode==='monthdays'&&!schedMonthDays.length)schedMonthDays=[15,30];
+  renderSchedPanelBody();
+}
+
+function addSchedDate(val){
+  const d=(val||($('#schedDateInp')&&$('#schedDateInp').value)||'').trim();
+  if(!d)return;
+  sfx('chip');
+  if(!schedDates.includes(d)){
+    schedDates.push(d);
+    schedDates.sort();
+  }
+  renderSchedPanelBody();
+}
+
+function removeSchedDate(d){
+  sfx('close');
+  schedDates=schedDates.filter(x=>x!==d);
+  renderSchedPanelBody();
+}
+
+function toggleSchedMonthDay(day){
+  sfx('chip');
+  const n=Number(day);
+  if(schedMonthDays.includes(n))schedMonthDays=schedMonthDays.filter(x=>x!==n);
+  else schedMonthDays=[...schedMonthDays,n].sort((a,b)=>a-b);
+  renderSchedPanelBody();
+}
+
+function setSchedMonthPreset(arr){
+  sfx('chip');
+  schedMonthDays=[...arr].sort((a,b)=>a-b);
+  renderSchedPanelBody();
+}
+
+function renderSchedPanelBody(){
+  const body=$('#schedPanelBody');
+  if(!body)return;
+  const modeTabs=`<div class="sched-modes">
+    <button type="button" class="${schedMode==='dates'?'on':''}" onclick="setSchedMode('dates')">${tr('Fechas exactas','Exact dates')}</button>
+    <button type="button" class="${schedMode==='monthdays'?'on':''}" onclick="setSchedMode('monthdays')">${tr('Días del mes','Days of month')}</button>
+    <button type="button" class="${schedMode==='monthly'?'on':''}" onclick="setSchedMode('monthly')">${tr('Cada mes','Monthly')}</button>
+  </div>`;
+
+  let inner='';
+  if(schedMode==='dates'){
+    const defPick=schedDates.length?addDaysToDateStr(schedDates[schedDates.length-1],15):today();
+    const chips=schedDates.length
+      ?schedDates.map(d=>`<span class="sched-chip">${formatShortDate(d)} <button type="button" aria-label="${tr('Quitar','Remove')}" onclick="removeSchedDate('${d}')">✕</button></span>`).join('')
+      :`<small style="color:var(--mu);font-size:11.5px">${tr('Aún no hay fechas agregadas. Elige una fecha arriba y toca + Agregar.','No dates added yet. Pick a date above and tap + Add.')}</small>`;
+
+    inner=`<div class="sched-date-add">
+      <input type="date" id="schedDateInp" value="${defPick}">
+      <button type="button" class="sched-add-btn" onclick="addSchedDate()">+ ${tr('Agregar','Add')}</button>
+    </div>
+    <div class="sched-quick-row">
+      <button type="button" onclick="addSchedDate('${today()}')">+ ${tr('Hoy','Today')}</button>
+      <button type="button" onclick="addSchedDate('${addDaysToDateStr(today(),7)}')">+ ${tr('En 7 días','In 7d')}</button>
+      <button type="button" onclick="addSchedDate('${addDaysToDateStr(today(),15)}')">+ ${tr('En 15 días','In 15d')}</button>
+      <button type="button" onclick="addSchedDate('${key(shift(new Date(),1))+'-'+String(new Date().getDate()).padStart(2,'0')}')">+ ${tr('Próximo mes','Next month')}</button>
+    </div>
+    <div class="sched-chips">${chips}</div>`;
+  }else if(schedMode==='monthdays'){
+    const isBiweekly=schedMonthDays.length===2&&schedMonthDays[0]===15&&schedMonthDays[1]===30;
+    const isDay1=schedMonthDays.length===1&&schedMonthDays[0]===1;
+    const isDay15=schedMonthDays.length===1&&schedMonthDays[0]===15;
+    const isDay30=schedMonthDays.length===1&&schedMonthDays[0]===30;
+    const daysBtns=Array.from({length:31},(_,i)=>i+1).map(d=>`<button type="button" class="${schedMonthDays.includes(d)?'on':''}" onclick="toggleSchedMonthDay(${d})">${d}</button>`).join('');
+    inner=`<div class="md-presets">
+      <button type="button" class="${isBiweekly?'on':''}" onclick="setSchedMonthPreset([15,30])">${tr('Quincenal (15 y 30)','Biweekly (15 & 30)')}</button>
+      <button type="button" class="${isDay1?'on':''}" onclick="setSchedMonthPreset([1])">${tr('Día 1','Day 1')}</button>
+      <button type="button" class="${isDay15?'on':''}" onclick="setSchedMonthPreset([15])">${tr('Día 15','Day 15')}</button>
+      <button type="button" class="${isDay30?'on':''}" onclick="setSchedMonthPreset([30])">${tr('Fin de mes (30)','Month end (30)')}</button>
+    </div>
+    <div class="md-grid">${daysBtns}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+      <div class="f" style="margin:0"><label>${tr('Desde','Start date')}</label><input type="date" id="schedStartInp" value="${schedStartDate||today()}" onchange="schedStartDate=this.value"></div>
+      <div class="f" style="margin:0"><label>${tr('Hasta (opcional)','End date (optional)')}</label><input type="date" id="schedEndInp" value="${schedEndDate||''}" onchange="schedEndDate=this.value"></div>
+    </div>`;
+  }else{
+    inner=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+      <div class="f" style="margin:0"><label>${tr('Primera fecha','First date')}</label><input type="date" id="schedStartInp" value="${schedStartDate||today()}" onchange="schedStartDate=this.value"></div>
+      <div class="f" style="margin:0"><label>${tr('Hasta (opcional)','End date (optional)')}</label><input type="date" id="schedEndInp" value="${schedEndDate||''}" onchange="schedEndDate=this.value"></div>
+    </div>
+    <small style="display:block;color:var(--mu);font-size:11.5px;margin-bottom:6px">${tr('Se repetirá cada mes en el mismo día de la primera fecha.','Repeats every month on the same day of the first date.')}</small>`;
+  }
+
+  const autoRow=`<div class="sched-auto-row">
+    <label><input type="checkbox" id="schedAutoChk" ${schedAutoLog?'checked':''} onchange="schedAutoLog=this.checked;renderSchedPanelBody()"> <span>⚡ ${tr('Registrar automáticamente al llegar cada fecha','Auto-log when each date arrives')}</span></label>
+  </div>
+  <small style="display:block;color:var(--mu);font-size:11px;margin-top:4px">${schedAutoLog
+    ?tr('Cuando llegue cada fecha programada, se agregará solo a tus movimientos y saldo.','When each scheduled date arrives, it will be added automatically to your activity and balance.')
+    :tr('Aparecerá en la sección Programados para que lo confirmes con un toque.','It will appear in Scheduled so you can confirm it with one tap.')}</small>`;
+
+  body.innerHTML=modeTabs+inner+autoRow;
+}
+
+function openScheduleEditor(schedId){
+  const s=S.find(x=>String(x.id)===String(schedId));
+  if(!s)return;
+  openReceiptForm(null,s.type,true,s);
 }
 
 function setRecCur(c){
@@ -2313,19 +2829,29 @@ function removeReceiptImg(){
 }
 
 /* ---- Formulario de Nuevo / Editar Movimiento (Recibos al inicio como antes) ---- */
-async function openReceiptForm(editId=null,defaultType=null){
+async function openReceiptForm(editId=null,defaultType=null,startScheduled=false,schedObj=null){
   if(!hasGoogleAccount())return showOnboarding();
   const existing=editId?R.find(x=>x.id==editId):null;
+  const srcObj=schedObj||existing;
 
   img='';rawImg='';imgEnhanced=false;imgRemoved=false;
-  recType=existing?rType(existing):(defaultType||(view==='income'?'income':'expense'));
-  cat=existing?existing.category:(recType==='income'?'Salary':'Groceries');
-  recCur=existing?rCur(existing):(mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur);
-  payMethod=existing?(existing.pay||'cash'):'cash';
-  isWar=existing?Boolean(existing.war):false;
-  isReimb=existing?Boolean(existing.reimb):false;
+  editingSchedId=schedObj?schedObj.id:null;
+  schedEnabled=Boolean(schedObj||startScheduled);
+  schedMode=schedObj?(schedObj.schedMode||'dates'):'dates';
+  schedDates=schedObj&&Array.isArray(schedObj.dates)?[...schedObj.dates]:[];
+  schedMonthDays=schedObj&&Array.isArray(schedObj.monthDays)&&schedObj.monthDays.length?[...schedObj.monthDays]:[15,30];
+  schedStartDate=schedObj?(schedObj.startDate||today()):today();
+  schedEndDate=schedObj?(schedObj.endDate||''):'';
+  schedAutoLog=schedObj?Boolean(schedObj.autoLog):true;
+
+  recType=srcObj?(srcObj.type==='income'?'income':'expense'):(defaultType||(view==='income'?'income':'expense'));
+  cat=srcObj?srcObj.category:(recType==='income'?'Salary':'Groceries');
+  recCur=srcObj?((srcObj.currency==='USD'||srcObj.currency==='NIO')?srcObj.currency:'NIO'):(mode==='USD'?'USD':mode==='NIO'?'NIO':baseCur);
+  payMethod=srcObj?(srcObj.pay||'cash'):'cash';
+  isWar=srcObj?Boolean(srcObj.war):false;
+  isReimb=srcObj?Boolean(srcObj.reimb):false;
   isRec=existing?Boolean(existing.rec):false;
-  isExtra=existing?Boolean(existing.extra):(recType==='income'&&EXTRA_INC_KEYS.has(cat));
+  isExtra=srcObj?Boolean(srcObj.extra):(recType==='income'&&EXTRA_INC_KEYS.has(cat));
 
   let existingThumb='';
   if(existing&&existing.hasImg)existingThumb=await ig(existing.id);
@@ -2345,7 +2871,13 @@ async function openReceiptForm(editId=null,defaultType=null){
     return `<button type="button" data-k="${esc(k)}" class="${k==cat?'on':''}"><span>${ci.emoji}</span>${esc(ci.label)}</button>`;
   }).join('')+`<button type="button" data-k="__new__"><span>➕</span>${tr('Nueva','New')}</button>`;
 
-  open_(`<h3>${existing?tr('Editar movimiento','Edit transaction'):tr('Nuevo movimiento','New transaction')}</h3>
+  const modalTitle=schedObj
+    ?tr('Editar programación','Edit schedule')
+    :existing?tr('Editar movimiento','Edit transaction')
+    :schedEnabled?tr('Programar movimiento','Schedule transaction')
+    :tr('Nuevo movimiento','New transaction');
+
+  open_(`<h3>${modalTitle}</h3>
   <div class="type-sw">
     <button type="button" id="rtExp" class="${recType==='expense'?'on-exp':''}" onclick="setRecType('expense',${existing?existing.id:'null'})">▼ ${tr('Gasto','Expense')}</button>
     <button type="button" id="rtInc" class="${recType==='income'?'on-inc':''}" onclick="setRecType('income',${existing?existing.id:'null'})">▲ ${tr('Ingreso','Income')}</button>
@@ -2382,11 +2914,19 @@ async function openReceiptForm(editId=null,defaultType=null){
   </div>
 
   <div class="amt-row">
-    <input class="amount ${recType==='income'?'inc-amt':''}" id="a" type="number" inputmode="decimal" step="0.01" value="${existing?existing.amount:''}" placeholder="${recCur==='USD'?'$':'C$'}0.00">
+    <input class="amount ${recType==='income'?'inc-amt':''}" id="a" type="number" inputmode="decimal" step="0.01" value="${srcObj?srcObj.amount:''}" placeholder="${recCur==='USD'?'$':'C$'}0.00">
     ${curControl}
   </div>
-  <div class="f"><label id="mLbl">${recType==='income'?tr('Fuente / Pagador','Source / Payer'):tr('Comercio / Tienda','Store')}</label><input id="m" value="${existing?esc(existing.merchant):''}" placeholder="${recType==='income'?tr('Ej. Salario, Cliente, Venta','e.g. Salary, Client, Sale'):'La Colonia, Walmart, Puma'}"></div>
-  <div class="f"><label>${tr('Fecha','Date')}</label><input id="d" type="date" value="${existing?existing.date:today()}"></div>
+  <div class="f"><label id="mLbl">${recType==='income'?tr('Fuente / Pagador','Source / Payer'):tr('Comercio / Tienda','Store')}</label><input id="m" value="${srcObj?esc(srcObj.merchant):''}" placeholder="${recType==='income'?tr('Ej. Salario, Cliente, Venta','e.g. Salary, Client, Sale'):'La Colonia, Walmart, Puma'}"></div>
+  <div class="f" id="singleDateField" style="display:${schedEnabled?'none':'block'}"><label>${tr('Fecha','Date')}</label><input id="d" type="date" value="${existing?existing.date:today()}"></div>
+  ${!existing?`<button type="button" class="sched-toggle-bar ${schedEnabled?'on':''}" id="schedToggleBtn" onclick="toggleSchedPanel()">
+    <div>
+      <b>📅 ${tr('Programar en ciertas fechas','Schedule on specific dates')}</b>
+      <small>${tr('Elige fechas exactas, quincenas o días del mes','Pick exact dates, biweekly, or days of month')}</small>
+    </div>
+    <span class="sched-pill-state" id="schedToggleBadge">${schedEnabled?tr('Activo','Active'):tr('Activar','Enable')}</span>
+  </button>
+  <div class="sched-box ${schedEnabled?'show':''}" id="schedPanel"><div id="schedPanelBody"></div></div>`:''}
   <div class="f"><label>${tr('Categoría','Category')}</label><div class="cats" id="cs">${catButtons}</div></div>
   <div class="f"><label>${tr('Cuenta / Método','Account / Method')}</label>
     <div class="pay-grid" id="paySw">
@@ -2406,8 +2946,12 @@ async function openReceiptForm(editId=null,defaultType=null){
           <button type="button" id="tg_rec" class="tag-pill ${isRec?'on':''}" onclick="toggleSmartTag('rec')">🔁 ${tr('Gasto fijo mensual','Monthly recurring')}</button>`}
     </div>
   </div>
-  <div class="f"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${existing?esc(existing.notes||''):''}" placeholder="${tr('Detalle adicional…','Additional detail…')}"></div>
-  <div class="save-bar"><button class="btn ${recType==='income'?'inc-btn':''}" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${existing?tr('Guardar cambios','Save changes'):(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'))}</button></div>`);
+  <div class="f"><label>${tr('Nota (opcional)','Note (optional)')}</label><input id="n" value="${srcObj?esc(srcObj.notes||''):''}" placeholder="${tr('Detalle adicional…','Additional detail…')}"></div>
+  <div class="save-bar"><button class="btn ${recType==='income'?'inc-btn':''}" id="saveBtn" onclick="saveR(${existing?existing.id:'null'})">${schedObj?tr('Guardar programación','Save schedule'):existing?tr('Guardar cambios','Save changes'):schedEnabled?(recType==='income'?tr('📅 Programar ingreso','📅 Schedule income'):tr('📅 Programar gasto','📅 Schedule expense')):(recType==='income'?tr('Guardar ingreso','Save income'):tr('Guardar gasto','Save expense'))}</button></div>`);
+  if(schedEnabled){
+    if(schedMode==='dates'&&!schedDates.length)schedDates=[today()];
+    renderSchedPanelBody();
+  }
 
   $('#cs').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -2540,6 +3084,76 @@ async function saveR(editId=null){
   if(!amount||amount<=0){sfx('delete');return alert(tr('Ingresa el monto.','Enter the amount.'));}
   if(!merchant){sfx('delete');return alert(tr('Ingresa el nombre del comercio o fuente.','Enter the store or source name.'));}
   const saveCurrency=mode==='USD'?'USD':mode==='NIO'?'NIO':recCur;
+  const isInc=recType==='income';
+
+  if(!editId&&(schedEnabled||editingSchedId)){
+    if(schedMode==='dates'&&!schedDates.length){
+      sfx('delete');
+      return alert(tr('Agrega al menos una fecha para programar este movimiento.','Add at least one date to schedule this transaction.'));
+    }
+    if(schedMode==='monthdays'&&!schedMonthDays.length){
+      sfx('delete');
+      return alert(tr('Selecciona al menos un día del mes.','Select at least one day of the month.'));
+    }
+    const btn=$('#saveBtn');btn.disabled=true;btn.textContent=tr('Guardando…','Saving…');
+    const nowTs=Date.now();
+    if(editingSchedId){
+      const existingSched=S.find(x=>String(x.id)===String(editingSchedId));
+      if(existingSched){
+        existingSched.updatedAt=nowTs;
+        existingSched.type=recType;
+        existingSched.amount=amount;
+        existingSched.currency=saveCurrency;
+        existingSched.merchant=merchant;
+        existingSched.category=cat;
+        existingSched.pay=payMethod;
+        existingSched.extra=isInc&&isExtra;
+        existingSched.war=!isInc&&isWar;
+        existingSched.reimb=!isInc&&isReimb;
+        existingSched.notes=notes;
+        existingSched.schedMode=schedMode;
+        existingSched.dates=schedMode==='dates'?[...schedDates].sort():[];
+        existingSched.monthDays=schedMode==='monthdays'?[...schedMonthDays].sort((a,b)=>a-b):[];
+        existingSched.startDate=schedStartDate||today();
+        existingSched.endDate=schedEndDate||'';
+        existingSched.autoLog=Boolean(schedAutoLog);
+      }
+    }else{
+      S.unshift({
+        id:nowTs,
+        updatedAt:nowTs,
+        type:recType,
+        amount,
+        currency:saveCurrency,
+        merchant,
+        category:cat,
+        pay:payMethod,
+        extra:isInc&&isExtra,
+        war:!isInc&&isWar,
+        reimb=!isInc&&isReimb,
+        notes,
+        schedMode,
+        dates:schedMode==='dates'?[...schedDates].sort():[],
+        monthDays:schedMode==='monthdays'?[...schedMonthDays].sort((a,b)=>a-b):[],
+        startDate:schedStartDate||today(),
+        endDate:schedEndDate||'',
+        autoLog:Boolean(schedAutoLog),
+        loggedDates:[],
+        skippedDates:[]
+      });
+    }
+    editingSchedId=null;
+    schedEnabled=false;
+    processScheduledItems(false);
+    store();
+    sfx(isInc?'income':'save');
+    close_(true);
+    render();
+    toast(isInc?tr('📅 Ingreso programado guardado','📅 Scheduled income saved'):tr('📅 Gasto programado guardado','📅 Scheduled expense saved'));
+    if(await ensureValidToken(3500))syncWithDrive();
+    return;
+  }
+
   const btn=$('#saveBtn');btn.disabled=true;btn.textContent=tr('Guardando…','Saving…');
   const capturedImg=img;
   const isInc=recType==='income';
@@ -2869,6 +3483,7 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('online',()=>autoSync(false));
 
 loadAccountState();
+processScheduledItems(true);
 applyOnboardingLang();
 updateUserPill();
 initOfficialGoogle('gOfficialBtn',!hasGoogleAccount());
